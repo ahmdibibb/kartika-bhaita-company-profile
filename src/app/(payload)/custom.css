@@ -1,0 +1,16 @@
+:root {
+  --theme-elevation-0: #f5f8fa;
+  --theme-elevation-50: #ffffff;
+  --theme-elevation-800: #102b43;
+  --theme-elevation-900: #0a1c2d;
+  --theme-elevation-1000: #061421;
+  --theme-success-500: #137a4a;
+}
+
+.template-default__wrap {
+  max-width: 100%;
+}
+
+.nav {
+  border-right-color: rgba(16, 43, 67, 0.18);
+}

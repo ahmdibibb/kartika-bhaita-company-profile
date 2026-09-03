@@ -49,15 +49,7 @@ Ulangi skenario create / draft / publish / update / unpublish / delete seperti P
 - Pastikan file non-PDF ditolak.
 - Pastikan dokumen `pending` tidak tersedia ke public dan dokumen `approved` dapat dipakai oleh global Perusahaan.
 
-## 7. Inquiry
-
-- Isi form public dengan data valid dan pastikan status HTTP 201.
-- Pastikan record tampil pada `Prospek > Permintaan Masuk`.
-- Ubah status Baru → Sudah dihubungi → Prospek potensial → Selesai.
-- Coba submit pesan kurang dari 10 karakter dan pastikan ditolak.
-- Coba isi honeypot dan pastikan respons terlihat sukses tanpa membuat inquiry baru.
-
-## 8. Bahasa public
+## 7. Bahasa public
 
 - `/id` menampilkan UI Bahasa Indonesia.
 - `/en` menampilkan UI English.
@@ -65,7 +57,7 @@ Ulangi skenario create / draft / publish / update / unpublish / delete seperti P
 - Setelah provider translation aktif, publish content Indonesia dan pastikan English dibuat tanpa pengeditan manual.
 - Nama perusahaan, klien, angka, tanggal, URL, dan nomor sertifikat tidak berubah karena translation.
 
-## 9. Responsive
+## 8. Responsive
 
 Uji 320, 360, 390, 430, 768, 1024, 1280, dan 1440 px.
 
@@ -73,9 +65,8 @@ Uji 320, 360, 390, 430, 768, 1024, 1280, dan 1440 px.
 - Mobile menu dapat dibuka/ditutup dan Escape bekerja.
 - Semua CTA dapat disentuh dengan nyaman.
 - Project/service cards tidak membutuhkan hover untuk membaca informasi utama.
-- Form menjadi satu kolom pada mobile.
 
-## 10. Quality gates
+## 9. Quality gates
 
 ```powershell
 npm run generate:types

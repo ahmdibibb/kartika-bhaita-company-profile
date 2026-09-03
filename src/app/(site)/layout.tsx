@@ -62,6 +62,12 @@ export default async function PublicLayout({ children }: Props) {
 
   return (
     <html lang="id">
+      <head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&family=Material+Icons&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">
           Lewati ke konten utama

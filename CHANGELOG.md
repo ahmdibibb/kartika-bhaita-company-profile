@@ -9,7 +9,7 @@
 - Label admin yang tersisa dirapikan ke Bahasa Indonesia.
 - Public copy tidak lagi membicarakan CMS atau implementation detail.
 - Public website mendapat editorial industrial redesign dengan mobile-first responsive behavior.
-- Ditambahkan QA checklist untuk CRUD, localization, media, inquiry, dan responsive testing.
+- Ditambahkan QA checklist untuk CRUD, localization, media, dan responsive testing.
 
 ## 1.2.0
 
@@ -17,7 +17,7 @@
 - Hid English content locale from the administrator workflow while keeping `en-US` available to the public API.
 - Added automatic Indonesian-to-English translation hooks for published localized content.
 - Added a provider adapter and optional Google Cloud Translation Basic implementation.
-- Added Indonesian labels and descriptions for CMS collections, globals, fields, project status, inquiries, media, and documents.
+- Added Indonesian labels and descriptions for CMS collections, globals, fields, project status, media, and documents.
 - Added automatic English metadata translation for media/documents when a provider is configured.
 - Added translated-content glossary protection for common construction terminology.
 - Added localized draft support to Project Categories.
@@ -31,6 +31,5 @@
 - Added localized publication status.
 - Restricted public draft and asset access.
 - Disabled GraphQL.
-- Hardened R2 and Turnstile configuration.
-- Removed transactional inquiry webhook from V1.
+- Hardened R2 configuration.
 - Added responsive image-size fallback.

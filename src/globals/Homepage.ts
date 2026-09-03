@@ -69,16 +69,21 @@ export const Homepage: GlobalConfig = {
               type: 'text',
               label: 'Teks tombol utama',
               admin: {
-                            placeholder: 'Contoh: Lihat Proyek Kami',
+                description:
+                  'Teks yang tampil pada tombol utama hero di halaman depan.',
+                placeholder: 'Contoh: Lihat Proyek Kami',
                 width: '50%'
               },
+              defaultValue: 'Lihat proyek'
             },
             {
               name: 'primaryCtaUrl',
               type: 'text',
               label: 'URL tombol utama',
               admin: {
-                            placeholder: 'Contoh: #projects',
+                description:
+                  'Gunakan #projects agar tombol menggulir ke portofolio di halaman yang sama.',
+                placeholder: 'Contoh: #projects',
                 width: '50%'
               },
               defaultValue: '#projects'
@@ -93,16 +98,21 @@ export const Homepage: GlobalConfig = {
               type: 'text',
               label: 'Teks tombol kedua',
               admin: {
-                            placeholder: 'Contoh: Hubungi Kami',
+                description:
+                  'Teks yang tampil pada tombol kedua hero di halaman depan.',
+                placeholder: 'Contoh: Hubungi Kami',
                 width: '50%'
               },
+              defaultValue: 'Hubungi perusahaan'
             },
             {
               name: 'secondaryCtaUrl',
               type: 'text',
               label: 'URL tombol kedua',
               admin: {
-                            placeholder: 'Contoh: #contact',
+                description:
+                  'Gunakan #contact agar tombol menuju bagian ajakan kontak di halaman yang sama.',
+                placeholder: 'Contoh: #contact',
                 width: '50%'
               },
               defaultValue: '#contact'
@@ -200,7 +210,7 @@ export const Homepage: GlobalConfig = {
       label: 'Ajakan kontak',
       admin: {
         description:
-          'Bagian ajakan menghubungi perusahaan di bagian bawah halaman utama.'
+          'Blok CTA di bagian bawah halaman depan (id #contact). Teks tombol hero kedua biasanya mengarah ke sini.'
       },
       fields: [
         {
@@ -227,6 +237,34 @@ export const Homepage: GlobalConfig = {
             placeholder:
               'Contoh: Hubungi kami untuk konsultasi gratis mengenai kebutuhan konstruksi Anda.'
           },
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'ctaLabel',
+              type: 'text',
+              label: 'Teks tombol',
+              admin: {
+                description: 'Teks tombol pada blok ajakan kontak halaman depan.',
+                placeholder: 'Contoh: Hubungi perusahaan',
+                width: '50%'
+              },
+              defaultValue: 'Hubungi perusahaan'
+            },
+            {
+              name: 'ctaUrl',
+              type: 'text',
+              label: 'URL tombol',
+              admin: {
+                description:
+                  'Tujuan tombol, misalnya /contact atau /kontak sesuai tautan publik.',
+                placeholder: 'Contoh: /contact',
+                width: '50%'
+              },
+              defaultValue: '/contact'
+            }
+          ]
         }
       ]
     }

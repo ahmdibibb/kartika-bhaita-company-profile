@@ -12,6 +12,8 @@ export const Footer: GlobalConfig = {
     update: adminOnly
   },
   admin: {
+    description:
+      'Footer publik menampilkan logo, nama, ikon media sosial (dari menu Perusahaan), tautan navigasi, tautan legal, dan hak cipta.',
     group: 'Pengaturan'
   },
   fields: [
@@ -20,9 +22,12 @@ export const Footer: GlobalConfig = {
       type: 'textarea',
       label: 'Deskripsi footer',
       admin: {
-            placeholder:
+        description:
+          'Tidak ditampilkan pada footer publik yang sekarang sederhana. Field ini dipertahankan agar data lama tidak hilang.',
+        hidden: true,
+        placeholder:
           'Contoh: PT Kartika Bhaita — Perusahaan konstruksi terpercaya sejak 1995.'
-      },
+      }
     },
     {
       name: 'legalLinks',
@@ -30,7 +35,7 @@ export const Footer: GlobalConfig = {
       label: 'Tautan legal',
       admin: {
         description:
-          'Tautan ke halaman legal seperti Kebijakan Privasi atau Syarat & Ketentuan. Opsional.'
+          'Tautan seperti Kebijakan Privasi atau Syarat & Ketentuan. Tampil di baris bawah footer, di samping menu navigasi.'
       },
       fields: [
         {

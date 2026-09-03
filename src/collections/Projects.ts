@@ -144,7 +144,8 @@ export const Projects: CollectionConfig = {
       type: 'relationship',
       label: 'Kategori proyek',
       admin: {
-        description: 'Pilih kategori yang sesuai untuk proyek ini.'
+        description:
+          'Kategori ini menentukan filter di halaman Proyek dan label yang tampil pada kartu serta halaman detail.'
       },
       relationTo: 'project-categories'
     },

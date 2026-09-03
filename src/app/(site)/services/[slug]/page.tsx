@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { ContactForm } from '@/components/ContactForm'
 import { DetailHero } from '@/components/DetailHero'
 import { getServiceBySlug } from '@/lib/content'
 import { messages } from '@/lib/messages'
@@ -77,20 +76,6 @@ export default async function ServiceDetailPage({ params }: Props) {
               ))}
             </div>
           </section>
-        </div>
-      </section>
-
-      <section className="section section--contact">
-        <div className="shell contact-grid">
-          <div>
-            <p className="eyebrow eyebrow--light">
-              Permintaan pekerjaan
-            </p>
-            <h2 className="contact-title">
-              Diskusikan lingkup pekerjaan
-            </h2>
-          </div>
-          <ContactForm />
         </div>
       </section>
     </>

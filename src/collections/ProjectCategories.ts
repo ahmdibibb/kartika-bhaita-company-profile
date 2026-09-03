@@ -19,6 +19,8 @@ export const ProjectCategories: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['name', 'slug', 'sortOrder'],
+    description:
+      'Kategori ini tampil sebagai filter di halaman Proyek. Hubungkan ke masing-masing proyek agar filter berfungsi.',
     group: 'Proyek',
     useAsTitle: 'name'
   },
@@ -28,6 +30,8 @@ export const ProjectCategories: CollectionConfig = {
       type: 'text',
       label: 'Nama kategori',
       admin: {
+        description:
+          'Nama kategori tampil di kartu proyek dan sebagai pilihan filter di halaman daftar Proyek.',
         placeholder: 'Contoh: Konstruksi Gedung'
       },
       required: true

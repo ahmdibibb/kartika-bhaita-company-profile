@@ -58,18 +58,6 @@ Public dapat menggunakan identifier yang sama:
 
 Ganti PDF Indonesia dan English melalui menu `Perusahaan`. PDF English tetap diunggah manual karena terjemahan dokumen PDF tidak termasuk auto-translation V1.3.
 
-## Permintaan Masuk
-
-Buka `Permintaan Masuk` untuk melihat contact form. Ubah status sesuai proses follow-up:
-
-- Baru
-- Sudah dihubungi
-- Prospek potensial
-- Selesai
-- Spam
-
-Tidak ada email notification otomatis pada V1.
-
 ## Logout
 
 Gunakan tombol logout bawaan Payload CMS. Tutup browser pada perangkat publik/shared.

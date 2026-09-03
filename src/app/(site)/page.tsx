@@ -5,7 +5,6 @@ import { ServiceCard } from '@/components/ServiceCard'
 import { getSiteContent } from '@/lib/content'
 import { messages } from '@/lib/messages'
 import { localizeCMSLink, localizedPath, safePublicURL } from '@/lib/paths'
-import { createWhatsAppURL } from '@/lib/whatsapp'
 
 export const revalidate = 300
 
@@ -36,11 +35,9 @@ export default async function HomePage() {
         ) : null}
         <div className="hero__overlay" />
         <div className="hero__datum" aria-hidden="true">
-          <span>{content.company.name}</span>
+          <span>PTKB // {t.common.levelLabel}</span>
           <span>
-            {content.company.establishedYear
-              ? `${t.common.since} ${content.company.establishedYear}`
-              : t.common.qualityLine}
+            {content.company.name.toUpperCase()} / {t.common.datumLabel} / 00
           </span>
         </div>
 
@@ -62,7 +59,7 @@ export default async function HomePage() {
               {content.home.hero.secondaryCtaLabel}
             </a>
           </div>
-          <p className="hero__company">{content.company.name}</p>
+          <p className="hero__company">{content.company.name.toUpperCase()} — KONTRAKTOR UTAMA & KONSULTAN STRUKTUR SIPIL TERLENGKAP</p>
         </div>
 
         {content.home.statistics.length ? (
@@ -70,7 +67,7 @@ export default async function HomePage() {
             {content.home.statistics.map((stat, index) => (
               <div className="hero-stat" key={`${stat.label}-${stat.value}`}>
                 <span className="hero-stat__index">
-                  {String(index + 1).padStart(2, '0')}
+                  [{String(index + 1).padStart(2, '0')}]
                 </span>
                 <strong>{stat.value}</strong>
                 <span>{stat.label}</span>
@@ -197,6 +194,7 @@ export default async function HomePage() {
           <div className="shell">
             <SectionHeading
               centered
+              description={t.home.certificationsDescription}
               eyebrow={t.home.certificationsEyebrow}
               title={t.home.certificationsTitle}
             />
@@ -230,7 +228,7 @@ export default async function HomePage() {
                           target="_blank"
                         >
                           {certification.verificationUrl
-                            ? 'Verifikasi'
+                            ? t.common.verified
                             : 'Lihat dokumen'}{' '}
                           <span aria-hidden="true">→</span>
                         </a>
@@ -279,58 +277,20 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="section section--contact" id="contact">
-        <div className="shell">
-          <div className="contact-centered">
-            <SectionHeading
-              centered
-              description={content.home.contact.description}
-              eyebrow={content.home.contact.eyebrow}
-              light
-              title={content.home.contact.title}
-            />
-
-            <dl className="contact-details contact-details--centered">
-              {content.company.email ? (
-                <div>
-                  <dt>Email</dt>
-                  <dd>
-                    <a href={`mailto:${content.company.email}`}>{content.company.email}</a>
-                  </dd>
-                </div>
-              ) : null}
-              {content.company.phone ? (
-                <div>
-                  <dt>Telepon</dt>
-                  <dd>
-                    <a href={`tel:${content.company.phone.replace(/\s/g, '')}`}>
-                      {content.company.phone}
-                    </a>
-                  </dd>
-                </div>
-              ) : null}
-              {content.company.address ? (
-                <div>
-                  <dt>Alamat</dt>
-                  <dd>{content.company.address}</dd>
-                </div>
-              ) : null}
-            </dl>
-
-            {content.company.whatsappEnabled && content.company.whatsapp ? (
-              <a
-                className="button button--whatsapp"
-                href={createWhatsAppURL(
-                  content.company.whatsapp,
-                  content.company.whatsappMessage,
-                )}
-                rel="noreferrer"
-                target="_blank"
-              >
-                {t.common.whatsapp}
-              </a>
-            ) : null}
-          </div>
+      <section className="section section--steel" id="contact">
+        <div className="shell home-contact">
+          <SectionHeading
+            description={content.home.contact.description}
+            eyebrow={content.home.contact.eyebrow}
+            light
+            title={content.home.contact.title}
+          />
+          <a
+            className="button button--primary"
+            href={localizeCMSLink(content.home.contact.ctaUrl)}
+          >
+            {content.home.contact.ctaLabel}
+          </a>
         </div>
       </section>
     </>

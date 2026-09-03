@@ -34,54 +34,98 @@ export default async function ContactPage() {
       />
       <section className="section section--contact">
         <div className="shell">
-          <div className="contact-centered">
-            <dl className="contact-details contact-details--centered">
-              {content.company.email ? (
-                <div>
-                  <dt>Email</dt>
-                  <dd>
-                    <a href={`mailto:${content.company.email}`}>{content.company.email}</a>
-                  </dd>
+          <div className="contact-info-grid">
+            {content.company.email ? (
+              <div className="contact-info-card">
+                <div className="contact-info-card__header">
+                  <span className="contact-info-card__icon" aria-hidden="true">mark_email_read</span>
+                  <h3>{t.emailLabel}</h3>
                 </div>
-              ) : null}
-              {content.company.phone ? (
-                <div>
-                  <dt>Telepon</dt>
-                  <dd>
+                <div className="contact-info-card__body">
+                  <p>
+                    <a href={`mailto:${content.company.email}`}>{content.company.email}</a>
+                  </p>
+                  <div className="contact-info-card__meta">
+                    <dt>{t.encryption}</dt>
+                    <dd>{t.encryptionLevel}</dd>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+
+            {content.company.phone ? (
+              <div className="contact-info-card">
+                <div className="contact-info-card__header">
+                  <span className="contact-info-card__icon" aria-hidden="true">phone_in_talk</span>
+                  <h3>{t.phoneLabel}</h3>
+                </div>
+                <div className="contact-info-card__body">
+                  <p>
                     <a href={`tel:${content.company.phone.replace(/\s/g, '')}`}>
                       {content.company.phone}
                     </a>
-                  </dd>
+                  </p>
+                  {content.company.workingHours ? (
+                    <div className="contact-info-card__meta">
+                      <dt>Jam Operasional</dt>
+                      <dd>{content.company.workingHours}</dd>
+                    </div>
+                  ) : null}
+                  <div className="contact-info-card__meta">
+                    <dt>{t.operationalStatus}</dt>
+                    <dd>{t.tenderActive}</dd>
+                  </div>
                 </div>
-              ) : null}
-              {content.company.address ? (
-                <div>
-                  <dt>Alamat</dt>
-                  <dd>{content.company.address}</dd>
-                </div>
-              ) : null}
-              {content.company.workingHours ? (
-                <div>
-                  <dt>Jam kerja</dt>
-                  <dd>{content.company.workingHours}</dd>
-                </div>
-              ) : null}
-            </dl>
+              </div>
+            ) : null}
 
-            {content.company.whatsappEnabled && content.company.whatsapp ? (
-              <a
-                className="button button--whatsapp"
-                href={createWhatsAppURL(
-                  content.company.whatsapp,
-                  content.company.whatsappMessage,
-                )}
-                rel="noreferrer"
-                target="_blank"
-              >
-                WhatsApp
-              </a>
+            {content.company.address ? (
+              <div className="contact-info-card">
+                <div className="contact-info-card__header">
+                  <span className="contact-info-card__icon" aria-hidden="true">location_city</span>
+                  <h3>{t.officeLabel}</h3>
+                </div>
+                <div className="contact-info-card__body">
+                  <p>{content.company.address}</p>
+                  <div className="contact-info-card__meta">
+                    <dt>{t.datumGPS}</dt>
+                    <dd>-6.2308° S, 106.8184° E</dd>
+                  </div>
+                </div>
+              </div>
             ) : null}
           </div>
+
+          {content.company.whatsappEnabled && content.company.whatsapp ? (
+            <div className="contact-verification">
+              <p className="contact-verification__title">{t.verificationLabel}</p>
+              <p className="contact-verification__description">{t.verificationDescription}</p>
+              <p className="contact-verification__note">{t.verificationNote}</p>
+              <div className="contact-verification__actions">
+                <a
+                  className="button button--whatsapp"
+                  href={createWhatsAppURL(
+                    content.company.whatsapp,
+                    content.company.whatsappMessage,
+                  )}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <span aria-hidden="true">chat</span>
+                  WhatsApp Bisnis Resmi
+                </a>
+                {content.company.phone ? (
+                  <a
+                    className="button button--ghost"
+                    href={`tel:${content.company.phone.replace(/\s/g, '')}`}
+                  >
+                    <span aria-hidden="true">call</span>
+                    Hubungi Kantor
+                  </a>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
     </>

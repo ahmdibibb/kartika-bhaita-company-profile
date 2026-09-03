@@ -1,6 +1,6 @@
 # Audit Report V1.3 — PT Kartika Bhaita
 
-Audit ini mencakup alur administrator, CRUD konten utama, publikasi bilingual, inquiry, media/dokumen, akses public, dan frontend responsive.
+Audit ini mencakup alur administrator, CRUD konten utama, publikasi bilingual, media/dokumen, akses public, dan frontend responsive.
 
 ## Ringkasan
 
@@ -11,7 +11,6 @@ Audit ini mencakup alur administrator, CRUD konten utama, publikasi bilingual, i
 - Administrator: satu akun Payload native email/password.
 - Database: PostgreSQL.
 - Media production: Cloudflare R2 bila environment R2 lengkap.
-- Inquiry: form public → validasi/Turnstile → PostgreSQL → CMS.
 
 ## CRUD dan workflow
 
@@ -56,13 +55,6 @@ Audit ini mencakup alur administrator, CRUD konten utama, publikasi bilingual, i
 - Media menghasilkan ukuran thumbnail/card/large untuk fallback responsive image.
 - Dokumen company profile menggunakan PDF dan dapat dibagikan ke kedua bahasa public.
 
-### Inquiry
-
-- Endpoint memvalidasi Origin, payload, honeypot, rate limit lokal, dan Turnstile bila aktif.
-- Public tidak dapat membaca collection Inquiries.
-- Record baru dibuat melalui server Payload dan dibaca admin pada CMS.
-- Tidak ada transactional email pada V1.
-
 ## Bahasa
 
 - Payload Admin i18n hanya Bahasa Indonesia.
@@ -83,9 +75,8 @@ Referensi visual hanya digunakan untuk prinsip hierarchy dan composition; layout
 - Public read mengikuti access control published/approved.
 - Secret production divalidasi dan tidak boleh memakai development fallback.
 - Payload `defaultDepth` dan `maxDepth` dibatasi.
-- Rate limiter inquiry yang ada bersifat in-memory; production sebaiknya ditambah Cloudflare rate limiting/shared limiter.
 - Cloudflare Access masih perlu dikonfigurasi di depan `/admin` sebelum production.
-- R2 dan Turnstile perlu credential production.
+- R2 perlu credential production.
 
 ## Runtime verification yang masih wajib di komputer developer
 

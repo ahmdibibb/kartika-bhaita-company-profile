@@ -10,6 +10,7 @@ import type {
   FooterContent,
   HomeContent,
   NavigationContent,
+  ProjectCategoryContent,
   ProjectContent,
   SeoContent,
   ServiceContent,
@@ -38,8 +39,16 @@ function booleanValue(value: unknown, fallback = false): boolean {
   return typeof value === 'boolean' ? value : fallback
 }
 
+function filled(value: unknown, fallback: string): string {
+  return typeof value === 'string' && value.trim() ? value.trim() : fallback
+}
+
 function relationTitle(value: unknown): string | undefined {
   return isRecord(value) && typeof value.name === 'string' ? value.name : undefined
+}
+
+function relationSlug(value: unknown): string | undefined {
+  return isRecord(value) && typeof value.slug === 'string' ? value.slug : undefined
 }
 
 const PAYLOAD_LOCALE = 'id-ID' as const
@@ -65,11 +74,13 @@ function fallbackHome(): HomeContent {
         'Fondasi kuat untuk pekerjaan yang dapat dipertanggungjawabkan'
     },
     contact: {
+      ctaLabel: 'Hubungi perusahaan',
+      ctaUrl: '/contact',
       description:
-        'Sampaikan kebutuhan awal proyek melalui kanal resmi perusahaan.',
-      eyebrow: 'Mulai percakapan',
+        'Hubungi perusahaan melalui email atau WhatsApp untuk diskusi proyek dan kebutuhan teknis.',
+      eyebrow: 'Konsultasi & Tender Resmi',
       title:
-        'Diskusikan kebutuhan proyek'
+        'Mari Wujudkan Infrastruktur Masa Depan'
     },
     hero: {
       description:
@@ -183,19 +194,21 @@ function mapHome(doc: UnknownRecord): HomeContent {
       title: text(about.title, fallback.about.title)
     },
     contact: {
-      description: text(contact.description, fallback.contact.description),
-      eyebrow: text(contact.eyebrow, fallback.contact.eyebrow),
-      title: text(contact.title, fallback.contact.title)
+      ctaLabel: filled(contact.ctaLabel, fallback.contact.ctaLabel),
+      ctaUrl: filled(contact.ctaUrl, fallback.contact.ctaUrl),
+      description: filled(contact.description, fallback.contact.description),
+      eyebrow: filled(contact.eyebrow, fallback.contact.eyebrow),
+      title: filled(contact.title, fallback.contact.title)
     },
     hero: {
-      description: text(hero.description, fallback.hero.description),
-      eyebrow: text(hero.eyebrow, fallback.hero.eyebrow),
+      description: filled(hero.description, fallback.hero.description),
+      eyebrow: filled(hero.eyebrow, fallback.hero.eyebrow),
       image: normalizeMedia(hero.image),
-      primaryCtaLabel: text(hero.primaryCtaLabel, fallback.hero.primaryCtaLabel),
-      primaryCtaUrl: text(hero.primaryCtaUrl, fallback.hero.primaryCtaUrl),
-      secondaryCtaLabel: text(hero.secondaryCtaLabel, fallback.hero.secondaryCtaLabel),
-      secondaryCtaUrl: text(hero.secondaryCtaUrl, fallback.hero.secondaryCtaUrl),
-      title: text(hero.title, fallback.hero.title)
+      primaryCtaLabel: filled(hero.primaryCtaLabel, fallback.hero.primaryCtaLabel),
+      primaryCtaUrl: filled(hero.primaryCtaUrl, fallback.hero.primaryCtaUrl),
+      secondaryCtaLabel: filled(hero.secondaryCtaLabel, fallback.hero.secondaryCtaLabel),
+      secondaryCtaUrl: filled(hero.secondaryCtaUrl, fallback.hero.secondaryCtaUrl),
+      title: filled(hero.title, fallback.hero.title)
     },
     statistics
   }
@@ -256,6 +269,7 @@ function mapProject(doc: UnknownRecord): ProjectContent | null {
 
   return {
     category: relationTitle(doc.category),
+    categorySlug: relationSlug(doc.category),
     client: text(doc.client) || undefined,
     completionYear: numberValue(doc.completionYear),
     description: text(doc.description),
@@ -301,6 +315,22 @@ function mapCertification(doc: UnknownRecord): CertificationContent | null {
   }
 }
 
+function mapProjectCategory(doc: UnknownRecord): ProjectCategoryContent | null {
+  if (
+    (typeof doc.id !== 'string' && typeof doc.id !== 'number') ||
+    typeof doc.name !== 'string' ||
+    typeof doc.slug !== 'string'
+  ) {
+    return null
+  }
+
+  return {
+    id: doc.id,
+    name: doc.name,
+    slug: doc.slug
+  }
+}
+
 function mapClient(doc: UnknownRecord): ClientContent | null {
   if (
     (typeof doc.id !== 'string' && typeof doc.id !== 'number') ||
@@ -328,6 +358,7 @@ async function loadSiteContent(): Promise<SiteContent> {
       footer: fallbackFooter(),
       home: fallbackHome(),
       navigation: fallbackNavigation(),
+      projectCategories: [],
       projects: [],
       seo: fallbackSeo(),
       services: []
@@ -342,6 +373,7 @@ async function loadSiteContent(): Promise<SiteContent> {
       footerResult,
       seoResult,
       servicesResult,
+      projectCategoriesResult,
       projectsResult,
       certificationsResult,
       clientsResult
@@ -402,6 +434,16 @@ async function loadSiteContent(): Promise<SiteContent> {
         }
       }),
       payload.find({
+        collection: 'project-categories',
+        depth: 0,
+        draft: false,
+        fallbackLocale: false,
+        limit: 100,
+        locale: PAYLOAD_LOCALE,
+        overrideAccess: false,
+        sort: 'sortOrder'
+      }),
+      payload.find({
         collection: 'projects',
         depth: 2,
         draft: false,
@@ -446,6 +488,9 @@ async function loadSiteContent(): Promise<SiteContent> {
     const services = servicesResult.docs
       .map((doc) => mapService(record(doc)))
       .filter((doc): doc is ServiceContent => doc !== null)
+    const projectCategories = projectCategoriesResult.docs
+      .map((doc) => mapProjectCategory(record(doc)))
+      .filter((doc): doc is ProjectCategoryContent => doc !== null)
     const projects = projectsResult.docs
       .map((doc) => mapProject(record(doc)))
       .filter((doc): doc is ProjectContent => doc !== null)
@@ -498,6 +543,7 @@ async function loadSiteContent(): Promise<SiteContent> {
         ctaUrl: text(navigationDoc.ctaUrl, fallbackNavigation().ctaUrl),
         items: navigationItems.length ? navigationItems : fallbackNavigation().items
       },
+      projectCategories,
       projects,
       seo: {
         description: text(seoDoc.description, fallbackSeo().description),
@@ -520,6 +566,7 @@ async function loadSiteContent(): Promise<SiteContent> {
       footer: fallbackFooter(),
       home: fallbackHome(),
       navigation: fallbackNavigation(),
+      projectCategories: [],
       projects: [],
       seo: fallbackSeo(),
       services: []

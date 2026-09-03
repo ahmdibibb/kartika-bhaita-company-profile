@@ -47,6 +47,8 @@ export type HomeContent = {
     title: string
   }
   contact: {
+    ctaLabel: string
+    ctaUrl: string
     description: string
     eyebrow: string
     title: string
@@ -83,8 +85,15 @@ export type ServiceContent = {
   title: string
 }
 
+export type ProjectCategoryContent = {
+  id: number | string
+  name: string
+  slug: string
+}
+
 export type ProjectContent = {
   category?: string
+  categorySlug?: string
   client?: string
   completionYear?: number
   description: string
@@ -160,6 +169,7 @@ export type SiteContent = {
   footer: FooterContent
   home: HomeContent
   navigation: NavigationContent
+  projectCategories: ProjectCategoryContent[]
   projects: ProjectContent[]
   seo: SeoContent
   services: ServiceContent[]

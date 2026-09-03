@@ -70,7 +70,9 @@ export default async function ProjectDetailPage({ params }: Props) {
   const related = content.projects
     .filter((candidate) => candidate.id !== project.id)
     .filter((candidate) =>
-      project.category ? candidate.category === project.category : true,
+      project.categorySlug
+        ? candidate.categorySlug === project.categorySlug
+        : true,
     )
     .slice(0, 3)
 

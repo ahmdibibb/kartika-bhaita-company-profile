@@ -95,7 +95,7 @@ Target flow:
 
 Buat Self-hosted Access Application untuk hostname production dan lindungi minimal `/admin*` serta endpoint autentikasi Payload `/api/admins*`. Allow hanya email administrator perusahaan. Gunakan One-time PIN sebagai identity provider.
 
-`/api/inquiries` harus tetap public karena digunakan contact form. Endpoint content lain tetap dilindungi oleh access control Payload.
+Endpoint content lain tetap dilindungi oleh access control Payload.
 
 Cloudflare Access bukan pengganti login Payload. Keduanya digunakan bersama.
 
@@ -128,35 +128,7 @@ NEXT_PUBLIC_CLOUDFLARE_IMAGE_BASE_URL=https://www.domain-perusahaan.com
 
 Frontend membuat responsive `srcset` dan meminta format otomatis. Tanpa nilai ini, frontend menggunakan URL media yang diberikan Payload.
 
-## 8. Cloudflare Turnstile
-
-Buat widget Turnstile untuk domain website.
-
-```env
-NEXT_PUBLIC_TURNSTILE_SITE_KEY=
-TURNSTILE_SECRET_KEY=
-```
-
-Form menggunakan action `contact-form`. Server memeriksa success, hostname production, dan action.
-
-## 9. Inquiry
-
-V1 tidak mengirim transactional email.
-
-Flow:
-
-```text
-Contact Form
-  -> Zod validation
-  -> Honeypot
-  -> Turnstile
-  -> PostgreSQL
-  -> Payload CMS / Inquiries
-```
-
-Admin melakukan follow-up secara manual dan mengubah status `new`, `contacted`, `qualified`, `closed`, atau `spam`.
-
-## 10. Production checks
+## 8. Production checks
 
 Sebelum deploy:
 
@@ -169,4 +141,4 @@ npm run lint
 npm run build
 ```
 
-Pastikan production mempunyai `NEXT_PUBLIC_SITE_URL` HTTPS, `PAYLOAD_SECRET`, `REVALIDATION_SECRET`, `DATABASE_URL`, provider terjemahan, konfigurasi R2, dan Turnstile.
+Pastikan production mempunyai `NEXT_PUBLIC_SITE_URL` HTTPS, `PAYLOAD_SECRET`, `REVALIDATION_SECRET`, `DATABASE_URL`, provider terjemahan, dan konfigurasi R2.

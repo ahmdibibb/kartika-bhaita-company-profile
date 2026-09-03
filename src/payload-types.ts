@@ -75,7 +75,6 @@ export interface Config {
     projects: Project;
     certifications: Certification;
     clients: Client;
-    inquiries: Inquiry;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -91,7 +90,6 @@ export interface Config {
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     certifications: CertificationsSelect<false> | CertificationsSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
-    inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -312,11 +310,16 @@ export interface Service {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Kategori ini tampil sebagai filter di halaman Proyek. Hubungkan ke masing-masing proyek agar filter berfungsi.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "project-categories".
  */
 export interface ProjectCategory {
   id: number;
+  /**
+   * Nama kategori tampil di kartu proyek dan sebagai pilihan filter di halaman daftar Proyek.
+   */
   name: string;
   /**
    * Bagian dari alamat URL halaman ini. Terisi otomatis, tidak perlu diubah kecuali ada alasan khusus.
@@ -373,7 +376,7 @@ export interface Project {
    */
   projectStatus: 'planned' | 'in-progress' | 'completed';
   /**
-   * Pilih kategori yang sesuai untuk proyek ini.
+   * Kategori ini menentukan filter di halaman Proyek dan label yang tampil pada kartu serta halaman detail.
    */
   category?: (number | null) | ProjectCategory;
   /**
@@ -506,28 +509,6 @@ export interface Client {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "inquiries".
- */
-export interface Inquiry {
-  id: number;
-  name: string;
-  company?: string | null;
-  email: string;
-  phone: string;
-  projectType: 'building' | 'infrastructure' | 'energy' | 'other';
-  projectLocation?: string | null;
-  message: string;
-  locale: 'id' | 'en';
-  source?: string | null;
-  /**
-   * Ubah status ini untuk melacak progress tindak lanjut permintaan.
-   */
-  status: 'new' | 'contacted' | 'qualified' | 'closed' | 'spam';
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -581,10 +562,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'clients';
         value: number | Client;
-      } | null)
-    | ({
-        relationTo: 'inquiries';
-        value: number | Inquiry;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -840,24 +817,6 @@ export interface ClientsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "inquiries_select".
- */
-export interface InquiriesSelect<T extends boolean = true> {
-  name?: T;
-  company?: T;
-  email?: T;
-  phone?: T;
-  projectType?: T;
-  projectLocation?: T;
-  message?: T;
-  locale?: T;
-  source?: T;
-  status?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -990,9 +949,21 @@ export interface Homepage {
      * Gambar latar belakang di bagian hero. Disarankan resolusi minimal 1920×1080 piksel.
      */
     image?: (number | null) | Media;
+    /**
+     * Teks yang tampil pada tombol utama hero di halaman depan.
+     */
     primaryCtaLabel?: string | null;
+    /**
+     * Gunakan #projects agar tombol menggulir ke portofolio di halaman yang sama.
+     */
     primaryCtaUrl?: string | null;
+    /**
+     * Teks yang tampil pada tombol kedua hero di halaman depan.
+     */
     secondaryCtaLabel?: string | null;
+    /**
+     * Gunakan #contact agar tombol menuju bagian ajakan kontak di halaman yang sama.
+     */
     secondaryCtaUrl?: string | null;
   };
   /**
@@ -1019,12 +990,20 @@ export interface Homepage {
     image?: (number | null) | Media;
   };
   /**
-   * Bagian ajakan menghubungi perusahaan di bagian bawah halaman utama.
+   * Blok CTA di bagian bawah halaman depan (id #contact). Teks tombol hero kedua biasanya mengarah ke sini.
    */
   contact?: {
     eyebrow?: string | null;
     title?: string | null;
     description?: string | null;
+    /**
+     * Teks tombol pada blok ajakan kontak halaman depan.
+     */
+    ctaLabel?: string | null;
+    /**
+     * Tujuan tombol, misalnya /contact atau /kontak sesuai tautan publik.
+     */
+    ctaUrl?: string | null;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -1057,14 +1036,19 @@ export interface Navigation {
   createdAt?: string | null;
 }
 /**
+ * Footer publik menampilkan logo, nama, ikon media sosial (dari menu Perusahaan), tautan navigasi, tautan legal, dan hak cipta.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "footer".
  */
 export interface Footer {
   id: number;
+  /**
+   * Tidak ditampilkan pada footer publik yang sekarang sederhana. Field ini dipertahankan agar data lama tidak hilang.
+   */
   description?: string | null;
   /**
-   * Tautan ke halaman legal seperti Kebijakan Privasi atau Syarat & Ketentuan. Opsional.
+   * Tautan seperti Kebijakan Privasi atau Syarat & Ketentuan. Tampil di baris bawah footer, di samping menu navigasi.
    */
   legalLinks?:
     | {
@@ -1165,6 +1149,8 @@ export interface HomepageSelect<T extends boolean = true> {
         eyebrow?: T;
         title?: T;
         description?: T;
+        ctaLabel?: T;
+        ctaUrl?: T;
       };
   _status?: T;
   updatedAt?: T;

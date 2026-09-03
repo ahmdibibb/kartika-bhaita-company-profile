@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { PageIntro } from '@/components/PageIntro'
 import { ProjectCard } from '@/components/ProjectCard'
+import { ProjectCategoryFilter } from '@/components/ProjectCategoryFilter'
 import { getSiteContent } from '@/lib/content'
 import { messages } from '@/lib/messages'
 import { absoluteURL, localizedPath } from '@/lib/paths'
@@ -9,6 +10,12 @@ import { absoluteURL, localizedPath } from '@/lib/paths'
 export const revalidate = 300
 
 const t = messages.projects
+
+type Props = {
+  searchParams: Promise<{
+    kategori?: string | string[]
+  }>
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const pathname = localizedPath('projects')
@@ -22,8 +29,20 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export default async function ProjectsPage() {
+export default async function ProjectsPage({ searchParams }: Props) {
   const content = await getSiteContent()
+  const params = await searchParams
+  const requestedSlug = Array.isArray(params.kategori)
+    ? params.kategori[0]
+    : params.kategori
+  const selectedSlug = content.projectCategories.some(
+    (category) => category.slug === requestedSlug
+  )
+    ? requestedSlug
+    : undefined
+  const visibleProjects = selectedSlug
+    ? content.projects.filter((project) => project.categorySlug === selectedSlug)
+    : content.projects
 
   return (
     <>
@@ -34,9 +53,14 @@ export default async function ProjectsPage() {
       />
       <section className="section section--white">
         <div className="shell">
-          {content.projects.length ? (
+          <ProjectCategoryFilter
+            allLabel={t.allCategories}
+            categories={content.projectCategories}
+            selectedSlug={selectedSlug}
+          />
+          {visibleProjects.length ? (
             <div className="project-grid project-grid--listing">
-              {content.projects.map((project) => (
+              {visibleProjects.map((project) => (
                 <ProjectCard
                   key={project.id}
                   project={project}
@@ -47,7 +71,7 @@ export default async function ProjectsPage() {
           ) : (
             <div className="verified-empty">
               <span>{messages.common.portfolioLabel} / {messages.common.updateLabel}</span>
-              <p>Belum ada proyek terverifikasi yang dipublikasikan.</p>
+              <p>{selectedSlug ? t.emptyCategory : t.empty}</p>
             </div>
           )}
         </div>

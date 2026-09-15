@@ -102,15 +102,11 @@ export interface Config {
   globals: {
     company: Company;
     homepage: Homepage;
-    navigation: Navigation;
-    footer: Footer;
     'seo-defaults': SeoDefault;
   };
   globalsSelect: {
     company: CompanySelect<false> | CompanySelect<true>;
     homepage: HomepageSelect<false> | HomepageSelect<true>;
-    navigation: NavigationSelect<false> | NavigationSelect<true>;
-    footer: FooterSelect<false> | FooterSelect<true>;
     'seo-defaults': SeoDefaultsSelect<false> | SeoDefaultsSelect<true>;
   };
   locale: 'id-ID';
@@ -962,7 +958,7 @@ export interface Homepage {
      */
     secondaryCtaLabel?: string | null;
     /**
-     * Gunakan #contact agar tombol menuju bagian ajakan kontak di halaman yang sama.
+     * Tautan tombol kedua, misalnya /contact untuk halaman kontak.
      */
     secondaryCtaUrl?: string | null;
   };
@@ -1005,58 +1001,6 @@ export interface Homepage {
      */
     ctaUrl?: string | null;
   };
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "navigation".
- */
-export interface Navigation {
-  id: number;
-  /**
-   * Daftar menu yang tampil di bagian atas website. Klik "+ Tambah Menu Navigasi" untuk menambahkan menu baru.
-   */
-  items?:
-    | {
-        label: string;
-        url: string;
-        /**
-         * Centang jika link menuju website lain agar tidak meninggalkan website kita.
-         */
-        newTab?: boolean | null;
-        id?: string | null;
-      }[]
-    | null;
-  ctaLabel?: string | null;
-  ctaUrl?: string | null;
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * Footer publik menampilkan logo, nama, ikon media sosial (dari menu Perusahaan), tautan navigasi, tautan legal, dan hak cipta.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer".
- */
-export interface Footer {
-  id: number;
-  /**
-   * Tidak ditampilkan pada footer publik yang sekarang sederhana. Field ini dipertahankan agar data lama tidak hilang.
-   */
-  description?: string | null;
-  /**
-   * Tautan seperti Kebijakan Privasi atau Syarat & Ketentuan. Tampil di baris bawah footer, di samping menu navigasi.
-   */
-  legalLinks?:
-    | {
-        label: string;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1151,44 +1095,6 @@ export interface HomepageSelect<T extends boolean = true> {
         description?: T;
         ctaLabel?: T;
         ctaUrl?: T;
-      };
-  _status?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "navigation_select".
- */
-export interface NavigationSelect<T extends boolean = true> {
-  items?:
-    | T
-    | {
-        label?: T;
-        url?: T;
-        newTab?: T;
-        id?: T;
-      };
-  ctaLabel?: T;
-  ctaUrl?: T;
-  _status?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer_select".
- */
-export interface FooterSelect<T extends boolean = true> {
-  description?: T;
-  legalLinks?:
-    | T
-    | {
-        label?: T;
-        url?: T;
-        id?: T;
       };
   _status?: T;
   updatedAt?: T;

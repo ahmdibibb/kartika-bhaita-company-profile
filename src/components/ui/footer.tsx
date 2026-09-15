@@ -1,110 +1,98 @@
-import type { ReactNode } from 'react'
-
-import { Button } from '@/components/ui/button'
-
 interface FooterProps {
-  logo: ReactNode
-  brandName: string
-  homeHref?: string
-  socialLinks: Array<{
-    icon: ReactNode
-    href: string
-    label: string
-  }>
-  mainLinks: Array<{
-    href: string
-    label: string
-  }>
-  legalLinks: Array<{
-    href: string
-    label: string
-  }>
-  copyright: {
-    text: string
-    license?: string
-  }
+  companyName: string
+  address?: string
+  email?: string
+  phone?: string
+  whatsapp?: string
 }
 
 export function Footer({
-  logo,
-  brandName,
-  homeHref = '/',
-  socialLinks,
-  mainLinks,
-  legalLinks,
-  copyright
+  companyName,
+  address,
+  email,
+  phone,
+  whatsapp
 }: FooterProps) {
+  const hasLocation = Boolean(address)
+  const hasContact = Boolean(email || phone || whatsapp)
+
   return (
-    <footer className="site-footer bg-black pb-6 pt-16 text-white lg:pb-8 lg:pt-24">
+    <footer className="site-footer relative border-t border-zinc-200 bg-zinc-50 py-10 text-zinc-600 lg:py-14">
       <div className="mx-auto max-w-[var(--shell)] px-4 lg:px-8">
-        <div className="md:flex md:items-start md:justify-between">
-          <a
-            aria-label={brandName}
-            className="flex items-center gap-x-2"
-            href={homeHref}
-          >
-            {logo}
-            <span className="text-xl font-bold uppercase tracking-tight">{brandName}</span>
-          </a>
-          {socialLinks.length ? (
-            <ul className="mt-6 flex list-none space-x-3 md:mt-0">
-              {socialLinks.map((link) => (
-                <li key={`${link.label}-${link.href}`}>
-                  <Button
-                    asChild
-                    className="h-10 w-10 rounded-full"
-                    size="icon"
-                    variant="secondary"
-                  >
-                    <a
-                      aria-label={link.label}
-                      href={link.href}
-                      rel="noreferrer"
-                      target="_blank"
-                    >
-                      {link.icon}
-                    </a>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-        <div className="mt-6 border-t border-white/15 pt-6 md:mt-4 md:pt-8 lg:grid lg:grid-cols-10">
-          <nav className="lg:col-[4/11] lg:mt-0">
-            <ul className="-mx-2 -my-1 flex list-none flex-wrap lg:justify-end">
-              {mainLinks.map((link) => (
-                <li className="mx-2 my-1 shrink-0" key={`${link.label}-${link.href}`}>
-                  <a
-                    className="text-sm uppercase tracking-wide text-white/70 hover:text-[#6AB0DE] transition-colors"
-                    href={link.href}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          {legalLinks.length ? (
-            <div className="mt-6 lg:col-[4/11] lg:mt-0">
-              <ul className="-mx-3 -my-1 flex list-none flex-wrap lg:justify-end">
-                {legalLinks.map((link) => (
-                  <li className="mx-3 my-1 shrink-0" key={`${link.label}-${link.href}`}>
-                    <a
-                      className="text-sm text-white/40 hover:text-white/70 transition-colors"
-                      href={link.href}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 lg:gap-12">
+          <div className="md:col-span-5 lg:col-span-5">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-zinc-900 text-sm font-bold text-white shadow-sm">
+                KB
+              </span>
+              <span className="font-display text-lg font-bold tracking-tight text-zinc-900">
+                {companyName}
+              </span>
             </div>
-          ) : null}
-          <div className="mt-6 text-sm leading-6 whitespace-nowrap text-white/40 lg:col-[1/4] lg:row-[1/3] lg:mt-0">
-            <div>{copyright.text}</div>
-            {copyright.license ? <div>{copyright.license}</div> : null}
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600">
+              Mitra terpercaya jasa konstruksi, konsultan struktur, dan solusi keteknikan sipil terintegrasi dengan standar keandalan tinggi.
+            </p>
           </div>
+
+          <div className="md:col-span-4 lg:col-span-4">
+            {hasLocation ? (
+              <div>
+                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-900">
+                  Kantor Operasional
+                </h3>
+                <p className="whitespace-pre-line text-sm leading-relaxed text-zinc-600">{address}</p>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="md:col-span-3 lg:col-span-3">
+            {hasContact ? (
+              <div>
+                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-900">
+                  Hubungi Kami
+                </h3>
+                <ul className="space-y-1.5 text-sm leading-relaxed text-zinc-600">
+                  {email ? (
+                    <li>
+                      <a
+                        className="transition-colors hover:text-zinc-900"
+                        href={`mailto:${email}`}
+                      >
+                        {email}
+                      </a>
+                    </li>
+                  ) : null}
+                  {phone ? (
+                    <li>
+                      <a
+                        className="transition-colors hover:text-zinc-900"
+                        href={`tel:${phone.replace(/\s/g, '')}`}
+                      >
+                        {phone}
+                      </a>
+                    </li>
+                  ) : null}
+                  {whatsapp ? (
+                    <li>
+                      <a
+                        className="inline-flex items-center gap-1.5 text-emerald-600 transition-colors hover:text-emerald-700"
+                        href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`}
+                        rel="noreferrer"
+                        target="_blank"
+                      >
+                        <span>WhatsApp: {whatsapp}</span>
+                      </a>
+                    </li>
+                  ) : null}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-zinc-200 pt-6 text-center text-xs text-zinc-500 sm:flex sm:items-center sm:justify-between sm:text-left">
+          <p>© {new Date().getFullYear()} {companyName}. Hak cipta dilindungi undang-undang.</p>
+          <p className="mt-2 sm:mt-0 text-zinc-500">Standar Mutu & Tata Kelola Perusahaan Terintegrasi</p>
         </div>
       </div>
     </footer>

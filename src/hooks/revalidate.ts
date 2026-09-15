@@ -7,7 +7,13 @@ import type {
 
 function revalidatePublicLayout(): void {
   try {
+    // Revalidate the layout (wraps all pages)
     revalidatePath('/', 'layout')
+    // Also explicitly revalidate key public pages
+    revalidatePath('/', 'page')
+    revalidatePath('/projects', 'page')
+    revalidatePath('/services', 'page')
+    revalidatePath('/contact', 'page')
   } catch {
     // Next.js 16 throws when revalidatePath is called during render
     // (e.g. when Payload admin panel renders a create/edit page that

@@ -89,7 +89,7 @@ function fallbackHome(): HomeContent {
       primaryCtaLabel: 'Lihat proyek',
       primaryCtaUrl: '#projects',
       secondaryCtaLabel: 'Hubungi perusahaan',
-      secondaryCtaUrl: '#contact',
+      secondaryCtaUrl: '/contact',
       title:
         'Membangun dengan disiplin teknis'
     },
@@ -97,7 +97,8 @@ function fallbackHome(): HomeContent {
   }
 }
 
-function fallbackNavigation(): NavigationContent {
+// Navigation dan Footer sekarang diatur melalui code, bukan CMS
+function getNavigationContent(): NavigationContent {
   return {
     ctaLabel: 'Hubungi kami',
     ctaUrl: '/contact',
@@ -122,7 +123,7 @@ function fallbackNavigation(): NavigationContent {
   }
 }
 
-function fallbackFooter(): FooterContent {
+function getFooterContent(): FooterContent {
   return {
     description:
       'Informasi perusahaan, layanan, dan proyek yang telah disetujui untuk publikasi.',
@@ -355,9 +356,9 @@ async function loadSiteContent(): Promise<SiteContent> {
       certifications: [],
       clients: [],
       company: fallbackCompany(),
-      footer: fallbackFooter(),
+      footer: getFooterContent(),
       home: fallbackHome(),
-      navigation: fallbackNavigation(),
+      navigation: getNavigationContent(),
       projectCategories: [],
       projects: [],
       seo: fallbackSeo(),
@@ -369,8 +370,6 @@ async function loadSiteContent(): Promise<SiteContent> {
     const [
       companyResult,
       homeResult,
-      navigationResult,
-      footerResult,
       seoResult,
       servicesResult,
       projectCategoriesResult,
@@ -393,22 +392,6 @@ async function loadSiteContent(): Promise<SiteContent> {
         locale: PAYLOAD_LOCALE,
         overrideAccess: false,
         slug: 'homepage'
-      }),
-      payload.findGlobal({
-        depth: 1,
-        draft: false,
-        fallbackLocale: false,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        slug: 'navigation'
-      }),
-      payload.findGlobal({
-        depth: 1,
-        draft: false,
-        fallbackLocale: false,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        slug: 'footer'
       }),
       payload.findGlobal({
         depth: 2,
@@ -501,48 +484,15 @@ async function loadSiteContent(): Promise<SiteContent> {
       .map((doc) => mapClient(record(doc)))
       .filter((doc): doc is ClientContent => doc !== null)
 
-    const navigationDoc = record(navigationResult)
-    const navigationItems = Array.isArray(navigationDoc.items)
-      ? navigationDoc.items
-          .filter(isRecord)
-          .map((item) => ({
-            label: text(item.label),
-            newTab: booleanValue(item.newTab),
-            url: text(item.url)
-          }))
-          .filter((item) => item.label && item.url)
-      : []
-
-    const footerDoc = record(footerResult)
-    const legalLinks = Array.isArray(footerDoc.legalLinks)
-      ? footerDoc.legalLinks
-          .filter(isRecord)
-          .map((item) => ({
-            label: text(item.label),
-            url: text(item.url)
-          }))
-          .filter((item) => item.label && item.url)
-      : []
-
     const seoDoc = record(seoResult)
 
     return {
       certifications,
       clients,
       company: mapCompany(record(companyResult)),
-      footer: {
-        description: text(footerDoc.description, fallbackFooter().description),
-        legalLinks
-      },
+      footer: getFooterContent(),
       home: mapHome(record(homeResult)),
-      navigation: {
-        ctaLabel: text(
-          navigationDoc.ctaLabel,
-          fallbackNavigation().ctaLabel,
-        ),
-        ctaUrl: text(navigationDoc.ctaUrl, fallbackNavigation().ctaUrl),
-        items: navigationItems.length ? navigationItems : fallbackNavigation().items
-      },
+      navigation: getNavigationContent(),
       projectCategories,
       projects,
       seo: {
@@ -563,9 +513,9 @@ async function loadSiteContent(): Promise<SiteContent> {
       certifications: [],
       clients: [],
       company: fallbackCompany(),
-      footer: fallbackFooter(),
+      footer: getFooterContent(),
       home: fallbackHome(),
-      navigation: fallbackNavigation(),
+      navigation: getNavigationContent(),
       projectCategories: [],
       projects: [],
       seo: fallbackSeo(),

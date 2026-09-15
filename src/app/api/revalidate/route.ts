@@ -9,11 +9,33 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ message: 'Unauthorized.' }, { status: 401 })
   }
 
-  revalidatePath('/id', 'layout')
-  revalidatePath('/en', 'layout')
+  revalidatePath('/', 'layout')
+  revalidatePath('/', 'page')
+  revalidatePath('/projects', 'page')
+  revalidatePath('/services', 'page')
+  revalidatePath('/contact', 'page')
 
   return NextResponse.json({
     message: 'Public content cache was revalidated.',
     revalidatedAt: new Date().toISOString()
   })
 }
+
+// Development-only: GET endpoint to manually revalidate without secret
+export async function GET(): Promise<NextResponse> {
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ message: 'Not available in production' }, { status: 403 })
+  }
+
+  revalidatePath('/', 'layout')
+  revalidatePath('/', 'page')
+  revalidatePath('/projects', 'page')
+  revalidatePath('/services', 'page')
+  revalidatePath('/contact', 'page')
+
+  return NextResponse.json({
+    message: 'Cache revalidated (development mode).',
+    revalidatedAt: new Date().toISOString()
+  })
+}
+

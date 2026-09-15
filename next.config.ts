@@ -41,6 +41,15 @@ const nextConfig: NextConfig = {
       }
     ]
   },
+  async rewrites() {
+    return [
+      { source: '/kontak', destination: '/contact' },
+      { source: '/layanan', destination: '/services' },
+      { source: '/layanan/:slug*', destination: '/services/:slug*' },
+      { source: '/proyek', destination: '/projects' },
+      { source: '/proyek/:slug*', destination: '/projects/:slug*' }
+    ]
+  },
   turbopack: {
     root: path.resolve(dirname)
   },

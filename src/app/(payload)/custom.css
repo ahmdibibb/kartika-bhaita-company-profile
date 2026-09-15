@@ -1,10 +1,56 @@
-:root {
+/* Custom Admin Styling for PT Kartika Bhaita CMS */
+
+/* Light Theme */
+:root,
+html[data-theme='light'] {
   --theme-elevation-0: #f5f8fa;
   --theme-elevation-50: #ffffff;
+  --theme-elevation-100: #e8edf2;
+  --theme-elevation-150: #dce5ec;
+  --theme-elevation-200: #cad6e2;
+  --theme-elevation-250: #b8c8d6;
+  --theme-elevation-300: #9cb4c7;
+  --theme-elevation-350: #809fb7;
+  --theme-elevation-400: #658ba8;
+  --theme-elevation-450: #4e7696;
+  --theme-elevation-500: #3a6283;
+  --theme-elevation-550: #295071;
+  --theme-elevation-600: #1e3f5c;
+  --theme-elevation-650: #17334d;
+  --theme-elevation-700: #12293e;
+  --theme-elevation-750: #0e2235;
   --theme-elevation-800: #102b43;
+  --theme-elevation-850: #0c2134;
   --theme-elevation-900: #0a1c2d;
+  --theme-elevation-950: #081624;
   --theme-elevation-1000: #061421;
   --theme-success-500: #137a4a;
+}
+
+/* Dark Theme */
+html[data-theme='dark'] {
+  --theme-elevation-0: #071524;
+  --theme-elevation-50: #0c2035;
+  --theme-elevation-100: #122a44;
+  --theme-elevation-150: #1a3857;
+  --theme-elevation-200: #234970;
+  --theme-elevation-250: #2f5c8a;
+  --theme-elevation-300: #3d70a3;
+  --theme-elevation-350: #4e85bb;
+  --theme-elevation-400: #6299d0;
+  --theme-elevation-450: #77ace1;
+  --theme-elevation-500: #8ebdee;
+  --theme-elevation-550: #a3cbf3;
+  --theme-elevation-600: #b7d7f7;
+  --theme-elevation-650: #cbe2fa;
+  --theme-elevation-700: #dcebfa;
+  --theme-elevation-750: #e7f2fc;
+  --theme-elevation-800: #edf5fb;
+  --theme-elevation-850: #f3f8fd;
+  --theme-elevation-900: #f8fbfe;
+  --theme-elevation-950: #fcfeff;
+  --theme-elevation-1000: #ffffff;
+  --theme-success-500: #27ab6e;
 }
 
 .template-default__wrap {
@@ -13,4 +59,15 @@
 
 .nav {
   border-right-color: rgba(16, 43, 67, 0.18);
+}
+
+/* Ensure pill buttons (Buat Baru, Unggah Massal, Kolom, Filter, Lokal) have optimal contrast and clear borders */
+.pill {
+  border: 1px solid var(--theme-elevation-200);
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pill:hover {
+  border-color: var(--theme-elevation-300);
 }

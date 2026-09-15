@@ -16,9 +16,7 @@ import { ProjectCategories } from '@/collections/ProjectCategories'
 import { Projects } from '@/collections/Projects'
 import { Services } from '@/collections/Services'
 import { Company } from '@/globals/Company'
-import { Footer } from '@/globals/Footer'
 import { Homepage } from '@/globals/Homepage'
-import { Navigation } from '@/globals/Navigation'
 import { SeoDefaults } from '@/globals/SeoDefaults'
 import {
   optionalEnv,
@@ -86,7 +84,7 @@ export default buildConfig({
   experimental: {
     localizeStatus: true
   },
-  globals: [Company, Homepage, Navigation, Footer, SeoDefaults],
+  globals: [Company, Homepage, SeoDefaults],
   i18n: {
     fallbackLanguage: 'id',
     supportedLanguages: { id },

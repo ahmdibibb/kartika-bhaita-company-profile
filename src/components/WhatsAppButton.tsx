@@ -1,3 +1,5 @@
+import { MessageCircle } from 'lucide-react'
+
 import { createWhatsAppURL } from '@/lib/whatsapp'
 import type { CompanyContent } from '@/lib/types'
 
@@ -18,9 +20,9 @@ export function WhatsAppButton({ company }: Props) {
       rel="noreferrer"
       target="_blank"
     >
-      <span aria-hidden="true">WA</span>
+      <MessageCircle aria-hidden="true" className="h-5 w-5 shrink-0" />
       <span className="whatsapp-button__label">
-        WhatsApp kami
+        Hubungi WhatsApp
       </span>
     </a>
   )

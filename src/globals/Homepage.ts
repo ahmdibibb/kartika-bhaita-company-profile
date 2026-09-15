@@ -111,11 +111,11 @@ export const Homepage: GlobalConfig = {
               label: 'URL tombol kedua',
               admin: {
                 description:
-                  'Gunakan #contact agar tombol menuju bagian ajakan kontak di halaman yang sama.',
-                placeholder: 'Contoh: #contact',
+                  'Tautan tombol kedua, misalnya /contact untuk halaman kontak.',
+                placeholder: 'Contoh: /contact',
                 width: '50%'
               },
-              defaultValue: '#contact'
+              defaultValue: '/contact'
             }
           ]
         }

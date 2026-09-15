@@ -16,8 +16,18 @@ type Props = {
 
 export function Header({ company, navigation }: Props) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const menuId = useId()
   const t = messages.common
+
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 20)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     if (!open) {
@@ -42,16 +52,22 @@ export function Header({ company, navigation }: Props) {
   }, [open])
 
   const homeURL = localizedPath('home')
-  const ctaURL = localizeCMSLink(navigation.ctaUrl)
+
+  const isWideLogo = Boolean(
+    company.logo?.width &&
+      company.logo?.height &&
+      company.logo.width / company.logo.height > 1.8
+  )
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? ' site-header--scrolled' : ' site-header--transparent'}`}>
       <div className="shell site-header__bar">
         <a className="brand" href={homeURL} aria-label={`${company.name} — ${t.home}`}>
           {company.logo ? (
+            /* eslint-disable-next-line @next/next/no-img-element */
             <img
               alt={company.logo.alt || company.name}
-              className="brand__logo"
+              className={`brand__logo${isWideLogo ? ' brand__logo--full' : ''}`}
               height={company.logo.height}
               src={company.logo.url}
               width={company.logo.width}
@@ -61,7 +77,7 @@ export function Header({ company, navigation }: Props) {
               KB
             </span>
           )}
-          <span className="brand__name">{company.shortName}</span>
+          {!isWideLogo && <span className="brand__name">{company.shortName}</span>}
         </a>
 
         <nav className="desktop-nav" aria-label={t.primaryNavigation}>
@@ -79,9 +95,6 @@ export function Header({ company, navigation }: Props) {
         </nav>
 
         <div className="header-actions">
-          <a className="button button--compact button--primary header-profile" href={ctaURL}>
-            {navigation.ctaLabel}
-          </a>
           <button
             aria-controls={menuId}
             aria-expanded={open}
@@ -117,14 +130,6 @@ export function Header({ company, navigation }: Props) {
               <span>{String(index + 1).padStart(2, '0')}</span>
             </a>
           ))}
-          <a
-            className="button button--primary mobile-nav__profile"
-            href={ctaURL}
-            onClick={() => setOpen(false)}
-            tabIndex={open ? 0 : -1}
-          >
-            {navigation.ctaLabel}
-          </a>
         </div>
       </nav>
     </header>

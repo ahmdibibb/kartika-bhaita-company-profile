@@ -9,6 +9,7 @@ type Props = {
   eager?: boolean
   sizes?: string
   style?: CSSProperties
+  unoptimized?: boolean
 }
 
 const cloudflareWidths = [480, 768, 1024, 1440, 1920]
@@ -18,8 +19,24 @@ export function ResponsiveImage({
   className,
   eager = false,
   sizes = '100vw',
-  style
+  style,
+  unoptimized = false
 }: Props) {
+  if (unoptimized) {
+    return (
+      <img
+        alt={asset.alt}
+        className={className}
+        decoding="async"
+        fetchPriority={eager ? 'high' : 'auto'}
+        height={asset.height}
+        loading={eager ? 'eager' : 'lazy'}
+        src={asset.url}
+        style={style}
+        width={asset.width}
+      />
+    )
+  }
   const cloudflareEnabled = Boolean(process.env.NEXT_PUBLIC_CLOUDFLARE_IMAGE_BASE_URL)
   const payloadVariants = asset.variants || []
 

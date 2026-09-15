@@ -7,9 +7,9 @@ export function localizedPath(
   }
 
   const segment = {
-    contact: 'kontak',
-    projects: 'proyek',
-    services: 'layanan'
+    contact: 'contact',
+    projects: 'projects',
+    services: 'services'
   }[page]
 
   return slug ? `/${segment}/${slug}` : `/${segment}`
@@ -18,6 +18,10 @@ export function localizedPath(
 export function localizeCMSLink(url: string): string {
   if (!url) {
     return url
+  }
+
+  if (url === '#contact' || url === '#kontak') {
+    return localizedPath('contact')
   }
 
   if (url.startsWith('#')) {
@@ -39,15 +43,15 @@ export function localizeCMSLink(url: string): string {
 
   const normalized = url.startsWith('/') ? url : `/${url}`
 
-  if (normalized === '/projects') {
+  if (normalized === '/projects' || normalized === '/proyek') {
     return localizedPath('projects')
   }
 
-  if (normalized === '/services') {
+  if (normalized === '/services' || normalized === '/layanan') {
     return localizedPath('services')
   }
 
-  if (normalized === '/contact') {
+  if (normalized === '/contact' || normalized === '/kontak') {
     return localizedPath('contact')
   }
 

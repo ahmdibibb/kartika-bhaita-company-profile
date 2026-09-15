@@ -61,26 +61,7 @@ Rekomendasi password:
 Collection `admins` menolak pembuatan administrator kedua setelah account pertama tersedia dan menolak penghapusan account administrator melalui API/CMS.
 
 
-## 4. Terjemahan English otomatis
-
-Admin CMS menggunakan Bahasa Indonesia dan menulis sumber konten dalam Bahasa Indonesia saja. Public tetap mempunyai `/id` dan `/en`.
-
-Draft tidak memerlukan provider terjemahan. Saat konten localized dipublikasikan, hook Payload menghasilkan locale English dan menyimpannya di PostgreSQL.
-
-Provider awal yang tersedia adalah Google Cloud Translation Basic v2 melalui API key:
-
-```env
-TRANSLATION_PROVIDER=google
-GOOGLE_TRANSLATE_API_KEY=<api-key>
-```
-
-Ini hanya layanan terjemahan server-to-server dan bukan Google OAuth/login. Jika Anda memilih provider lain nanti, adapter dapat ditambah tanpa mengubah schema content public.
-
-Jangan menaruh API key pada variable `NEXT_PUBLIC_*`.
-
-Setelah mengubah konfigurasi translation, restart development server.
-
-## 5. Cloudflare Access untuk `/admin`
+## 4. Cloudflare Access untuk `/admin`
 
 Gunakan Cloudflare Zero Trust Access sebagai perimeter kedua di production.
 
@@ -99,7 +80,7 @@ Endpoint content lain tetap dilindungi oleh access control Payload.
 
 Cloudflare Access bukan pengganti login Payload. Keduanya digunakan bersama.
 
-## 6. Cloudflare R2
+## 5. Cloudflare R2
 
 Buat bucket production private. Jangan aktifkan public `r2.dev` URL untuk bucket yang menyimpan media CMS yang belum disetujui.
 
@@ -118,7 +99,7 @@ Payload tetap menjadi file proxy sehingga access control `usagePermission` pada 
 
 Untuk direct client upload, konfigurasi CORS bucket untuk origin production sesuai dokumentasi R2/Payload.
 
-## 7. Image Transformations
+## 6. Image Transformations
 
 Jika domain berada di Cloudflare dan Image Transformations aktif, isi:
 
@@ -128,7 +109,7 @@ NEXT_PUBLIC_CLOUDFLARE_IMAGE_BASE_URL=https://www.domain-perusahaan.com
 
 Frontend membuat responsive `srcset` dan meminta format otomatis. Tanpa nilai ini, frontend menggunakan URL media yang diberikan Payload.
 
-## 8. Production checks
+## 7. Production checks
 
 Sebelum deploy:
 
@@ -141,4 +122,4 @@ npm run lint
 npm run build
 ```
 
-Pastikan production mempunyai `NEXT_PUBLIC_SITE_URL` HTTPS, `PAYLOAD_SECRET`, `REVALIDATION_SECRET`, `DATABASE_URL`, provider terjemahan, dan konfigurasi R2.
+Pastikan production mempunyai `NEXT_PUBLIC_SITE_URL` HTTPS, `PAYLOAD_SECRET`, `REVALIDATION_SECRET`, `DATABASE_URL`, dan konfigurasi R2.

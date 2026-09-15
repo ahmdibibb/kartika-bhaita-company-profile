@@ -1,3 +1,4 @@
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
@@ -8,6 +9,13 @@ import { getSiteContent } from '@/lib/content'
 import { absoluteURL, localizedPath } from '@/lib/paths'
 
 import './styles.css'
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-primary',
+  display: 'swap',
+  weight: ['400', '500', '600', '700', '800']
+})
 
 type Props = {
   children: ReactNode
@@ -61,14 +69,8 @@ export default async function PublicLayout({ children }: Props) {
   }
 
   return (
-    <html lang="id">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&family=Material+Icons&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body>
+    <html className={plusJakartaSans.variable} lang="id">
+      <body className={plusJakartaSans.className}>
         <a className="skip-link" href="#main-content">
           Lewati ke konten utama
         </a>
@@ -79,8 +81,6 @@ export default async function PublicLayout({ children }: Props) {
         <main id="main-content">{children}</main>
         <Footer
           company={content.company}
-          footer={content.footer}
-          navigation={content.navigation}
         />
         <WhatsAppButton company={content.company} />
 

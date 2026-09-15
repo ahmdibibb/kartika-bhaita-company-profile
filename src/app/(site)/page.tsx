@@ -15,12 +15,12 @@ export default async function HomePage() {
   const featuredServices = [
     ...content.services.filter((service) => service.featured),
     ...content.services.filter((service) => !service.featured)
-  ].slice(0, 3)
+  ].slice(0, 4) // Tampilkan 4 layanan unggulan
 
   const featuredProjects = [
     ...content.projects.filter((project) => project.featured),
     ...content.projects.filter((project) => !project.featured)
-  ].slice(0, 3)
+  ].slice(0, 4) // Tampilkan 4 proyek unggulan
 
   return (
     <>
@@ -34,12 +34,6 @@ export default async function HomePage() {
           />
         ) : null}
         <div className="hero__overlay" />
-        <div className="hero__datum" aria-hidden="true">
-          <span>PTKB // {t.common.levelLabel}</span>
-          <span>
-            {content.company.name.toUpperCase()} / {t.common.datumLabel} / 00
-          </span>
-        </div>
 
         <div className="shell hero__content">
           <p className="hero__eyebrow">{content.home.hero.eyebrow}</p>
@@ -59,15 +53,18 @@ export default async function HomePage() {
               {content.home.hero.secondaryCtaLabel}
             </a>
           </div>
-          <p className="hero__company">{content.company.name.toUpperCase()} — KONTRAKTOR UTAMA & KONSULTAN STRUKTUR SIPIL TERLENGKAP</p>
+          <p className="hero__company">{content.company.name.toUpperCase()} — KONTRAKTOR UTAMA & KONSULTAN STRUKTUR SIPIL</p>
         </div>
 
-        {content.home.statistics.length ? (
-          <div className="shell hero__stats">
+      </section>
+
+      {content.home.statistics.length ? (
+        <div className="stats-strip">
+          <div className="shell stats-strip__grid">
             {content.home.statistics.map((stat, index) => (
               <div className="hero-stat" key={`${stat.label}-${stat.value}`}>
                 <span className="hero-stat__index">
-                  [{String(index + 1).padStart(2, '0')}]
+                  Metrik {String(index + 1).padStart(2, '0')}
                 </span>
                 <strong>{stat.value}</strong>
                 <span>{stat.label}</span>
@@ -75,8 +72,8 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
-        ) : null}
-      </section>
+        </div>
+      ) : null}
 
       <section className="section section--light" id="about">
         <div className="shell about-grid">
@@ -89,7 +86,7 @@ export default async function HomePage() {
 
             {content.company.companyProfile ? (
               <a
-                className="button button--dark"
+                className="button button--primary"
                 href={content.company.companyProfile.url}
                 rel="noreferrer"
                 target="_blank"
@@ -138,7 +135,7 @@ export default async function HomePage() {
           </div>
 
           {featuredServices.length ? (
-            <div className="service-grid">
+            <div className="service-grid service-grid--featured">
               {featuredServices.map((service, index) => (
                 <ServiceCard
                   index={index}
@@ -171,7 +168,7 @@ export default async function HomePage() {
           </div>
 
           {featuredProjects.length ? (
-            <div className="project-grid">
+            <div className="project-grid project-grid--featured">
               {featuredProjects.map((project) => (
                 <ProjectCard
                   key={project.id}
@@ -256,7 +253,7 @@ export default async function HomePage() {
                   <ResponsiveImage
                     asset={client.logo}
                     className="client-grid__logo"
-                    sizes="180px"
+                    unoptimized
                   />
                 ) : (
                   <span>{client.name}</span>
@@ -277,22 +274,6 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="section section--steel" id="contact">
-        <div className="shell home-contact">
-          <SectionHeading
-            description={content.home.contact.description}
-            eyebrow={content.home.contact.eyebrow}
-            light
-            title={content.home.contact.title}
-          />
-          <a
-            className="button button--primary"
-            href={localizeCMSLink(content.home.contact.ctaUrl)}
-          >
-            {content.home.contact.ctaLabel}
-          </a>
-        </div>
-      </section>
     </>
   )
 }

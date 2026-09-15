@@ -1,16 +1,16 @@
 # PT Kartika Bhaita — Dynamic Company Profile
 
-Website company profile bilingual berbasis Next.js, Payload CMS, PostgreSQL, dan Cloudflare R2.
+Website company profile berbasis Next.js, Payload CMS, PostgreSQL, dan Cloudflare R2.
 
 ## Scope V1
 
-- Public website Bahasa Indonesia (`/id`) dan English US (`/en`).
-- Administrator menulis konten sekali dalam Bahasa Indonesia; English dihasilkan otomatis saat publish.
+- Public website Bahasa Indonesia.
 - Payload CMS dengan satu administrator dan antarmuka admin Bahasa Indonesia.
 - Autentikasi administrator menggunakan email + password bawaan Payload.
 - `/admin` akan dilindungi Cloudflare Access pada production.
-- Project, service, certification, client/partner, homepage, contact, SEO, media, dan PDF dikelola melalui CMS.
-- Tidak ada transactional email pada V1.
+- Project, service, certification, client/partner, homepage, contact, SEO, dan media dikelola melalui CMS.
+- **Navigation dan Footer diatur melalui code** (bukan CMS) untuk stabilitas dan konsistensi.
+- Tidak ada transactional email.
 - Cloudflare R2 untuk media dan dokumen production.
 
 ## Stack
@@ -20,9 +20,7 @@ Website company profile bilingual berbasis Next.js, Payload CMS, PostgreSQL, dan
 - TypeScript
 - Payload CMS 3
 - PostgreSQL
-- next-intl
 - @payloadcms/translations
-- Translation provider adapter
 - Cloudflare R2
 
 ## Local setup
@@ -58,4 +56,4 @@ npm run migrate:create
 npm run migrate
 ```
 
-Lihat `docs/SETUP.md` untuk provisioning PostgreSQL, translation provider, Cloudflare Access, dan R2. Detail implementasi terbaru ada di `docs/IMPLEMENTATION_PHASE_3.md`, dan hasil audit ada di `docs/AUDIT_REPORT.md`.
+Lihat `docs/SETUP.md` untuk provisioning PostgreSQL, Cloudflare Access, dan R2.

@@ -39,14 +39,14 @@ export const messages = {
   },
   "home": {
     "servicesEyebrow": "LAYANAN UTAMA",
-    "servicesTitle": "Kapabilitas Terintegrasi Rekayasa & Konstruksi",
+    "servicesTitle": "Apa Yang Dapat Kami Tawarkan",
     "servicesDescription": "",
     "projectsEyebrow": "PORTOFOLIO STRATEGIS",
-    "projectsTitle": "Portofolio Mahakarya Nasional",
+    "projectsTitle": "Portofolio",
     "projectsDescription": "",
     "noProjects": "Portofolio proyek sedang dipersiapkan untuk publikasi.",
     "certificationsEyebrow": "STANDARISASI & LEGALITAS",
-    "certificationsTitle": "Sertifikasi & Kualifikasi BUMN-Grade",
+    "certificationsTitle": "Sertifikasi",
     "certificationsDescription": "Seluruh pengerjaan konstruksi diaudit secara independen dan tunduk pada sertifikasi kualitas industri global.",
     "clientsEyebrow": "REPUTASI TERUJI",
     "clientsTitle": "Mitra Strategis & Pemberi Kerja Terpercaya"

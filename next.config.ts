@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
       {
         pathname: '/api/media/file/**'
       }
+    ],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '*.supabase.co'
+      }
     ]
   },
   async headers() {
@@ -43,11 +49,24 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
+      { source: '/tentang', destination: '/about' },
       { source: '/kontak', destination: '/contact' },
       { source: '/layanan', destination: '/services' },
       { source: '/layanan/:slug*', destination: '/services/:slug*' },
       { source: '/proyek', destination: '/projects' },
-      { source: '/proyek/:slug*', destination: '/projects/:slug*' }
+      { source: '/proyek/:slug*', destination: '/projects/:slug*' },
+      { source: '/en/kontak', destination: '/contact' },
+      { source: '/en/layanan', destination: '/services' },
+      { source: '/en/layanan/:slug*', destination: '/services/:slug*' },
+      { source: '/en/proyek', destination: '/projects' },
+      { source: '/en/proyek/:slug*', destination: '/projects/:slug*' },
+      { source: '/en/tentang', destination: '/about' },
+      { source: '/en/contact', destination: '/contact' },
+      { source: '/en/services', destination: '/services' },
+      { source: '/en/services/:slug*', destination: '/services/:slug*' },
+      { source: '/en/projects', destination: '/projects' },
+      { source: '/en/projects/:slug*', destination: '/projects/:slug*' },
+      { source: '/en/about', destination: '/about' }
     ]
   },
   turbopack: {

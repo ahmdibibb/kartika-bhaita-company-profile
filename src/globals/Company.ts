@@ -14,7 +14,7 @@ export const Company: GlobalConfig = {
   admin: {
     description:
       'Informasi dasar perusahaan yang digunakan di seluruh website, seperti nama, kontak, dan media sosial.',
-    group: 'Pengaturan'
+    group: 'Perusahaan'
   },
   fields: [
     {

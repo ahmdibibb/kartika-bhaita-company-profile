@@ -92,3 +92,25 @@ npm run build
 ```
 
 Lanjutkan dengan seluruh skenario `docs/QA_CHECKLIST.md` pada database development.
+
+## Patch v1.4 — Tailwind Migration
+
+Pembaruan v1.4 memigrasikan seluruh styling frontend dari CSS custom properties manual ke Tailwind CSS v4 `@theme` dengan design tokens identitas konstruksi PT Kartika Bhaita:
+- **Design Tokens Baru**:
+  - Warna Brand: `brand` (#5BA4CF), `brand-deep` (#1B4F72), `brand-light` (#D6EAF8), `brand-frost` (#EBF5FB).
+  - Material Neutrals: `steel` (#2C3E50), `concrete` (#7F8C8D), `gravel` (#BDC3C7), `limestone` (#F2F3F4).
+  - Accent: `accent` (#D4890A), `accent-light` (#FEF9E7).
+  - Kepatuhan WCAG: CTA buttons menggunakan teks `steel` di atas background `accent` untuk kontras yang aman.
+- **Komponen & Halaman**:
+  - Seluruh komponen (`Header`, `Footer`, `HomePage`, `ProjectCard`, `ServiceCard`, `SectionHeading`, `PageIntro`, `ProjectCategoryFilter`, `ContactPage`, `DetailHero`, `WhatsAppButton`) telah dimigrasikan sepenuhnya ke Tailwind utility classes.
+  - Header memiliki transisi scroll transparan ke `bg-brand-deep`, drawer mobile responsif, dan selector bahasa `ID / EN`.
+- **Halaman About & Manajemen Tim CMS**:
+  - Ditambahkan Payload Global `About` (Visi, Misi, Sejarah, Nilai Perusahaan).
+  - Ditambahkan Payload Collection `TeamMembers` (Struktur Organisasi & Manajemen).
+  - Dibuat halaman publik `/about` dengan dukungan metadata dan fallback lengkap.
+- **Bilingual & Routing**:
+  - Diaktifkan locale `en-US` dengan `fallback: true` di Payload CMS dan `localize: true` pada konten teks publik.
+  - Ditambahkan rewrites Next.js untuk rute bahasa Inggris (`/en/*`) dan `/tentang` ke `/about`.
+- **Paginasi Proyek**:
+  - Halaman portofolio proyek mendukung paginasi (12 item per halaman) dengan kontrol *Sebelumnya*, nomor halaman, dan *Berikutnya*.
+

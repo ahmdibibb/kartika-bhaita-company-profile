@@ -18,7 +18,7 @@ export const Documents: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['title', 'documentType', 'usagePermission', 'versionLabel', 'updatedAt'],
-    group: 'Aset',
+    group: 'Media & Dokumen',
     useAsTitle: 'title'
   },
   fields: [

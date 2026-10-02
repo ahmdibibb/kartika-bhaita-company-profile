@@ -67,14 +67,16 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    admins: Admin;
+    services: Service;
+    projects: Project;
+    'team-members': TeamMember;
+    certifications: Certification;
+    awards: Award;
+    clients: Client;
     media: Media;
     documents: Document;
-    services: Service;
+    admins: Admin;
     'project-categories': ProjectCategory;
-    projects: Project;
-    certifications: Certification;
-    clients: Client;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,14 +84,16 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    admins: AdminsSelect<false> | AdminsSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
+    certifications: CertificationsSelect<false> | CertificationsSelect<true>;
+    awards: AwardsSelect<false> | AwardsSelect<true>;
+    clients: ClientsSelect<false> | ClientsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
-    services: ServicesSelect<false> | ServicesSelect<true>;
+    admins: AdminsSelect<false> | AdminsSelect<true>;
     'project-categories': ProjectCategoriesSelect<false> | ProjectCategoriesSelect<true>;
-    projects: ProjectsSelect<false> | ProjectsSelect<true>;
-    certifications: CertificationsSelect<false> | CertificationsSelect<true>;
-    clients: ClientsSelect<false> | ClientsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -98,18 +102,20 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | 'id-ID' | 'id-ID'[];
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('id-ID' | 'en-US') | ('id-ID' | 'en-US')[];
   globals: {
     company: Company;
     homepage: Homepage;
+    about: About;
     'seo-defaults': SeoDefault;
   };
   globalsSelect: {
     company: CompanySelect<false> | CompanySelect<true>;
     homepage: HomepageSelect<false> | HomepageSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
     'seo-defaults': SeoDefaultsSelect<false> | SeoDefaultsSelect<true>;
   };
-  locale: 'id-ID';
+  locale: 'id-ID' | 'en-US';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -136,116 +142,6 @@ export interface AdminAuthOperations {
     email: string;
     password: string;
   };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "admins".
- */
-export interface Admin {
-  id: number;
-  name?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'admins';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number;
-  alt: string;
-  caption?: string | null;
-  /**
-   * Pilih jenis gambar agar mudah ditemukan dan dikelola nanti.
-   */
-  assetType: 'hero' | 'project' | 'service' | 'logo' | 'certification' | 'other';
-  copyrightOwner?: string | null;
-  source?: string | null;
-  /**
-   * ⚠️ Gambar dengan status "Menunggu verifikasi" atau "Jangan dipublikasikan" tidak akan tampil di website.
-   */
-  usagePermission: 'pending' | 'approved' | 'restricted';
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-  sizes?: {
-    thumbnail?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-    large?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "documents".
- */
-export interface Document {
-  id: number;
-  title: string;
-  /**
-   * Pilih jenis dokumen untuk mempermudah pengelompokan.
-   */
-  documentType: 'company-profile' | 'certificate' | 'other';
-  versionLabel?: string | null;
-  /**
-   * ⚠️ Dokumen harus berstatus "Disetujui untuk website" agar bisa diunduh pengunjung.
-   */
-  usagePermission: 'pending' | 'approved' | 'restricted';
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * Kelola daftar layanan yang ditawarkan perusahaan. Setiap layanan akan tampil di halaman "Layanan" website.
@@ -284,9 +180,6 @@ export interface Service {
    * Angka untuk mengatur urutan tampil. Semakin kecil angkanya, semakin atas posisinya.
    */
   sortOrder?: number | null;
-  /**
-   * Pengaturan ini mempengaruhi tampilan di hasil pencarian Google. Opsional — jika dikosongkan, akan menggunakan pengaturan default.
-   */
   seo?: {
     /**
      * Judul yang muncul di tab browser dan hasil pencarian Google. Maksimum 60 karakter.
@@ -306,28 +199,61 @@ export interface Service {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Kategori ini tampil sebagai filter di halaman Proyek. Hubungkan ke masing-masing proyek agar filter berfungsi.
- *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "project-categories".
+ * via the `definition` "media".
  */
-export interface ProjectCategory {
+export interface Media {
   id: number;
+  alt: string;
+  caption?: string | null;
   /**
-   * Nama kategori tampil di kartu proyek dan sebagai pilihan filter di halaman daftar Proyek.
+   * Pilih jenis gambar agar mudah ditemukan dan dikelola nanti.
    */
-  name: string;
+  assetType: 'hero' | 'project' | 'service' | 'logo' | 'certification' | 'other';
+  copyrightOwner?: string | null;
+  source?: string | null;
   /**
-   * Bagian dari alamat URL halaman ini. Terisi otomatis, tidak perlu diubah kecuali ada alasan khusus.
+   * ⚠️ Gambar dengan status "Menunggu verifikasi" atau "Jangan dipublikasikan" tidak akan tampil di website.
    */
-  slug: string;
-  /**
-   * Angka untuk mengatur urutan tampil. Semakin kecil angkanya, semakin atas posisinya.
-   */
-  sortOrder?: number | null;
+  usagePermission: 'pending' | 'approved' | 'restricted';
+  prefix?: string | null;
   updatedAt: string;
   createdAt: string;
-  _status?: ('draft' | 'published') | null;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    large?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * Kelola portofolio proyek perusahaan. Setiap proyek akan tampil di halaman "Proyek" website.
@@ -371,9 +297,6 @@ export interface Project {
    * Status pengerjaan proyek saat ini.
    */
   projectStatus: 'planned' | 'in-progress' | 'completed';
-  /**
-   * Kategori ini menentukan filter di halaman Proyek dan label yang tampil pada kartu serta halaman detail.
-   */
   category?: (number | null) | ProjectCategory;
   /**
    * Jelaskan cakupan pekerjaan yang dilakukan dalam proyek ini.
@@ -409,9 +332,6 @@ export interface Project {
    * Angka untuk mengatur urutan tampil. Semakin kecil angkanya, semakin atas posisinya.
    */
   sortOrder?: number | null;
-  /**
-   * Pengaturan ini mempengaruhi tampilan di hasil pencarian Google. Opsional — jika dikosongkan, akan menggunakan pengaturan default.
-   */
   seo?: {
     /**
      * Judul yang muncul di tab browser dan hasil pencarian Google. Maksimum 60 karakter.
@@ -429,6 +349,63 @@ export interface Project {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Kategori ini tampil sebagai filter di halaman Proyek. Hubungkan ke masing-masing proyek agar filter berfungsi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "project-categories".
+ */
+export interface ProjectCategory {
+  id: number;
+  /**
+   * Nama kategori tampil di kartu proyek dan sebagai pilihan filter di halaman daftar Proyek.
+   */
+  name: string;
+  /**
+   * Bagian dari alamat URL halaman ini. Terisi otomatis, tidak perlu diubah kecuali ada alasan khusus.
+   */
+  slug: string;
+  /**
+   * Angka untuk mengatur urutan tampil. Semakin kecil angkanya, semakin atas posisinya.
+   */
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Kelola susunan anggota tim dan jajaran manajemen perusahaan yang tampil di halaman Tentang Kami.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members".
+ */
+export interface TeamMember {
+  id: number;
+  name: string;
+  position: string;
+  /**
+   * Foto formal atau semi-formal anggota tim. Disarankan rasio 1:1.
+   */
+  photo?: (number | null) | Media;
+  /**
+   * Latar belakang profesional atau keahlian singkat.
+   */
+  bio?: string | null;
+  /**
+   * 1 = Direksi / Komisaris, 2 = General Manager / Kepala Divisi, 3 = Project Manager, dst.
+   */
+  level: number;
+  /**
+   * Semakin kecil angka, semakin awal ditampilkan di dalam level yang sama.
+   */
+  order: number;
+  /**
+   * Hilangkan centang untuk menyembunyikan anggota tim dari website.
+   */
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Kelola sertifikasi dan akreditasi perusahaan. Sertifikasi yang aktif akan ditampilkan di halaman website.
@@ -481,6 +458,74 @@ export interface Certification {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  title: string;
+  /**
+   * Pilih jenis dokumen untuk mempermudah pengelompokan.
+   */
+  documentType: 'company-profile' | 'certificate' | 'other';
+  versionLabel?: string | null;
+  /**
+   * ⚠️ Dokumen harus berstatus "Disetujui untuk website" agar bisa diunduh pengunjung.
+   */
+  usagePermission: 'pending' | 'approved' | 'restricted';
+  prefix?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Kelola penghargaan dan pencapaian perusahaan yang ditampilkan di halaman website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "awards".
+ */
+export interface Award {
+  id: number;
+  name: string;
+  /**
+   * Terjemahan bahasa Inggris. Opsional — jika kosong, menggunakan versi Indonesia.
+   */
+  name_en?: string | null;
+  year: number;
+  givenBy?: string | null;
+  /**
+   * Terjemahan bahasa Inggris. Opsional.
+   */
+  givenBy_en?: string | null;
+  /**
+   * Penjelasan singkat mengenai penghargaan ini.
+   */
+  description?: string | null;
+  /**
+   * Terjemahan bahasa Inggris. Opsional.
+   */
+  description_en?: string | null;
+  /**
+   * Foto piagam, trofi, atau logo pemberi penghargaan.
+   */
+  photo?: (number | null) | Media;
+  /**
+   * Angka untuk mengatur urutan tampil. Semakin kecil angkanya, semakin atas posisinya.
+   */
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "clients".
  */
 export interface Client {
@@ -502,6 +547,32 @@ export interface Client {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "admins".
+ */
+export interface Admin {
+  id: number;
+  name?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'admins';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -528,8 +599,28 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'admins';
-        value: number | Admin;
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'team-members';
+        value: number | TeamMember;
+      } | null)
+    | ({
+        relationTo: 'certifications';
+        value: number | Certification;
+      } | null)
+    | ({
+        relationTo: 'awards';
+        value: number | Award;
+      } | null)
+    | ({
+        relationTo: 'clients';
+        value: number | Client;
       } | null)
     | ({
         relationTo: 'media';
@@ -540,24 +631,12 @@ export interface PayloadLockedDocument {
         value: number | Document;
       } | null)
     | ({
-        relationTo: 'services';
-        value: number | Service;
+        relationTo: 'admins';
+        value: number | Admin;
       } | null)
     | ({
         relationTo: 'project-categories';
         value: number | ProjectCategory;
-      } | null)
-    | ({
-        relationTo: 'projects';
-        value: number | Project;
-      } | null)
-    | ({
-        relationTo: 'certifications';
-        value: number | Certification;
-      } | null)
-    | ({
-        relationTo: 'clients';
-        value: number | Client;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -603,26 +682,133 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "admins_select".
+ * via the `definition` "services_select".
  */
-export interface AdminsSelect<T extends boolean = true> {
-  name?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  summary?: T;
+  body?: T;
+  coverImage?: T;
+  active?: T;
+  featured?: T;
+  sortOrder?: T;
+  seo?:
     | T
     | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
+        title?: T;
+        description?: T;
+        image?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  summary?: T;
+  description?: T;
+  client?: T;
+  location?: T;
+  startDate?: T;
+  completionDate?: T;
+  completionYear?: T;
+  projectStatus?: T;
+  category?: T;
+  scopeOfWork?: T;
+  technicalSpecifications?: T;
+  thumbnail?: T;
+  heroImage?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  featured?: T;
+  sortOrder?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "team-members_select".
+ */
+export interface TeamMembersSelect<T extends boolean = true> {
+  name?: T;
+  position?: T;
+  photo?: T;
+  bio?: T;
+  level?: T;
+  order?: T;
+  active?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "certifications_select".
+ */
+export interface CertificationsSelect<T extends boolean = true> {
+  name?: T;
+  issuer?: T;
+  certificateNumber?: T;
+  issuedAt?: T;
+  expiresAt?: T;
+  image?: T;
+  document?: T;
+  verificationUrl?: T;
+  active?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "awards_select".
+ */
+export interface AwardsSelect<T extends boolean = true> {
+  name?: T;
+  name_en?: T;
+  year?: T;
+  givenBy?: T;
+  givenBy_en?: T;
+  description?: T;
+  description_en?: T;
+  photo?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clients_select".
+ */
+export interface ClientsSelect<T extends boolean = true> {
+  name?: T;
+  logo?: T;
+  website?: T;
+  active?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -635,6 +821,7 @@ export interface MediaSelect<T extends boolean = true> {
   copyrightOwner?: T;
   source?: T;
   usagePermission?: T;
+  prefix?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -690,6 +877,7 @@ export interface DocumentsSelect<T extends boolean = true> {
   documentType?: T;
   versionLabel?: T;
   usagePermission?: T;
+  prefix?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -704,27 +892,26 @@ export interface DocumentsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services_select".
+ * via the `definition` "admins_select".
  */
-export interface ServicesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  summary?: T;
-  body?: T;
-  coverImage?: T;
-  active?: T;
-  featured?: T;
-  sortOrder?: T;
-  seo?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
+export interface AdminsSelect<T extends boolean = true> {
+  name?: T;
   updatedAt?: T;
   createdAt?: T;
-  _status?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -733,79 +920,6 @@ export interface ServicesSelect<T extends boolean = true> {
 export interface ProjectCategoriesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
-  sortOrder?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects_select".
- */
-export interface ProjectsSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  summary?: T;
-  description?: T;
-  client?: T;
-  location?: T;
-  startDate?: T;
-  completionDate?: T;
-  completionYear?: T;
-  projectStatus?: T;
-  category?: T;
-  scopeOfWork?: T;
-  technicalSpecifications?: T;
-  thumbnail?: T;
-  heroImage?: T;
-  gallery?:
-    | T
-    | {
-        image?: T;
-        caption?: T;
-        id?: T;
-      };
-  featured?: T;
-  sortOrder?: T;
-  seo?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "certifications_select".
- */
-export interface CertificationsSelect<T extends boolean = true> {
-  name?: T;
-  issuer?: T;
-  certificateNumber?: T;
-  issuedAt?: T;
-  expiresAt?: T;
-  image?: T;
-  document?: T;
-  verificationUrl?: T;
-  active?: T;
-  sortOrder?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "clients_select".
- */
-export interface ClientsSelect<T extends boolean = true> {
-  name?: T;
-  logo?: T;
-  website?: T;
-  active?: T;
   sortOrder?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1006,6 +1120,47 @@ export interface Homepage {
   createdAt?: string | null;
 }
 /**
+ * Kelola informasi halaman Tentang Kami (Visi, Misi, Sejarah, dan Nilai-nilai Perusahaan).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  visionTitle: string;
+  vision: string;
+  missionTitle: string;
+  /**
+   * Daftar misi perusahaan yang ingin dicapai.
+   */
+  missions?:
+    | {
+        point: string;
+        id?: string | null;
+      }[]
+    | null;
+  historyEyebrow?: string | null;
+  historyTitle?: string | null;
+  /**
+   * Cerita atau perjalanan pendirian dan pertumbuhan perusahaan.
+   */
+  historyBody?: string | null;
+  valuesTitle?: string | null;
+  /**
+   * Nilai-nilai budaya kerja perusahaan.
+   */
+  values?:
+    | {
+        title: string;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "seo-defaults".
  */
@@ -1095,6 +1250,36 @@ export interface HomepageSelect<T extends boolean = true> {
         description?: T;
         ctaLabel?: T;
         ctaUrl?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  visionTitle?: T;
+  vision?: T;
+  missionTitle?: T;
+  missions?:
+    | T
+    | {
+        point?: T;
+        id?: T;
+      };
+  historyEyebrow?: T;
+  historyTitle?: T;
+  historyBody?: T;
+  valuesTitle?: T;
+  values?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        id?: T;
       };
   _status?: T;
   updatedAt?: T;

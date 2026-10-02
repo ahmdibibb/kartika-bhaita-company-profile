@@ -4,6 +4,8 @@ import { isProduction } from './env'
 import { normalizeDocument, normalizeMedia } from './media'
 import { getPayloadClient } from './payload'
 import type {
+  AboutContent,
+  AwardContent,
   CertificationContent,
   ClientContent,
   CompanyContent,
@@ -14,7 +16,8 @@ import type {
   ProjectContent,
   SeoContent,
   ServiceContent,
-  SiteContent
+  SiteContent,
+  TeamMemberContent
 } from './types'
 
 type UnknownRecord = Record<string, unknown>
@@ -52,6 +55,7 @@ function relationSlug(value: unknown): string | undefined {
 }
 
 const PAYLOAD_LOCALE = 'id-ID' as const
+const PAYLOAD_FALLBACK_LOCALE = 'en-US' as const
 
 function fallbackCompany(): CompanyContent {
   return {
@@ -97,13 +101,39 @@ function fallbackHome(): HomeContent {
   }
 }
 
-// Navigation dan Footer sekarang diatur melalui code, bukan CMS
+function fallbackAbout(): AboutContent {
+  return {
+    missionTitle: 'Misi Perusahaan',
+    missions: [
+      {
+        point:
+          'Menghadirkan solusi konstruksi berkualitas tinggi sesuai standar industri.'
+      }
+    ],
+    values: [],
+    vision:
+      'Menjadi perusahaan konstruksi terpercaya yang mengutamakan kualitas, keselamatan, dan integritas dalam setiap proyek.',
+    visionTitle: 'Visi Perusahaan'
+  }
+}
+
 function getNavigationContent(): NavigationContent {
   return {
     ctaLabel: 'Hubungi kami',
     ctaUrl: '/contact',
     items: [
-      { label: 'Tentang', newTab: false, url: '#about' },
+      {
+        children: [
+          { label: 'Profil Perusahaan', url: '/about' },
+          { label: 'Visi & Misi', url: '/about#visi-misi' },
+          { label: 'Struktur Organisasi', url: '/about#struktur-organisasi' },
+          { label: 'Sertifikasi', url: '/about#sertifikasi' },
+          { label: 'Penghargaan', url: '/about#penghargaan' }
+        ],
+        label: 'Tentang',
+        newTab: false,
+        url: '/about'
+      },
       {
         label: 'Layanan',
         newTab: false,
@@ -142,13 +172,13 @@ function fallbackSeo(): SeoContent {
 function mapCompany(doc: UnknownRecord): CompanyContent {
   const socialLinks = Array.isArray(doc.socialLinks)
     ? doc.socialLinks
-        .filter(isRecord)
-        .map((item) => ({
-          label: text(item.label, text(item.platform, 'Link')),
-          platform: text(item.platform, 'other'),
-          url: text(item.url)
-        }))
-        .filter((item) => item.url)
+      .filter(isRecord)
+      .map((item) => ({
+        label: text(item.label, text(item.platform, 'Link')),
+        platform: text(item.platform, 'other'),
+        url: text(item.url)
+      }))
+      .filter((item) => item.url)
     : []
 
   return {
@@ -178,13 +208,13 @@ function mapHome(doc: UnknownRecord): HomeContent {
 
   const statistics = Array.isArray(doc.statistics)
     ? doc.statistics
-        .filter(isRecord)
-        .map((item) => ({
-          label: text(item.label),
-          note: text(item.note) || undefined,
-          value: text(item.value)
-        }))
-        .filter((item) => item.label && item.value)
+      .filter(isRecord)
+      .map((item) => ({
+        label: text(item.label),
+        note: text(item.note) || undefined,
+        value: text(item.value)
+      }))
+      .filter((item) => item.label && item.value)
     : []
 
   return {
@@ -212,6 +242,58 @@ function mapHome(doc: UnknownRecord): HomeContent {
       title: filled(hero.title, fallback.hero.title)
     },
     statistics
+  }
+}
+
+function mapAbout(doc: UnknownRecord): AboutContent {
+  const fallback = fallbackAbout()
+  const missions = Array.isArray(doc.missions)
+    ? doc.missions
+      .filter(isRecord)
+      .map((m) => ({ point: text(m.point) }))
+      .filter((m) => m.point)
+    : fallback.missions
+
+  const values = Array.isArray(doc.values)
+    ? doc.values
+      .filter(isRecord)
+      .map((v) => ({
+        description: text(v.description),
+        title: text(v.title)
+      }))
+      .filter((v) => v.title)
+    : []
+
+  return {
+    historyBody: text(doc.historyBody) || undefined,
+    historyEyebrow: text(doc.historyEyebrow) || undefined,
+    historyTitle: text(doc.historyTitle) || undefined,
+    missionTitle: text(doc.missionTitle, fallback.missionTitle),
+    missions: missions.length ? missions : fallback.missions,
+    values,
+    valuesTitle: text(doc.valuesTitle) || undefined,
+    vision: text(doc.vision, fallback.vision),
+    visionTitle: text(doc.visionTitle, fallback.visionTitle)
+  }
+}
+
+function mapTeamMember(doc: UnknownRecord): TeamMemberContent | null {
+  if (
+    (typeof doc.id !== 'string' && typeof doc.id !== 'number') ||
+    typeof doc.name !== 'string' ||
+    typeof doc.position !== 'string'
+  ) {
+    return null
+  }
+
+  return {
+    bio: text(doc.bio) || undefined,
+    id: doc.id,
+    level: typeof doc.level === 'number' ? doc.level : 1,
+    name: doc.name,
+    order: typeof doc.order === 'number' ? doc.order : 0,
+    photo: normalizeMedia(doc.photo),
+    position: doc.position
   }
 }
 
@@ -254,18 +336,18 @@ function mapProject(doc: UnknownRecord): ProjectContent | null {
   const seo = isRecord(doc.seo) ? doc.seo : {}
   const gallery = Array.isArray(doc.gallery)
     ? doc.gallery
-        .filter(isRecord)
-        .map((item) => {
-          const image = normalizeMedia(item.image)
+      .filter(isRecord)
+      .map((item) => {
+        const image = normalizeMedia(item.image)
 
-          return image
-            ? {
-                caption: text(item.caption) || undefined,
-                image
-              }
-            : null
-        })
-        .filter((item): item is NonNullable<typeof item> => item !== null)
+        return image
+          ? {
+            caption: text(item.caption) || undefined,
+            image
+          }
+          : null
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null)
     : []
 
   return {
@@ -332,6 +414,25 @@ function mapProjectCategory(doc: UnknownRecord): ProjectCategoryContent | null {
   }
 }
 
+function mapAward(doc: UnknownRecord): AwardContent | null {
+  if (
+    (typeof doc.id !== 'string' && typeof doc.id !== 'number') ||
+    typeof doc.name !== 'string' ||
+    typeof doc.year !== 'number'
+  ) {
+    return null
+  }
+
+  return {
+    description: text(doc.description) || undefined,
+    givenBy: text(doc.givenBy) || undefined,
+    id: doc.id,
+    name: doc.name,
+    photo: normalizeMedia(doc.photo),
+    year: doc.year
+  }
+}
+
 function mapClient(doc: UnknownRecord): ClientContent | null {
   if (
     (typeof doc.id !== 'string' && typeof doc.id !== 'number') ||
@@ -353,6 +454,7 @@ async function loadSiteContent(): Promise<SiteContent> {
 
   if (!payload) {
     return {
+      about: fallbackAbout(),
       certifications: [],
       clients: [],
       company: fallbackCompany(),
@@ -362,7 +464,8 @@ async function loadSiteContent(): Promise<SiteContent> {
       projectCategories: [],
       projects: [],
       seo: fallbackSeo(),
-      services: []
+      services: [],
+      team: []
     }
   }
 
@@ -370,17 +473,19 @@ async function loadSiteContent(): Promise<SiteContent> {
     const [
       companyResult,
       homeResult,
+      aboutResult,
       seoResult,
       servicesResult,
       projectCategoriesResult,
       projectsResult,
       certificationsResult,
-      clientsResult
+      clientsResult,
+      teamMembersResult
     ] = await Promise.all([
       payload.findGlobal({
         depth: 2,
         draft: false,
-        fallbackLocale: false,
+        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
         locale: PAYLOAD_LOCALE,
         overrideAccess: false,
         slug: 'company'
@@ -388,7 +493,7 @@ async function loadSiteContent(): Promise<SiteContent> {
       payload.findGlobal({
         depth: 2,
         draft: false,
-        fallbackLocale: false,
+        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
         locale: PAYLOAD_LOCALE,
         overrideAccess: false,
         slug: 'homepage'
@@ -396,7 +501,15 @@ async function loadSiteContent(): Promise<SiteContent> {
       payload.findGlobal({
         depth: 2,
         draft: false,
-        fallbackLocale: false,
+        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
+        locale: PAYLOAD_LOCALE,
+        overrideAccess: false,
+        slug: 'about'
+      }),
+      payload.findGlobal({
+        depth: 2,
+        draft: false,
+        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
         locale: PAYLOAD_LOCALE,
         overrideAccess: false,
         slug: 'seo-defaults'
@@ -405,7 +518,7 @@ async function loadSiteContent(): Promise<SiteContent> {
         collection: 'services',
         depth: 2,
         draft: false,
-        fallbackLocale: false,
+        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
         limit: 100,
         locale: PAYLOAD_LOCALE,
         overrideAccess: false,
@@ -420,7 +533,7 @@ async function loadSiteContent(): Promise<SiteContent> {
         collection: 'project-categories',
         depth: 0,
         draft: false,
-        fallbackLocale: false,
+        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
         limit: 100,
         locale: PAYLOAD_LOCALE,
         overrideAccess: false,
@@ -430,7 +543,7 @@ async function loadSiteContent(): Promise<SiteContent> {
         collection: 'projects',
         depth: 2,
         draft: false,
-        fallbackLocale: false,
+        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
         limit: 100,
         locale: PAYLOAD_LOCALE,
         overrideAccess: false,
@@ -440,7 +553,7 @@ async function loadSiteContent(): Promise<SiteContent> {
         collection: 'certifications',
         depth: 2,
         draft: false,
-        fallbackLocale: false,
+        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
         limit: 100,
         locale: PAYLOAD_LOCALE,
         overrideAccess: false,
@@ -455,11 +568,26 @@ async function loadSiteContent(): Promise<SiteContent> {
         collection: 'clients',
         depth: 2,
         draft: false,
-        fallbackLocale: false,
+        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
         limit: 100,
         locale: PAYLOAD_LOCALE,
         overrideAccess: false,
         sort: 'sortOrder',
+        where: {
+          active: {
+            equals: true
+          }
+        }
+      }),
+      payload.find({
+        collection: 'team-members',
+        depth: 2,
+        draft: false,
+        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
+        limit: 100,
+        locale: PAYLOAD_LOCALE,
+        overrideAccess: false,
+        sort: 'order',
         where: {
           active: {
             equals: true
@@ -483,10 +611,14 @@ async function loadSiteContent(): Promise<SiteContent> {
     const clients = clientsResult.docs
       .map((doc) => mapClient(record(doc)))
       .filter((doc): doc is ClientContent => doc !== null)
+    const team = teamMembersResult.docs
+      .map((doc) => mapTeamMember(record(doc)))
+      .filter((doc): doc is TeamMemberContent => doc !== null)
 
     const seoDoc = record(seoResult)
 
     return {
+      about: mapAbout(record(aboutResult)),
       certifications,
       clients,
       company: mapCompany(record(companyResult)),
@@ -500,7 +632,8 @@ async function loadSiteContent(): Promise<SiteContent> {
         image: normalizeMedia(seoDoc.image),
         title: text(seoDoc.title, fallbackSeo().title)
       },
-      services
+      services,
+      team
     }
   } catch (error) {
     console.error('CMS content query failed:', error)
@@ -510,6 +643,7 @@ async function loadSiteContent(): Promise<SiteContent> {
     }
 
     return {
+      about: fallbackAbout(),
       certifications: [],
       clients: [],
       company: fallbackCompany(),
@@ -519,7 +653,8 @@ async function loadSiteContent(): Promise<SiteContent> {
       projectCategories: [],
       projects: [],
       seo: fallbackSeo(),
-      services: []
+      services: [],
+      team: []
     }
   }
 }
@@ -539,3 +674,32 @@ export async function getProjectBySlug(
   const content = await getSiteContent()
   return content.projects.find((project) => project.slug === slug) || null
 }
+
+export const getAwards = cache(async function loadAwards(): Promise<AwardContent[]> {
+  const payload = await getPayloadClient()
+
+  if (!payload) {
+    return []
+  }
+
+  try {
+    const result = await payload.find({
+      collection: 'awards',
+      depth: 2,
+      draft: false,
+      fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
+      limit: 100,
+      locale: PAYLOAD_LOCALE,
+      overrideAccess: false,
+      sort: 'sortOrder'
+    })
+
+    return result.docs
+      .map((doc) => mapAward(record(doc)))
+      .filter((doc): doc is AwardContent => doc !== null)
+  } catch (error) {
+    // Table may not exist until migration is run — gracefully return empty
+    console.error('Awards query failed:', error)
+    return []
+  }
+})

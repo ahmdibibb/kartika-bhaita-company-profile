@@ -65,17 +65,28 @@ export default async function ServiceDetailPage({ params }: Props) {
         title={service.title}
       />
 
-      <section className="shell detail-body">
-        <aside className="detail-body__rail">{messages.common.serviceLabel} / {service.slug.toUpperCase()}</aside>
-        <div className="detail-body__content">
-          <section>
-            <h2>{t.overview}</h2>
-            <div className="prose-text">
-              {service.body.split(/\n{2,}/).map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+      <section className="py-16 md:py-24 bg-white">
+        <div className="shell grid grid-cols-1 md:grid-cols-4 gap-12">
+          <aside className="md:col-span-1">
+            <div className="sticky top-28 p-5 bg-brand-frost rounded-2xl border border-brand-light shadow-2xs">
+              <span className="text-xs font-mono text-brand-deep font-semibold tracking-wider block mb-2">
+                {messages.common.serviceLabel}
+              </span>
+              <p className="text-sm font-semibold text-steel uppercase">
+                {service.slug}
+              </p>
+            </div>
+          </aside>
+          <div className="md:col-span-3 max-w-3xl">
+            <h2 className="text-2xl md:text-3xl font-bold text-brand-dark mb-6">
+              {t.overview}
+            </h2>
+            <div className="space-y-4 text-brand-dark/80 text-base md:text-lg leading-relaxed">
+              {service.body.split(/\n{2,}/).map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
               ))}
             </div>
-          </section>
+          </div>
         </div>
       </section>
     </>

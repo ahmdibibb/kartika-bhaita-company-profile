@@ -70,6 +70,28 @@ export type HomeContent = {
   }>
 }
 
+export type AboutContent = {
+  historyBody?: string
+  historyEyebrow?: string
+  historyTitle?: string
+  missions: Array<{ point: string }>
+  missionTitle: string
+  values: Array<{ description: string; title: string }>
+  valuesTitle?: string
+  vision: string
+  visionTitle: string
+}
+
+export type TeamMemberContent = {
+  bio?: string
+  id: number | string
+  level: number
+  name: string
+  order: number
+  photo?: MediaAsset | null
+  position: string
+}
+
 export type ServiceContent = {
   body: string
   coverImage?: MediaAsset | null
@@ -131,6 +153,15 @@ export type CertificationContent = {
   verificationUrl?: string
 }
 
+export type AwardContent = {
+  description?: string
+  givenBy?: string
+  id: number | string
+  name: string
+  photo?: MediaAsset | null
+  year: number
+}
+
 export type ClientContent = {
   id: number | string
   logo?: MediaAsset | null
@@ -142,6 +173,7 @@ export type NavigationContent = {
   ctaLabel: string
   ctaUrl: string
   items: Array<{
+    children?: Array<{ label: string; url: string }>
     label: string
     newTab: boolean
     url: string
@@ -163,6 +195,7 @@ export type SeoContent = {
 }
 
 export type SiteContent = {
+  about: AboutContent
   certifications: CertificationContent[]
   clients: ClientContent[]
   company: CompanyContent
@@ -173,4 +206,5 @@ export type SiteContent = {
   projects: ProjectContent[]
   seo: SeoContent
   services: ServiceContent[]
+  team: TeamMemberContent[]
 }

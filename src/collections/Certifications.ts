@@ -20,7 +20,7 @@ export const Certifications: CollectionConfig = {
     defaultColumns: ['name', 'issuer', 'expiresAt', 'active', '_status'],
     description:
       'Kelola sertifikasi dan akreditasi perusahaan. Sertifikasi yang aktif akan ditampilkan di halaman website.',
-    group: 'Kredibilitas',
+    group: 'Perusahaan',
     useAsTitle: 'name'
   },
   fields: [

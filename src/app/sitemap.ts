@@ -7,7 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await getSiteContent()
   const generatedAt = new Date()
   const entries: MetadataRoute.Sitemap = []
-  const staticPages = ['home', 'services', 'projects', 'contact'] as const
+  const staticPages = ['home', 'about', 'services', 'projects', 'contact'] as const
 
   for (const page of staticPages) {
     const url = absoluteURL(localizedPath(page))

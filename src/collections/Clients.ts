@@ -18,7 +18,7 @@ export const Clients: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['name', 'active', 'sortOrder', '_status'],
-    group: 'Kredibilitas',
+    group: 'Perusahaan',
     useAsTitle: 'name'
   },
   fields: [

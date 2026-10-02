@@ -1,5 +1,5 @@
 export function localizedPath(
-  page: 'contact' | 'home' | 'projects' | 'services',
+  page: 'about' | 'contact' | 'home' | 'projects' | 'services',
   slug?: string,
 ): string {
   if (page === 'home') {
@@ -7,6 +7,7 @@ export function localizedPath(
   }
 
   const segment = {
+    about: 'about',
     contact: 'contact',
     projects: 'projects',
     services: 'services'
@@ -22,6 +23,10 @@ export function localizeCMSLink(url: string): string {
 
   if (url === '#contact' || url === '#kontak') {
     return localizedPath('contact')
+  }
+
+  if (url === '#about' || url === '#tentang') {
+    return localizedPath('about')
   }
 
   if (url.startsWith('#')) {
@@ -43,6 +48,23 @@ export function localizeCMSLink(url: string): string {
 
   const normalized = url.startsWith('/') ? url : `/${url}`
 
+  if (normalized === '/about' || normalized === '/tentang') {
+    return localizedPath('about')
+  }
+
+  // Redirect old standalone pages to anchor sections within /about
+  if (normalized === '/about/structure') {
+    return '/about#struktur-organisasi'
+  }
+
+  if (normalized === '/certifications') {
+    return '/about#sertifikasi'
+  }
+
+  if (normalized === '/awards') {
+    return '/about#penghargaan'
+  }
+
   if (normalized === '/projects' || normalized === '/proyek') {
     return localizedPath('projects')
   }
@@ -57,7 +79,6 @@ export function localizeCMSLink(url: string): string {
 
   return normalized
 }
-
 
 export function safePublicURL(value: string | undefined): string | null {
   if (!value) {

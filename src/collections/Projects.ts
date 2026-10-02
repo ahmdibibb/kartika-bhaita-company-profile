@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { adminOnly, publicReadPublished } from '@/access/admin'
 import { collectionPublishingVersions } from '@/fields/publishing'
-import { seoFields } from '@/fields/seo'
+import { seoInnerFields } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
 import {
   revalidateCollectionAfterChange,
@@ -30,7 +30,7 @@ export const Projects: CollectionConfig = {
     ],
     description:
       'Kelola portofolio proyek perusahaan. Setiap proyek akan tampil di halaman "Proyek" website.',
-    group: 'Proyek',
+    group: 'Konten',
     useAsTitle: 'title'
   },
   fields: [
@@ -41,6 +41,7 @@ export const Projects: CollectionConfig = {
       admin: {
         placeholder: 'Contoh: Pembangunan Gedung Perkantoran ABC'
       },
+      localized: true,
       required: true
     },
     slugField(),
@@ -54,6 +55,7 @@ export const Projects: CollectionConfig = {
         placeholder:
           'Contoh: Pembangunan gedung perkantoran 10 lantai dengan konsep green building di Jakarta Selatan.'
       },
+      localized: true,
       required: true
     },
     {
@@ -64,6 +66,7 @@ export const Projects: CollectionConfig = {
         description:
           'Ceritakan detail proyek ini secara lengkap. Untuk membuat paragraf baru, tekan Enter dua kali (sisipkan satu baris kosong).'
       },
+      localized: true,
       required: true
     },
     {
@@ -144,8 +147,7 @@ export const Projects: CollectionConfig = {
       type: 'relationship',
       label: 'Kategori proyek',
       admin: {
-        description:
-          'Kategori ini menentukan filter di halaman Proyek dan label yang tampil pada kartu serta halaman detail.'
+        hidden: true
       },
       relationTo: 'project-categories'
     },
@@ -159,6 +161,7 @@ export const Projects: CollectionConfig = {
         placeholder:
           'Contoh: Pekerjaan struktur, arsitektur, mekanikal, elektrikal, dan plumbing.'
       },
+      localized: true
     },
     {
       name: 'technicalSpecifications',
@@ -170,6 +173,7 @@ export const Projects: CollectionConfig = {
         placeholder:
           'Contoh: Luas bangunan 15.000 m², 10 lantai, struktur baja dan beton bertulang.'
       },
+      localized: true
     },
     {
       name: 'thumbnail',
@@ -239,7 +243,15 @@ export const Projects: CollectionConfig = {
       defaultValue: 0,
       index: true
     },
-    seoFields
+    {
+      name: 'seo',
+      type: 'group',
+      label: 'SEO',
+      admin: {
+        hidden: true
+      },
+      fields: seoInnerFields
+    }
   ],
   hooks: {
     afterChange: [revalidateCollectionAfterChange],

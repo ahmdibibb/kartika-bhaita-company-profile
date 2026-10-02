@@ -13,7 +13,9 @@ export function Footer({ company }: Props) {
       address={company.address}
       companyName={company.name}
       email={company.email}
+      logo={company.logo}
       phone={company.phone}
+      shortName={company.shortName}
       whatsapp={company.whatsappEnabled ? company.whatsapp : undefined}
     />
   )

@@ -87,92 +87,139 @@ export default async function ProjectDetailPage({ params }: Props) {
         title={project.title}
       />
 
-      <div className="shell project-facts">
-        {project.client ? (
-          <div>
-            <span>{t.client}</span>
-            <strong>{project.client}</strong>
-          </div>
-        ) : null}
-        {project.location ? (
-          <div>
-            <span>{t.location}</span>
-            <strong>{project.location}</strong>
-          </div>
-        ) : null}
-        {project.completionYear ? (
-          <div>
-            <span>{t.year}</span>
-            <strong>{project.completionYear}</strong>
-          </div>
-        ) : null}
-        {statusLabel ? (
-          <div>
-            <span>{t.status}</span>
-            <strong>{statusLabel}</strong>
-          </div>
-        ) : null}
+      {/* Facts Card strip */}
+      <div className="shell -mt-8 relative z-20">
+        <div className="bg-white rounded-2xl border border-gravel p-6 shadow-md grid grid-cols-2 md:grid-cols-4 gap-6">
+          {project.client ? (
+            <div className="flex flex-col">
+              <span className="text-xs font-semibold text-concrete uppercase tracking-wider mb-1">
+                {t.client}
+              </span>
+              <strong className="text-sm md:text-base font-semibold text-steel">
+                {project.client}
+              </strong>
+            </div>
+          ) : null}
+          {project.location ? (
+            <div className="flex flex-col">
+              <span className="text-xs font-semibold text-concrete uppercase tracking-wider mb-1">
+                {t.location}
+              </span>
+              <strong className="text-sm md:text-base font-semibold text-steel">
+                {project.location}
+              </strong>
+            </div>
+          ) : null}
+          {project.completionYear ? (
+            <div className="flex flex-col">
+              <span className="text-xs font-semibold text-concrete uppercase tracking-wider mb-1">
+                {t.year}
+              </span>
+              <strong className="text-sm md:text-base font-semibold text-steel">
+                {project.completionYear}
+              </strong>
+            </div>
+          ) : null}
+          {statusLabel ? (
+            <div className="flex flex-col">
+              <span className="text-xs font-semibold text-concrete uppercase tracking-wider mb-1">
+                {t.status}
+              </span>
+              <strong className="text-sm md:text-base font-semibold text-brand">
+                {statusLabel}
+              </strong>
+            </div>
+          ) : null}
+        </div>
       </div>
 
-      <section className="shell detail-body">
-        <aside className="detail-body__rail">{messages.common.projectLabel} / {project.slug.toUpperCase()}</aside>
-        <div className="detail-body__content detail-body__content--wide">
-          <section>
-            <h2>{t.overview}</h2>
-            <div className="prose-text">
-              {project.description.split(/\n{2,}/).map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+      {/* Body Content */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="shell grid grid-cols-1 md:grid-cols-4 gap-12">
+          <aside className="md:col-span-1">
+            <div className="sticky top-28 p-5 bg-limestone rounded-2xl border border-gravel">
+              <span className="text-xs font-mono text-brand font-semibold tracking-wider block mb-2">
+                {messages.common.projectLabel}
+              </span>
+              <p className="text-sm font-semibold text-steel uppercase">
+                {project.slug}
+              </p>
             </div>
-          </section>
+          </aside>
 
-          {project.scopeOfWork ? (
+          <div className="md:col-span-3 max-w-3xl space-y-12">
             <section>
-              <h2>{t.scope}</h2>
-              <div className="prose-text">
-                {project.scopeOfWork.split(/\n{2,}/).map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
+              <h2 className="text-2xl font-bold text-brand-dark mb-4">{t.overview}</h2>
+              <div className="space-y-4 text-brand-dark/80 leading-relaxed text-base md:text-lg">
+                {project.description.split(/\n{2,}/).map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
                 ))}
               </div>
             </section>
-          ) : null}
 
-          {project.technicalSpecifications ? (
-            <section>
-              <h2>{t.specifications}</h2>
-              <div className="prose-text">
-                {project.technicalSpecifications.split(/\n{2,}/).map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </section>
-          ) : null}
+            {project.scopeOfWork ? (
+              <section>
+                <h2 className="text-2xl font-bold text-brand-dark mb-4">{t.scope}</h2>
+                <div className="space-y-4 text-brand-dark/80 leading-relaxed text-base md:text-lg">
+                  {project.scopeOfWork.split(/\n{2,}/).map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+
+            {project.technicalSpecifications ? (
+              <section>
+                <h2 className="text-2xl font-bold text-brand-dark mb-4">{t.specifications}</h2>
+                <div className="space-y-4 text-brand-dark/80 leading-relaxed text-base md:text-lg">
+                  {project.technicalSpecifications.split(/\n{2,}/).map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+          </div>
         </div>
       </section>
 
+      {/* Gallery */}
       {project.gallery.length ? (
-        <section className="shell project-gallery" aria-labelledby="gallery-title">
-          <h2 className="visually-hidden" id="gallery-title">
-            {t.gallery}
-          </h2>
-          {project.gallery.map((item, index) => (
-            <figure key={`${item.image.id || item.image.url}-${index}`}>
-              <ResponsiveImage
-                asset={item.image}
-                className="project-gallery__image"
-                sizes="(min-width: 768px) 50vw, 100vw"
-              />
-              {item.caption ? <figcaption>{item.caption}</figcaption> : null}
-            </figure>
-          ))}
+        <section className="py-16 bg-brand-frost/60 border-y border-brand-light" aria-labelledby="gallery-title">
+          <div className="shell">
+            <h2 className="text-2xl font-bold text-brand-dark mb-8 text-center" id="gallery-title">
+              {t.gallery}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {project.gallery.map((item, index) => (
+                <figure
+                  className="rounded-2xl overflow-hidden border border-brand-dark/10 bg-white shadow-xs flex flex-col"
+                  key={`${item.image.id || item.image.url}-${index}`}
+                >
+                  <div className="aspect-[3/2] overflow-hidden bg-brand-frost">
+                    <ResponsiveImage
+                      asset={item.image}
+                      className="w-full h-full object-cover"
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                  </div>
+                  {item.caption ? (
+                    <figcaption className="p-4 text-xs md:text-sm text-brand-dark/60 italic">
+                      {item.caption}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              ))}
+            </div>
+          </div>
         </section>
       ) : null}
 
+      {/* Related Projects */}
       {related.length ? (
-        <section className="section section--light related-projects">
+        <section className="py-20 bg-white">
           <div className="shell">
-            <h2>{t.related}</h2>
-            <div className="project-grid project-grid--listing">
+            <h2 className="text-2xl font-bold text-brand-dark mb-8">{t.related}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {related.map((candidate) => (
                 <ProjectCard
                   key={candidate.id}

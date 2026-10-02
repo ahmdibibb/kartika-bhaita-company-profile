@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { adminOnly, publicReadPublished } from '@/access/admin'
 import { collectionPublishingVersions } from '@/fields/publishing'
-import { seoFields } from '@/fields/seo'
+import { seoInnerFields } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
 import {
   revalidateCollectionAfterChange,
@@ -33,6 +33,7 @@ export const Services: CollectionConfig = {
       admin: {
         placeholder: 'Contoh: Konstruksi Bangunan Komersial'
       },
+      localized: true,
       required: true
     },
     slugField(),
@@ -46,6 +47,7 @@ export const Services: CollectionConfig = {
         placeholder:
           'Contoh: Jasa konstruksi bangunan komersial mulai dari perencanaan hingga serah terima.'
       },
+      localized: true,
       required: true
     },
     {
@@ -56,6 +58,7 @@ export const Services: CollectionConfig = {
         description:
           'Jelaskan layanan ini secara detail. Untuk membuat paragraf baru, tekan Enter dua kali (sisipkan satu baris kosong).'
       },
+      localized: true,
       required: true
     },
     {
@@ -100,7 +103,15 @@ export const Services: CollectionConfig = {
       defaultValue: 0,
       index: true
     },
-    seoFields
+    {
+      name: 'seo',
+      type: 'group',
+      label: 'SEO',
+      admin: {
+        hidden: true
+      },
+      fields: seoInnerFields
+    }
   ],
   hooks: {
     afterChange: [revalidateCollectionAfterChange],

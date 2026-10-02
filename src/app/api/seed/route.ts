@@ -40,7 +40,7 @@ export async function POST(): Promise<NextResponse> {
         ],
         about: {
           eyebrow: 'Tentang Perusahaan',
-          title: 'Fondasi Kuat, Kualitas Terjamin, Kepercayaan Terjaga',
+          title: 'Test',
           body: 'PT Kartika Bhaita didirikan dengan Akte Notaris No.11 tanggal 11 Januari 1988 di Jakarta. Perusahaan kami bergerak dalam bidang Pengadaan Barang dan Jasa konstruksi, dengan fokus pada pekerjaan sipil, struktural, dan rekayasa teknik. Didukung tenaga ahli bersertifikat dan peralatan modern, kami menghadirkan solusi konstruksi yang handal untuk berbagai proyek pemerintah, BUMN, dan swasta.',
         },
         contact: {

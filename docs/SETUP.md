@@ -80,12 +80,24 @@ Endpoint content lain tetap dilindungi oleh access control Payload.
 
 Cloudflare Access bukan pengganti login Payload. Keduanya digunakan bersama.
 
-## 5. Cloudflare R2
+## 5. Cloud Storage (Supabase Storage / Cloudflare R2)
 
-Buat bucket production private. Jangan aktifkan public `r2.dev` URL untuk bucket yang menyimpan media CMS yang belum disetujui.
+Sistem mendukung S3-compatible cloud storage adapter (`@payloadcms/storage-s3`).
 
-Isi:
+### Rekomendasi: Supabase Storage (Region Singapore `ap-southeast-1`)
+1. Buat bucket baru bernama `media` di menu **Storage** Supabase (pastikan toggle **Public bucket OFF / Private**).
+2. Buka **Project Settings** > **Storage** > generate **S3 Access Keys**.
+3. Isi `.env.local`:
+   ```env
+   S3_BUCKET=media
+   S3_ACCESS_KEY_ID=<Access-Key-ID>
+   S3_SECRET_ACCESS_KEY=<Secret-Access-Key>
+   S3_ENDPOINT=https://<project-ref>.supabase.co/storage/v1/s3
+   S3_REGION=ap-southeast-1
+   ```
 
+### Alternatif: Cloudflare R2
+Jika menggunakan Cloudflare R2, isi variabel:
 ```env
 R2_BUCKET=
 R2_ACCESS_KEY_ID=
@@ -93,11 +105,8 @@ R2_SECRET_ACCESS_KEY=
 R2_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com
 ```
 
-Semua empat nilai harus diisi bersama. Development boleh membiarkannya kosong agar Payload menggunakan local storage.
+Payload tetap menjadi file proxy aman sehingga access control `usagePermission` pada Media tidak dilewati oleh direct public URL.
 
-Payload tetap menjadi file proxy sehingga access control `usagePermission` pada Media tidak dilewati oleh direct public R2 URL.
-
-Untuk direct client upload, konfigurasi CORS bucket untuk origin production sesuai dokumentasi R2/Payload.
 
 ## 6. Image Transformations
 

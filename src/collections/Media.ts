@@ -18,7 +18,7 @@ export const Media: CollectionConfig = {
   },
   admin: {
     defaultColumns: ['filename', 'alt', 'assetType', 'updatedAt'],
-    group: 'Aset',
+    group: 'Media & Dokumen',
     useAsTitle: 'alt'
   },
   fields: [

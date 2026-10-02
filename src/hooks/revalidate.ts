@@ -14,6 +14,10 @@ function revalidatePublicLayout(): void {
     revalidatePath('/projects', 'page')
     revalidatePath('/services', 'page')
     revalidatePath('/contact', 'page')
+    revalidatePath('/about', 'page')
+    revalidatePath('/about/structure', 'page')
+    revalidatePath('/certifications', 'page')
+    revalidatePath('/awards', 'page')
   } catch {
     // Next.js 16 throws when revalidatePath is called during render
     // (e.g. when Payload admin panel renders a create/edit page that

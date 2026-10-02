@@ -12,7 +12,8 @@ export const SeoDefaults: GlobalConfig = {
     update: adminOnly
   },
   admin: {
-    group: 'Pengaturan'
+    group: 'Pengaturan',
+    hidden: true
   },
   fields: [
     {

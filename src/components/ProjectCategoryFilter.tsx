@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils'
 import type { ProjectCategoryContent } from '@/lib/types'
 
 type Props = {
@@ -16,10 +17,15 @@ export function ProjectCategoryFilter({
   }
 
   return (
-    <nav className="project-filters" aria-label="Filter kategori proyek">
+    <nav className="flex flex-wrap gap-2 mb-8" aria-label="Filter kategori proyek">
       <a
         aria-current={!selectedSlug ? 'page' : undefined}
-        className={`project-filters__chip${!selectedSlug ? ' project-filters__chip--active' : ''}`}
+        className={cn(
+          'px-4 py-2 rounded-full text-sm font-medium transition-all inline-block',
+          !selectedSlug
+            ? 'bg-brand-dark text-white shadow-xs font-semibold'
+            : 'bg-brand-frost border border-brand-light text-brand-dark/80 hover:bg-brand-dark hover:text-white'
+        )}
         href="?"
       >
         {allLabel}
@@ -30,7 +36,12 @@ export function ProjectCategoryFilter({
         return (
           <a
             aria-current={active ? 'page' : undefined}
-            className={`project-filters__chip${active ? ' project-filters__chip--active' : ''}`}
+            className={cn(
+              'px-4 py-2 rounded-full text-sm font-medium transition-all inline-block',
+              active
+                ? 'bg-brand-dark text-white shadow-xs font-semibold'
+                : 'bg-brand-frost border border-brand-light text-brand-dark/80 hover:bg-brand-dark hover:text-white'
+            )}
             href={`?kategori=${encodeURIComponent(category.slug)}`}
             key={category.id}
           >

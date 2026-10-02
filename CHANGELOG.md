@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.0
+
+- Migrasi styling frontend menyeluruh ke Tailwind CSS v4 dengan design tokens konstruksi (`brand`, `brand-deep`, `steel`, `concrete`, `gravel`, `limestone`, `accent`).
+- Penerapan aturan kontras warna WCAG untuk teks dan tombol CTA (`accent` dengan teks `steel`).
+- Pembaruan komponen UI: `Header`, `Footer`, `HomePage`, `ProjectCard`, `ServiceCard`, `SectionHeading`, `PageIntro`, `ProjectCategoryFilter`, `ContactPage`, `DetailHero`, dan `WhatsAppButton`.
+- Pembuatan Payload Global `About` untuk manajemen visi, misi, sejarah, dan nilai perusahaan.
+- Pembuatan Payload Collection `TeamMembers` untuk struktur organisasi dan manajemen.
+- Penambahan halaman publik `/about` dengan dukungan SSR, revalidasi, dan responsivitas mobile-first.
+- Integrasi locale `en-US` pada Payload CMS dengan `fallback: true` dan pelokalan konten publik (`localize: true`).
+- Penambahan tombol toggle bahasa `ID / EN` pada header desktop dan mobile drawer yang tersimpan di `localStorage`.
+- Konfigurasi rewrite Next.js untuk rute bahasa Inggris (`/en/*`) dan `/tentang`.
+- Implementasi sistem paginasi 12 item per halaman pada portofolio proyek (`/projects`).
+- Pengarsipan `DESIGN.md` menjadi `DESIGN.archived.md`.
+
 ## 1.3.0
 
 - Admin CMS dikunci ke Bahasa Indonesia untuk workflow editor.

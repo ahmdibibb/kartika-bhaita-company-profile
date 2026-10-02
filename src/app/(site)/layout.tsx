@@ -1,4 +1,4 @@
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import { Barlow } from 'next/font/google'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
@@ -10,11 +10,11 @@ import { absoluteURL, localizedPath } from '@/lib/paths'
 
 import './styles.css'
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const barlow = Barlow({
   subsets: ['latin'],
   variable: '--font-primary',
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800']
+  weight: ['400', '500', '600', '700']
 })
 
 type Props = {
@@ -69,8 +69,8 @@ export default async function PublicLayout({ children }: Props) {
   }
 
   return (
-    <html className={plusJakartaSans.variable} lang="id">
-      <body className={plusJakartaSans.className}>
+    <html className={barlow.variable} lang="id">
+      <body className={barlow.className}>
         <a className="skip-link" href="#main-content">
           Lewati ke konten utama
         </a>

@@ -8,6 +8,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { Admins } from '@/collections/Admins'
+import { Awards } from '@/collections/Awards'
 import { Certifications } from '@/collections/Certifications'
 import { Clients } from '@/collections/Clients'
 import { Documents } from '@/collections/Documents'
@@ -15,6 +16,8 @@ import { Media } from '@/collections/Media'
 import { ProjectCategories } from '@/collections/ProjectCategories'
 import { Projects } from '@/collections/Projects'
 import { Services } from '@/collections/Services'
+import { TeamMembers } from '@/collections/TeamMembers'
+import { About } from '@/globals/About'
 import { Company } from '@/globals/Company'
 import { Homepage } from '@/globals/Homepage'
 import { SeoDefaults } from '@/globals/SeoDefaults'
@@ -44,12 +47,28 @@ requiredSecret(
   'development-only-revalidation-secret-change-me-1234567890'
 )
 
-const r2Enabled = requireCompleteGroup([
-  'R2_BUCKET',
-  'R2_ACCESS_KEY_ID',
-  'R2_SECRET_ACCESS_KEY',
-  'R2_ENDPOINT'
-])
+const s3Bucket = optionalEnv('S3_BUCKET') || optionalEnv('R2_BUCKET')
+const s3AccessKeyId = optionalEnv('S3_ACCESS_KEY_ID') || optionalEnv('R2_ACCESS_KEY_ID')
+const s3SecretAccessKey =
+  optionalEnv('S3_SECRET_ACCESS_KEY') || optionalEnv('R2_SECRET_ACCESS_KEY')
+const s3Endpoint = optionalEnv('S3_ENDPOINT') || optionalEnv('R2_ENDPOINT')
+const s3Region = optionalEnv('S3_REGION') || optionalEnv('R2_REGION') || 'ap-southeast-1'
+
+const s3ConfiguredCount = [
+  s3Bucket,
+  s3AccessKeyId,
+  s3SecretAccessKey,
+  s3Endpoint
+].filter(Boolean).length
+
+if (s3ConfiguredCount > 0 && s3ConfiguredCount < 4) {
+  throw new Error(
+    'S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY, and S3_ENDPOINT must be configured together.'
+  )
+}
+
+const s3Enabled = s3ConfiguredCount === 4
+const clientUploads = optionalEnv('S3_CLIENT_UPLOADS') === 'true'
 
 export default buildConfig({
   admin: {
@@ -57,20 +76,27 @@ export default buildConfig({
       baseDir: path.resolve(dirname)
     },
     meta: {
-      description: 'Sistem manajemen konten PT Kartika Bhaita',
+      description: 'Sistem manajemen konten PT Kartika Bhaita — kelola layanan, proyek, tim, dan informasi perusahaan.',
       titleSuffix: '— CMS Kartika Bhaita'
     },
     user: Admins.slug
   },
   collections: [
-    Admins,
+    // Konten
+    Services,
+    Projects,
+    // Perusahaan
+    TeamMembers,
+    Certifications,
+    Awards,
+    Clients,
+    // Media & Dokumen
     Media,
     Documents,
-    Services,
-    ProjectCategories,
-    Projects,
-    Certifications,
-    Clients
+    // Sistem
+    Admins,
+    // Hidden (used by frontend, not shown in CMS nav)
+    ProjectCategories
   ],
   cors: [siteURL],
   csrf: [siteURL],
@@ -84,7 +110,7 @@ export default buildConfig({
   experimental: {
     localizeStatus: true
   },
-  globals: [Company, Homepage, SeoDefaults],
+  globals: [Company, Homepage, About, SeoDefaults],
   i18n: {
     fallbackLanguage: 'id',
     supportedLanguages: { id },
@@ -102,19 +128,23 @@ export default buildConfig({
   localization: {
     defaultLocale: 'id-ID',
     defaultLocalePublishOption: 'active',
-    fallback: false,
+    fallback: true,
     locales: [
       {
         code: 'id-ID',
         label: 'Bahasa Indonesia'
+      },
+      {
+        code: 'en-US',
+        label: 'English'
       }
     ]
   },
   maxDepth: 3,
   plugins: [
     s3Storage({
-      bucket: optionalEnv('R2_BUCKET') || 'disabled',
-      clientUploads: r2Enabled,
+      bucket: s3Bucket || 'disabled',
+      clientUploads,
       collections: {
         documents: {
           prefix: 'documents'
@@ -125,14 +155,14 @@ export default buildConfig({
       },
       config: {
         credentials: {
-          accessKeyId: optionalEnv('R2_ACCESS_KEY_ID') || 'disabled',
-          secretAccessKey: optionalEnv('R2_SECRET_ACCESS_KEY') || 'disabled'
+          accessKeyId: s3AccessKeyId || 'disabled',
+          secretAccessKey: s3SecretAccessKey || 'disabled'
         },
-        endpoint: optionalEnv('R2_ENDPOINT') || 'http://127.0.0.1:9000',
+        endpoint: s3Endpoint || 'http://127.0.0.1:9000',
         forcePathStyle: true,
-        region: 'auto'
+        region: s3Region
       },
-      enabled: r2Enabled
+      enabled: s3Enabled
     })
   ],
   secret: payloadSecret,

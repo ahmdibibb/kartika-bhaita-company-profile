@@ -22,6 +22,7 @@ export const ProjectCategories: CollectionConfig = {
     description:
       'Kategori ini tampil sebagai filter di halaman Proyek. Hubungkan ke masing-masing proyek agar filter berfungsi.',
     group: 'Proyek',
+    hidden: true,
     useAsTitle: 'name'
   },
   fields: [

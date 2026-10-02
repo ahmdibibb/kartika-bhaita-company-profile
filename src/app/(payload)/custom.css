@@ -1,73 +1,405 @@
-/* Custom Admin Styling for PT Kartika Bhaita CMS */
+/* ============================================================
+   Custom Admin Styling — CMS Kartika Bhaita
+   Optimized for non-technical content editors
+   ============================================================ */
 
-/* Light Theme */
-:root,
-html[data-theme='light'] {
-  --theme-elevation-0: #f5f8fa;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Base / Typography ───────────────────────────────────────── */
+:root {
+  --admin-font: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Brand color palette */
+  --brand-navy: #0f2d4a;
+  --brand-blue: #1b4f72;
+  --brand-mid: #2e7fb8;
+  --brand-light: #d6eaf8;
+  --brand-frost: #eaf4fc;
+  --brand-accent: #e67e22;
+  --brand-green: #1a8a4a;
+
+  /* Payload elevation overrides — Light Theme */
+  --theme-elevation-0: #f4f7fa;
   --theme-elevation-50: #ffffff;
-  --theme-elevation-100: #e8edf2;
-  --theme-elevation-150: #dce5ec;
-  --theme-elevation-200: #cad6e2;
-  --theme-elevation-250: #b8c8d6;
-  --theme-elevation-300: #9cb4c7;
-  --theme-elevation-350: #809fb7;
-  --theme-elevation-400: #658ba8;
-  --theme-elevation-450: #4e7696;
-  --theme-elevation-500: #3a6283;
-  --theme-elevation-550: #295071;
-  --theme-elevation-600: #1e3f5c;
-  --theme-elevation-650: #17334d;
-  --theme-elevation-700: #12293e;
-  --theme-elevation-750: #0e2235;
-  --theme-elevation-800: #102b43;
-  --theme-elevation-850: #0c2134;
-  --theme-elevation-900: #0a1c2d;
-  --theme-elevation-950: #081624;
-  --theme-elevation-1000: #061421;
-  --theme-success-500: #137a4a;
+  --theme-elevation-100: #e8eff6;
+  --theme-elevation-150: #dae5f0;
+  --theme-elevation-200: #c6d8e8;
+  --theme-elevation-250: #b0c9de;
+  --theme-elevation-300: #95b5d1;
+  --theme-elevation-350: #7aa0c0;
+  --theme-elevation-400: #608caf;
+  --theme-elevation-450: #4a789e;
+  --theme-elevation-500: #36648a;
+  --theme-elevation-550: #255178;
+  --theme-elevation-600: #1a3f64;
+  --theme-elevation-650: #143252;
+  --theme-elevation-700: #0f2740;
+  --theme-elevation-750: #0b1f33;
+  --theme-elevation-800: #091a2c;
+  --theme-elevation-850: #071525;
+  --theme-elevation-900: #05111e;
+  --theme-elevation-950: #040d17;
+  --theme-elevation-1000: #020910;
+
+  --theme-success-500: #1a8a4a;
+  --theme-warning-500: #c0851a;
+  --theme-error-500: #c0392b;
 }
 
-/* Dark Theme */
 html[data-theme='dark'] {
-  --theme-elevation-0: #071524;
-  --theme-elevation-50: #0c2035;
-  --theme-elevation-100: #122a44;
-  --theme-elevation-150: #1a3857;
-  --theme-elevation-200: #234970;
-  --theme-elevation-250: #2f5c8a;
-  --theme-elevation-300: #3d70a3;
-  --theme-elevation-350: #4e85bb;
-  --theme-elevation-400: #6299d0;
-  --theme-elevation-450: #77ace1;
-  --theme-elevation-500: #8ebdee;
-  --theme-elevation-550: #a3cbf3;
-  --theme-elevation-600: #b7d7f7;
-  --theme-elevation-650: #cbe2fa;
-  --theme-elevation-700: #dcebfa;
-  --theme-elevation-750: #e7f2fc;
-  --theme-elevation-800: #edf5fb;
-  --theme-elevation-850: #f3f8fd;
-  --theme-elevation-900: #f8fbfe;
+  --theme-elevation-0: #060f1c;
+  --theme-elevation-50: #0b1a2e;
+  --theme-elevation-100: #112540;
+  --theme-elevation-150: #193356;
+  --theme-elevation-200: #22456e;
+  --theme-elevation-250: #2d5988;
+  --theme-elevation-300: #3a6fa2;
+  --theme-elevation-350: #4986bb;
+  --theme-elevation-400: #5b9cd1;
+  --theme-elevation-450: #70afe3;
+  --theme-elevation-500: #87c0ef;
+  --theme-elevation-550: #9ecef8;
+  --theme-elevation-600: #b4d9fb;
+  --theme-elevation-650: #c8e4fd;
+  --theme-elevation-700: #d9edfd;
+  --theme-elevation-750: #e6f3fe;
+  --theme-elevation-800: #eef7fe;
+  --theme-elevation-850: #f3faff;
+  --theme-elevation-900: #f8fcff;
   --theme-elevation-950: #fcfeff;
   --theme-elevation-1000: #ffffff;
+
   --theme-success-500: #27ab6e;
 }
 
+/* ── Global font ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  font-family: var(--admin-font) !important;
+}
+
+/* ── Layout: remove max-width cap ───────────────────────────── */
 .template-default__wrap {
   max-width: 100%;
 }
 
+/* ── Sidebar ─────────────────────────────────────────────────── */
 .nav {
-  border-right-color: rgba(16, 43, 67, 0.18);
+  border-right: 1px solid var(--theme-elevation-150);
+  background: var(--theme-elevation-0);
 }
 
-/* Ensure pill buttons (Buat Baru, Unggah Massal, Kolom, Filter, Lokal) have optimal contrast and clear borders */
+/* Nav group headers — more prominent */
+.nav__group-label {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--theme-elevation-450) !important;
+  padding: 20px 20px 6px !important;
+  margin-top: 4px !important;
+}
+
+/* Nav links */
+.nav__link {
+  border-radius: 8px !important;
+  margin: 2px 12px !important;
+  padding: 9px 14px !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.nav__link:hover {
+  background: var(--theme-elevation-100) !important;
+}
+
+.nav__link--active {
+  background: var(--brand-light) !important;
+  color: var(--brand-navy) !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme='dark'] .nav__link--active {
+  background: var(--theme-elevation-200) !important;
+}
+
+/* ── Dashboard ───────────────────────────────────────────────── */
+.dashboard__card-list {
+  gap: 16px !important;
+}
+
+/* Dashboard tile cards */
+.card {
+  border-radius: 12px !important;
+  border: 1px solid var(--theme-elevation-150) !important;
+  padding: 24px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+  background: var(--theme-elevation-50) !important;
+}
+
+.card:hover {
+  border-color: var(--brand-mid) !important;
+  box-shadow: 0 4px 16px rgba(46, 127, 184, 0.12) !important;
+}
+
+/* Card title */
+.card__title {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: var(--theme-elevation-750) !important;
+}
+
+/* Card description */
+.card p {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+  color: var(--theme-elevation-500) !important;
+  margin-top: 6px !important;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+/* Primary action button */
+.btn--style-primary {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  padding: 10px 20px !important;
+  letter-spacing: 0.01em !important;
+  transition: opacity 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.btn--style-primary:hover {
+  opacity: 0.9 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Secondary / outlined buttons */
+.btn--style-secondary {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  padding: 9px 18px !important;
+}
+
+/* Pill buttons (Buat Baru, Filter, Kolom, Lokal) */
 .pill {
-  border: 1px solid var(--theme-elevation-200);
-  font-weight: 500;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  border: 1px solid var(--theme-elevation-200) !important;
+  border-radius: 20px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 6px 14px !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
 }
 
 .pill:hover {
-  border-color: var(--theme-elevation-300);
+  border-color: var(--brand-mid) !important;
+  box-shadow: 0 2px 8px rgba(46, 127, 184, 0.15) !important;
+}
+
+/* ── Form Fields ─────────────────────────────────────────────── */
+/* Field label */
+.field-label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--theme-elevation-700) !important;
+  margin-bottom: 6px !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Required marker */
+.required-indicator {
+  color: var(--theme-error-500) !important;
+}
+
+/* Field description / hint text */
+.field-description {
+  font-size: 12px !important;
+  color: var(--theme-elevation-450) !important;
+  margin-top: 5px !important;
+  line-height: 1.5 !important;
+}
+
+/* Text inputs */
+.field-type.text input,
+.field-type.email input,
+.field-type.number input,
+.field-type.textarea textarea,
+input[type='text'],
+input[type='email'],
+input[type='number'],
+input[type='url'],
+textarea {
+  border-radius: 8px !important;
+  border: 1.5px solid var(--theme-elevation-200) !important;
+  font-size: 14px !important;
+  padding: 10px 14px !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+  background: var(--theme-elevation-50) !important;
+}
+
+input[type='text']:focus,
+input[type='email']:focus,
+input[type='number']:focus,
+input[type='url']:focus,
+textarea:focus {
+  border-color: var(--brand-mid) !important;
+  box-shadow: 0 0 0 3px rgba(46, 127, 184, 0.15) !important;
+  outline: none !important;
+}
+
+/* Select dropdowns */
+.select__control {
+  border-radius: 8px !important;
+  border: 1.5px solid var(--theme-elevation-200) !important;
+  min-height: 42px !important;
+  font-size: 14px !important;
+}
+
+.select__control--is-focused {
+  border-color: var(--brand-mid) !important;
+  box-shadow: 0 0 0 3px rgba(46, 127, 184, 0.15) !important;
+}
+
+/* ── Table (list view) ────────────────────────────────────────── */
+.table-wrap {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--theme-elevation-150) !important;
+}
+
+.table thead th {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--theme-elevation-500) !important;
+  padding: 14px 16px !important;
+  background: var(--theme-elevation-100) !important;
+}
+
+.table tbody tr {
+  transition: background-color 0.1s ease !important;
+}
+
+.table tbody tr:hover {
+  background: var(--theme-elevation-50) !important;
+}
+
+.table tbody td {
+  padding: 14px 16px !important;
+  font-size: 14px !important;
+  border-bottom: 1px solid var(--theme-elevation-100) !important;
+  vertical-align: middle !important;
+}
+
+/* ── Status badge ────────────────────────────────────────────── */
+.status-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+}
+
+/* ── Document / Edit view ────────────────────────────────────── */
+.document-header h1 {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Tab navigation */
+.doc-tab__button {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  padding: 10px 16px !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+
+/* ── Save / Publish controls (sticky sidebar) ────────────────── */
+.sticky-sidebar,
+.doc-controls {
+  border-radius: 12px !important;
+  border: 1px solid var(--theme-elevation-150) !important;
+  background: var(--theme-elevation-50) !important;
+  padding: 16px !important;
+}
+
+/* ── Upload / Media field ────────────────────────────────────── */
+.upload-dropzone {
+  border-radius: 12px !important;
+  border: 2px dashed var(--theme-elevation-300) !important;
+  background: var(--brand-frost) !important;
+  transition: border-color 0.15s ease, background 0.15s ease !important;
+}
+
+.upload-dropzone:hover {
+  border-color: var(--brand-mid) !important;
+  background: var(--brand-light) !important;
+}
+
+/* ── Relationship field ───────────────────────────────────────── */
+.relationship__value {
+  border-radius: 6px !important;
+  font-size: 13.5px !important;
+}
+
+/* ── Array field ─────────────────────────────────────────────── */
+.array-field__row {
+  border-radius: 10px !important;
+  border: 1px solid var(--theme-elevation-150) !important;
+  margin-bottom: 12px !important;
+  padding: 16px !important;
+  background: var(--theme-elevation-0) !important;
+}
+
+/* ── Group field ─────────────────────────────────────────────── */
+.group-field__wrap {
+  border-radius: 10px !important;
+  border: 1px solid var(--theme-elevation-150) !important;
+  padding: 20px !important;
+  background: var(--theme-elevation-0) !important;
+  margin-bottom: 16px !important;
+}
+
+/* ── Toasts / Notifications ──────────────────────────────────── */
+.toast {
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  padding: 14px 18px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* ── Breadcrumbs ─────────────────────────────────────────────── */
+.step-nav {
+  font-size: 13px !important;
+}
+
+/* ── Search bar ──────────────────────────────────────────────── */
+.search-filter__input {
+  border-radius: 20px !important;
+  font-size: 13.5px !important;
+  padding: 8px 16px 8px 36px !important;
+}
+
+/* ── Pagination ──────────────────────────────────────────────── */
+.paginator__page {
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+}
+
+/* ── Checkbox ────────────────────────────────────────────────── */
+.checkbox-input__styled {
+  border-radius: 5px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* ── Version history ─────────────────────────────────────────── */
+.version-pill {
+  border-radius: 12px !important;
+  font-size: 12px !important;
+  padding: 3px 10px !important;
 }

@@ -11,19 +11,13 @@ import { Admins } from '@/collections/Admins'
 import { Awards } from '@/collections/Awards'
 import { Certifications } from '@/collections/Certifications'
 import { Clients } from '@/collections/Clients'
-import { Documents } from '@/collections/Documents'
 import { Media } from '@/collections/Media'
-import { ProjectCategories } from '@/collections/ProjectCategories'
 import { Projects } from '@/collections/Projects'
 import { Services } from '@/collections/Services'
 import { TeamMembers } from '@/collections/TeamMembers'
-import { About } from '@/globals/About'
-import { Company } from '@/globals/Company'
-import { Homepage } from '@/globals/Homepage'
-import { SeoDefaults } from '@/globals/SeoDefaults'
+import { SiteSettings } from '@/globals/SiteSettings'
 import {
   optionalEnv,
-  requireCompleteGroup,
   requiredEnv,
   requiredSecret,
   requiredURL
@@ -37,6 +31,22 @@ const databaseURL = requiredEnv(
   'DATABASE_URL',
   'postgresql://postgres:postgres@127.0.0.1:5432/kartika_bhaita'
 )
+
+// CLI `payload migrate` / `migrate:create` menandai dirinya lewat
+// `process.env.PAYLOAD_MIGRATING = 'true'` di bin/migrate.js. Variabel itu di-set
+// SETELAH modul config ini dievaluasi, tetapi SEBELUM adapter membuat pg Pool.
+// Karena itu connection string dibaca secara lazy lewat getter: pool dibuat oleh
+// adapter saat connect(), sehingga runtime aplikasi tetap memakai DATABASE_URL
+// (pooled) sedangkan CLI migrasi memakai DATABASE_MIGRATION_URL bila tersedia.
+const databasePool = {
+  get connectionString(): string {
+    if (process.env.PAYLOAD_MIGRATING === 'true') {
+      return optionalEnv('DATABASE_MIGRATION_URL') || databaseURL
+    }
+
+    return databaseURL
+  }
+}
 const payloadSecret = requiredSecret(
   'PAYLOAD_SECRET',
   'development-only-payload-secret-change-me-1234567890'
@@ -92,25 +102,17 @@ export default buildConfig({
     Clients,
     // Media & Dokumen
     Media,
-    Documents,
     // Sistem
-    Admins,
-    // Hidden (used by frontend, not shown in CMS nav)
-    ProjectCategories
+    Admins
   ],
   cors: [siteURL],
   csrf: [siteURL],
   db: postgresAdapter({
-    pool: {
-      connectionString: databaseURL
-    }
+    pool: databasePool
   }),
   defaultDepth: 1,
   editor: lexicalEditor(),
-  experimental: {
-    localizeStatus: true
-  },
-  globals: [Company, Homepage, About, SeoDefaults],
+  globals: [SiteSettings],
   i18n: {
     fallbackLanguage: 'id',
     supportedLanguages: { id },
@@ -125,30 +127,12 @@ export default buildConfig({
   graphQL: {
     disable: true
   },
-  localization: {
-    defaultLocale: 'id-ID',
-    defaultLocalePublishOption: 'active',
-    fallback: true,
-    locales: [
-      {
-        code: 'id-ID',
-        label: 'Bahasa Indonesia'
-      },
-      {
-        code: 'en-US',
-        label: 'English'
-      }
-    ]
-  },
   maxDepth: 3,
   plugins: [
     s3Storage({
       bucket: s3Bucket || 'disabled',
       clientUploads,
       collections: {
-        documents: {
-          prefix: 'documents'
-        },
         media: {
           prefix: 'media'
         }

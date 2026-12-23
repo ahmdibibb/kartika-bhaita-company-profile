@@ -1,10 +1,13 @@
 import type { MetadataRoute } from 'next'
 
-import { getSiteContent } from '@/lib/content'
+import { getProjects, getServices } from '@/lib/content'
 import { absoluteURL, localizedPath } from '@/lib/paths'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const content = await getSiteContent()
+  const [services, projects] = await Promise.all([
+    getServices(),
+    getProjects()
+  ])
   const generatedAt = new Date()
   const entries: MetadataRoute.Sitemap = []
   const staticPages = ['home', 'about', 'services', 'projects', 'contact'] as const
@@ -20,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  for (const service of content.services) {
+  for (const service of services) {
     entries.push({
       changeFrequency: 'monthly',
       lastModified: generatedAt,
@@ -29,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  for (const project of content.projects) {
+  for (const project of projects) {
     entries.push({
       changeFrequency: 'monthly',
       lastModified: generatedAt,

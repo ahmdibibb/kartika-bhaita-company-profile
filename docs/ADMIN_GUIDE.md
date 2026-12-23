@@ -9,33 +9,24 @@
 
 ## Bahasa CMS
 
-Antarmuka CMS menggunakan Bahasa Indonesia saja.
-
-Administrator menulis konten satu kali dalam Bahasa Indonesia. Locale English tidak perlu diedit manual. Saat konten dipublikasikan, sistem membuat versi English secara otomatis dan menyimpannya sebagai locale `en-US`.
+Antarmuka CMS menggunakan Bahasa Indonesia saja. Konten dikelola dalam satu bahasa.
 
 Alur kerja:
 
 ```text
-Tulis Bahasa Indonesia
+Tulis konten
   -> Simpan Draf
   -> Periksa isi
   -> Publikasikan
-  -> English dibuat otomatis
 ```
 
-Draft dapat disimpan tanpa memanggil provider terjemahan. Jika publish gagal karena provider terjemahan belum aktif atau sedang bermasalah, perbaiki konfigurasi terlebih dahulu lalu publish kembali.
+Draf tidak tampil di website public sampai dipublikasikan.
 
 ## Media
 
-Upload foto proyek sebagai JPG/JPEG atau WebP. PNG digunakan untuk graphic/transparency.
+Upload foto proyek sebagai JPG/JPEG, PNG, atau WebP. PDF juga dapat diunggah melalui menu `Media`.
 
-Setiap media wajib memiliki teks alternatif dan `Izin penggunaan`.
-
-- `Menunggu verifikasi`: belum boleh dipakai public.
-- `Disetujui untuk website`: boleh tampil di website.
-- `Jangan dipublikasikan`: jangan digunakan public.
-
-Isi pemilik hak cipta dan sumber jika tersedia.
+Setiap media wajib memiliki teks alternatif. Isi `Jenis aset`, `Keterangan gambar`, `Pemilik hak cipta`, dan `Sumber` bila tersedia. Tidak ada status persetujuan terpisah; media dapat dibaca public melalui Payload.
 
 ## Proyek
 
@@ -47,16 +38,17 @@ Gunakan slug yang stabil dan tidak perlu diterjemahkan. Contoh:
 jembatan-kelok-sembilan
 ```
 
-Public dapat menggunakan identifier yang sama:
+Public dapat mengakses halaman proyek dengan slug tersebut:
 
 ```text
-/id/proyek/jembatan-kelok-sembilan
-/en/projects/jembatan-kelok-sembilan
+/projects/jembatan-kelok-sembilan
 ```
+
+Alias `/proyek/jembatan-kelok-sembilan` tersedia melalui rewrite.
 
 ## Company Profile PDF
 
-Ganti PDF Indonesia dan English melalui menu `Perusahaan`. PDF English tetap diunggah manual karena terjemahan dokumen PDF tidak termasuk auto-translation V1.3.
+Upload PDF melalui menu `Media`, lalu pilih file tersebut pada menu `Pengaturan Situs` di field `Profil perusahaan (PDF)`.
 
 ## Logout
 

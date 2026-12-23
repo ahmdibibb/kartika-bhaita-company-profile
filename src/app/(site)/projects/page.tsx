@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import { PageIntro } from '@/components/PageIntro'
 import { ProjectCard } from '@/components/ProjectCard'
 import { ProjectCategoryFilter } from '@/components/ProjectCategoryFilter'
-import { getSiteContent } from '@/lib/content'
+import { getProjectCategories, getProjects } from '@/lib/content'
 import { messages } from '@/lib/messages'
 import { absoluteURL, localizedPath } from '@/lib/paths'
 import { cn } from '@/lib/utils'
@@ -33,12 +34,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ProjectsPage({ searchParams }: Props) {
-  const content = await getSiteContent()
+  const projects = await getProjects()
+  const projectCategories = getProjectCategories()
   const params = await searchParams
   const requestedSlug = Array.isArray(params.kategori)
     ? params.kategori[0]
     : params.kategori
-  const selectedSlug = content.projectCategories.some(
+  const selectedSlug = projectCategories.some(
     (category) => category.slug === requestedSlug
   )
     ? requestedSlug
@@ -50,8 +52,8 @@ export default async function ProjectsPage({ searchParams }: Props) {
   const currentPage = Math.max(1, parseInt(requestedPage || '1', 10) || 1)
 
   const visibleProjects = selectedSlug
-    ? content.projects.filter((project) => project.categorySlug === selectedSlug)
-    : content.projects
+    ? projects.filter((project) => project.categorySlug === selectedSlug)
+    : projects
 
   const totalPages = Math.ceil(visibleProjects.length / PROJECTS_PER_PAGE)
   const paginatedProjects = visibleProjects.slice(
@@ -72,7 +74,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
         <div className="shell">
           <ProjectCategoryFilter
             allLabel={t.allCategories}
-            categories={content.projectCategories}
+            categories={projectCategories}
             selectedSlug={selectedSlug}
           />
 
@@ -102,7 +104,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
               className="flex justify-center items-center gap-2 mt-12"
             >
               {/* Prev */}
-              <a
+              <Link
                 aria-disabled={currentPage <= 1}
                 className={cn(
                   'px-4 py-2 rounded-lg border text-sm font-medium transition-all',
@@ -113,16 +115,17 @@ export default async function ProjectsPage({ searchParams }: Props) {
                 href={
                   currentPage > 1
                     ? `?page=${currentPage - 1}${categoryQuery}`
-                    : undefined
+                    : '?'
                 }
+                tabIndex={currentPage <= 1 ? -1 : undefined}
               >
                 ← Sebelumnya
-              </a>
+              </Link>
 
               {/* Numbered — desktop only */}
               <div className="hidden md:flex items-center gap-1">
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                  <a
+                  <Link
                     aria-current={page === currentPage ? 'page' : undefined}
                     className={cn(
                       'w-10 h-10 flex items-center justify-center rounded-lg text-sm font-medium transition-all',
@@ -134,12 +137,12 @@ export default async function ProjectsPage({ searchParams }: Props) {
                     key={page}
                   >
                     {page}
-                  </a>
+                  </Link>
                 ))}
               </div>
 
               {/* Next */}
-              <a
+              <Link
                 aria-disabled={currentPage >= totalPages}
                 className={cn(
                   'px-4 py-2 rounded-lg border text-sm font-medium transition-all',
@@ -150,11 +153,12 @@ export default async function ProjectsPage({ searchParams }: Props) {
                 href={
                   currentPage < totalPages
                     ? `?page=${currentPage + 1}${categoryQuery}`
-                    : undefined
+                    : '?'
                 }
+                tabIndex={currentPage >= totalPages ? -1 : undefined}
               >
                 Berikutnya →
-              </a>
+              </Link>
             </nav>
           )}
         </div>

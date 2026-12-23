@@ -1,7 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly, publicReadPublished } from '@/access/admin'
-import { collectionPublishingVersions } from '@/fields/publishing'
+import { adminOnly, publicRead } from '@/access/admin'
 import {
   revalidateCollectionAfterChange,
   revalidateCollectionAfterDelete
@@ -12,12 +11,11 @@ export const Certifications: CollectionConfig = {
   access: {
     create: adminOnly,
     delete: adminOnly,
-    read: publicReadPublished,
-    readVersions: adminOnly,
+    read: publicRead,
     update: adminOnly
   },
   admin: {
-    defaultColumns: ['name', 'issuer', 'expiresAt', 'active', '_status'],
+    defaultColumns: ['name', 'issuer', 'expiresAt', 'active'],
     description:
       'Kelola sertifikasi dan akreditasi perusahaan. Sertifikasi yang aktif akan ditampilkan di halaman website.',
     group: 'Perusahaan',
@@ -91,7 +89,7 @@ export const Certifications: CollectionConfig = {
       admin: {
         description: 'File PDF sertifikat lengkap untuk keperluan verifikasi.'
       },
-      relationTo: 'documents'
+      relationTo: 'media'
     },
     {
       name: 'verificationUrl',
@@ -134,5 +132,5 @@ export const Certifications: CollectionConfig = {
     plural: 'Sertifikasi',
     singular: 'Sertifikasi'
   },
-  versions: collectionPublishingVersions
+  versions: false
 }

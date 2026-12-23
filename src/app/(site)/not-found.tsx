@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { messages } from '@/lib/messages'
 import { localizedPath } from '@/lib/paths'
 
@@ -12,12 +14,12 @@ export default function NotFound() {
         </p>
         <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">{t.title}</h1>
         <p className="text-brand-dark/70 text-base md:text-lg mb-8 leading-relaxed">{t.description}</p>
-        <a
+        <Link
           className="bg-brand-dark text-white font-medium px-8 py-3.5 rounded-full hover:bg-brand-deep transition-colors inline-flex items-center gap-2 text-sm shadow-xs"
           href={localizedPath('home')}
         >
           {messages.common.backHome}
-        </a>
+        </Link>
       </div>
     </section>
   )

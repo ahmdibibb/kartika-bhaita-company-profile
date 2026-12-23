@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import { PageIntro } from '@/components/PageIntro'
 import { ResponsiveImage } from '@/components/ResponsiveImage'
 import { SectionHeading } from '@/components/SectionHeading'
 import TeamShowcase, { type TeamMember } from '@/components/ui/team-showcase'
-import { getAwards, getSiteContent } from '@/lib/content'
+import { getAwards, getCertifications, getSiteSettings, getTeamMembers } from '@/lib/content'
 import { absoluteURL, localizedPath } from '@/lib/paths'
 
 export const revalidate = 300
@@ -64,98 +65,32 @@ function getStatusBadge(expiresAt?: string): {
 /* ─── Page ─── */
 
 export default async function AboutPage() {
-  const [content, awards] = await Promise.all([
-    getSiteContent(),
+  const [settings, certifications, team, awards] = await Promise.all([
+    getSiteSettings(),
+    getCertifications(),
+    getTeamMembers(),
     getAwards()
   ])
 
   // Sort awards by year descending
   const sortedAwards = [...awards].sort((a, b) => b.year - a.year)
 
-  // (team used only for portrait cards below)
+  const teamList = [...team].sort((a, b) => a.level - b.level || a.order - b.order)
 
-  // Team leadership data for showcase
-  const defaultLeadership = [
-    {
-      id: 'def-1',
-      name: 'Ir. Hendra Kusuma',
-      position: 'Direktur Utama',
-      level: 1,
-      order: 1,
-      photo: null,
-      image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&auto=format&fit=crop&q=80',
-      social: { twitter: '#', linkedin: '#' }
-    },
-    {
-      id: 'def-2',
-      name: 'Drs. Bambang Sudiro',
-      position: 'Komisaris Utama',
-      level: 1,
-      order: 2,
-      photo: null,
-      image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=80',
-      social: { linkedin: '#' }
-    },
-    {
-      id: 'def-3',
-      name: 'Ir. Ahmad Fauzi, M.T.',
-      position: 'Direktur Operasional',
-      level: 2,
-      order: 3,
-      photo: null,
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80',
-      social: { twitter: '#', linkedin: '#' }
-    },
-    {
-      id: 'def-4',
-      name: 'Siti Rahmawati, S.E., Ak.',
-      position: 'Direktur Keuangan',
-      level: 2,
-      order: 4,
-      photo: null,
-      image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80',
-      social: { linkedin: '#' }
-    },
-    {
-      id: 'def-5',
-      name: 'Budi Santoso, S.T.',
-      position: 'Kepala Divisi Teknik & Konstruksi',
-      level: 2,
-      order: 5,
-      photo: null,
-      image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=80',
-      social: { twitter: '#', linkedin: '#' }
-    },
-    {
-      id: 'def-6',
-      name: 'Maya Indrawati, S.H.',
-      position: 'Corporate Secretary & Legal',
-      level: 2,
-      order: 6,
-      photo: null,
-      image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&auto=format&fit=crop&q=80',
-      social: { instagram: '#', linkedin: '#' }
-    }
-  ]
-  const existingTeam = [...content.team].sort((a, b) => a.level - b.level || a.order - b.order)
-  const teamList = existingTeam.length > 0
-    ? existingTeam
-    : defaultLeadership
-
-  const showcaseMembers: TeamMember[] = teamList.map((member, idx) => ({
+  const showcaseMembers: TeamMember[] = teamList.map((member) => ({
     id: String(member.id),
+    image: member.photo?.url,
     name: member.name,
-    role: member.position,
-    image: member.photo?.url || defaultLeadership[idx % defaultLeadership.length]?.image || 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&auto=format&fit=crop&q=80',
+    role: member.position
   }))
 
   return (
     <>
       {/* ═══ Hero intro ═══ */}
       <PageIntro
-        description={content.company.description}
+        description={settings.company.description}
         eyebrow="Tentang Kami"
-        title={content.company.name}
+        title={settings.company.name}
       />
 
       {/* ═══ Visi & Misi ═══ */}
@@ -164,19 +99,19 @@ export default async function AboutPage() {
           {/* Visi */}
           <div>
             <p className="text-xs md:text-sm font-semibold tracking-widest uppercase text-brand-deep mb-2.5">
-              {content.about.visionTitle}
+              {settings.about.visionTitle}
             </p>
             <p className="text-xl md:text-2xl font-bold text-brand-dark leading-relaxed">
-              {content.about.vision}
+              {settings.about.vision}
             </p>
           </div>
           {/* Misi */}
           <div>
             <p className="text-xs md:text-sm font-semibold tracking-widest uppercase text-brand-deep mb-2.5">
-              {content.about.missionTitle}
+              {settings.about.missionTitle}
             </p>
             <ol className="space-y-4">
-              {content.about.missions.map((m, i) => (
+              {settings.about.missions.map((m, i) => (
                 <li className="flex gap-4 items-start" key={i}>
                   <span className="w-7 h-7 rounded-full bg-brand-dark text-white text-xs font-bold font-mono flex items-center justify-center flex-shrink-0 mt-0.5">
                     {i + 1}
@@ -190,31 +125,31 @@ export default async function AboutPage() {
       </section>
 
       {/* ═══ Sejarah — kondisional ═══ */}
-      {content.about.historyTitle ? (
+      {settings.about.historyTitle ? (
         <section className="py-20 md:py-28 bg-white">
           <div className="shell max-w-3xl">
             <SectionHeading
-              description={content.about.historyBody}
-              eyebrow={content.about.historyEyebrow}
-              title={content.about.historyTitle}
+              description={settings.about.historyBody}
+              eyebrow={settings.about.historyEyebrow}
+              title={settings.about.historyTitle}
             />
           </div>
         </section>
       ) : null}
 
       {/* ═══ Nilai Perusahaan — kondisional ═══ */}
-      {content.about.values.length > 0 ? (
+      {settings.about.values.length > 0 ? (
         <section className="py-20 md:py-28 bg-brand-frost/50 border-y border-brand-light">
           <div className="shell">
             <div className="mb-12">
               <SectionHeading
                 centered
                 eyebrow="Nilai Kami"
-                title={content.about.valuesTitle || 'Nilai Perusahaan'}
+                title={settings.about.valuesTitle || 'Nilai Perusahaan'}
               />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {content.about.values.map((v, i) => (
+              {settings.about.values.map((v, i) => (
                 <div
                   className="bg-white rounded-2xl p-6 border border-brand-dark/10 shadow-xs"
                   key={i}
@@ -234,25 +169,27 @@ export default async function AboutPage() {
 
 
       {/* ═══ Struktur Organisasi — Team Showcase ═══ */}
-      <section className="py-20 md:py-28 bg-[#09111C] text-white border-y border-brand-dark/50 overflow-hidden" id="struktur-organisasi">
-        <div className="shell">
-          {/* Centered Header */}
-          <div className="mb-12 md:mb-16 text-center max-w-2xl mx-auto">
-            <p className="text-xs md:text-sm font-semibold tracking-widest uppercase text-brand-light mb-2.5">
-              STRUKTUR ORGANISASI
-            </p>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white">
-              Kepemimpinan & Tim Kami
-            </h2>
-            <p className="text-white/60 text-sm md:text-base mt-3 max-w-xl mx-auto leading-relaxed">
-              Didukung oleh para profesional berintegritas tinggi dalam bidang rekayasa teknik, kepatuhan konstruksi, dan manajemen proyek skala nasional.
-            </p>
-          </div>
+      {showcaseMembers.length > 0 ? (
+        <section className="py-20 md:py-28 bg-[#09111C] text-white border-y border-brand-dark/50 overflow-hidden" id="struktur-organisasi">
+          <div className="shell">
+            {/* Centered Header */}
+            <div className="mb-12 md:mb-16 text-center max-w-2xl mx-auto">
+              <p className="text-xs md:text-sm font-semibold tracking-widest uppercase text-brand-light mb-2.5">
+                STRUKTUR ORGANISASI
+              </p>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+                Kepemimpinan & Tim Kami
+              </h2>
+              <p className="text-white/60 text-sm md:text-base mt-3 max-w-xl mx-auto leading-relaxed">
+                Didukung oleh para profesional berintegritas tinggi dalam bidang rekayasa teknik, kepatuhan konstruksi, dan manajemen proyek skala nasional.
+              </p>
+            </div>
 
-          {/* Interactive Team Showcase Component */}
-          <TeamShowcase members={showcaseMembers} />
-        </div>
-      </section>
+            {/* Interactive Team Showcase Component */}
+            <TeamShowcase members={showcaseMembers} />
+          </div>
+        </section>
+      ) : null}
 
       {/* ═══ Sertifikasi & Kualifikasi ═══ */}
       <section className="py-20 md:py-28 bg-white" id="sertifikasi">
@@ -265,9 +202,9 @@ export default async function AboutPage() {
             />
           </div>
 
-          {content.certifications.length > 0 ? (
+          {certifications.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {content.certifications.map((cert) => {
+              {certifications.map((cert) => {
                 const status = getStatusBadge(cert.expiresAt)
 
                 return (
@@ -453,12 +390,12 @@ export default async function AboutPage() {
           <p className="text-brand-dark/70 mb-8 text-base md:text-lg max-w-xl mx-auto">
             Tertarik bekerja sama atau membutuhkan konsultasi proyek bersama kami?
           </p>
-          <a
+          <Link
             className="bg-brand-dark text-white font-medium px-8 py-3.5 rounded-full hover:bg-brand-deep transition-colors inline-flex items-center gap-2 shadow-xs text-sm"
             href="/contact"
           >
             Hubungi Kami
-          </a>
+          </Link>
         </div>
       </section>
     </>

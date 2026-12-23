@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { ArrowUpRight, MapPin } from 'lucide-react'
 
 import { ResponsiveImage } from '@/components/ResponsiveImage'
@@ -86,7 +87,7 @@ export function ProjectCard({ project, viewLabel }: Props) {
           <span className="text-xs font-medium text-brand-dark/50">
             Portofolio Resmi
           </span>
-          <a
+          <Link
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-dark group-hover:text-brand-deep transition-colors"
             href={localizedPath('projects', project.slug)}
           >
@@ -94,7 +95,7 @@ export function ProjectCard({ project, viewLabel }: Props) {
             <div className="w-6 h-6 rounded-full bg-brand-frost text-brand-dark group-hover:bg-brand-dark group-hover:text-white flex items-center justify-center transition-all">
               <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5" />
             </div>
-          </a>
+          </Link>
         </div>
       </div>
     </article>

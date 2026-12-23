@@ -1,7 +1,7 @@
 import path from 'path'
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly, publicApprovedAssetRead } from '@/access/admin'
+import { adminOnly, publicRead } from '@/access/admin'
 
 import {
   revalidateCollectionAfterChange,
@@ -13,7 +13,7 @@ export const Media: CollectionConfig = {
   access: {
     create: adminOnly,
     delete: adminOnly,
-    read: publicApprovedAssetRead,
+    read: publicRead,
     update: adminOnly
   },
   admin: {
@@ -74,22 +74,6 @@ export const Media: CollectionConfig = {
             placeholder: 'Contoh: Dokumentasi proyek internal'
       }
     },
-    {
-      name: 'usagePermission',
-      type: 'select',
-      label: 'Izin penggunaan',
-      admin: {
-        description:
-          '⚠️ Gambar dengan status "Menunggu verifikasi" atau "Jangan dipublikasikan" tidak akan tampil di website.'
-      },
-      defaultValue: 'pending',
-      options: [
-        { label: 'Menunggu verifikasi', value: 'pending' },
-        { label: 'Disetujui untuk website', value: 'approved' },
-        { label: 'Jangan dipublikasikan', value: 'restricted' }
-      ],
-      required: true
-    }
   ],
   hooks: {
     afterChange: [revalidateCollectionAfterChange],
@@ -120,7 +104,7 @@ export const Media: CollectionConfig = {
         width: 1800
       }
     ],
-    mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'],
     pasteURL: false,
     staticDir: path.resolve(process.cwd(), 'media')
   }

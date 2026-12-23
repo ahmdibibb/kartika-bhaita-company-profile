@@ -1,7 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly, publicReadPublished } from '@/access/admin'
-import { collectionPublishingVersions } from '@/fields/publishing'
+import { adminOnly, publicRead } from '@/access/admin'
 import {
   revalidateCollectionAfterChange,
   revalidateCollectionAfterDelete
@@ -12,12 +11,11 @@ export const Clients: CollectionConfig = {
   access: {
     create: adminOnly,
     delete: adminOnly,
-    read: publicReadPublished,
-    readVersions: adminOnly,
+    read: publicRead,
     update: adminOnly
   },
   admin: {
-    defaultColumns: ['name', 'active', 'sortOrder', '_status'],
+    defaultColumns: ['name', 'active', 'sortOrder'],
     group: 'Perusahaan',
     useAsTitle: 'name'
   },
@@ -80,5 +78,5 @@ export const Clients: CollectionConfig = {
     plural: 'Klien',
     singular: 'Klien'
   },
-  versions: collectionPublishingVersions
+  versions: false
 }

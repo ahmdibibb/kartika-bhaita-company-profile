@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly, publicRead } from '@/access/admin'
+import { adminOnly, publicReadActive } from '@/access/admin'
 import {
   revalidateCollectionAfterChange,
   revalidateCollectionAfterDelete
@@ -11,7 +11,7 @@ export const TeamMembers: CollectionConfig = {
   access: {
     create: adminOnly,
     delete: adminOnly,
-    read: publicRead,
+    read: publicReadActive,
     update: adminOnly
   },
   admin: {
@@ -97,5 +97,6 @@ export const TeamMembers: CollectionConfig = {
   labels: {
     plural: 'Anggota Tim',
     singular: 'Anggota Tim'
-  }
+  },
+  versions: false
 }

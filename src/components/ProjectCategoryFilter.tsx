@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { cn } from '@/lib/utils'
 import type { ProjectCategoryContent } from '@/lib/types'
 
@@ -18,7 +20,7 @@ export function ProjectCategoryFilter({
 
   return (
     <nav className="flex flex-wrap gap-2 mb-8" aria-label="Filter kategori proyek">
-      <a
+      <Link
         aria-current={!selectedSlug ? 'page' : undefined}
         className={cn(
           'px-4 py-2 rounded-full text-sm font-medium transition-all inline-block',
@@ -29,12 +31,12 @@ export function ProjectCategoryFilter({
         href="?"
       >
         {allLabel}
-      </a>
+      </Link>
       {categories.map((category) => {
         const active = selectedSlug === category.slug
 
         return (
-          <a
+          <Link
             aria-current={active ? 'page' : undefined}
             className={cn(
               'px-4 py-2 rounded-full text-sm font-medium transition-all inline-block',
@@ -46,7 +48,7 @@ export function ProjectCategoryFilter({
             key={category.id}
           >
             {category.name}
-          </a>
+          </Link>
         )
       })}
     </nav>

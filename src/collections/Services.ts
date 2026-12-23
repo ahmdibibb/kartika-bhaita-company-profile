@@ -33,7 +33,6 @@ export const Services: CollectionConfig = {
       admin: {
         placeholder: 'Contoh: Konstruksi Bangunan Komersial'
       },
-      localized: true,
       required: true
     },
     slugField(),
@@ -47,7 +46,6 @@ export const Services: CollectionConfig = {
         placeholder:
           'Contoh: Jasa konstruksi bangunan komersial mulai dari perencanaan hingga serah terima.'
       },
-      localized: true,
       required: true
     },
     {
@@ -58,7 +56,6 @@ export const Services: CollectionConfig = {
         description:
           'Jelaskan layanan ini secara detail. Untuk membuat paragraf baru, tekan Enter dua kali (sisipkan satu baris kosong).'
       },
-      localized: true,
       required: true
     },
     {

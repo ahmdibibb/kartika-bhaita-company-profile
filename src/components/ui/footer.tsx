@@ -1,4 +1,5 @@
 import type { MediaAsset } from '@/lib/types'
+import { createWhatsAppURL } from '@/lib/whatsapp'
 
 interface FooterProps {
   companyName: string
@@ -100,7 +101,7 @@ export function Footer({
                     <li>
                       <a
                         className="inline-flex items-center gap-2 text-emerald-700 hover:text-emerald-800 transition-colors font-semibold"
-                        href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`}
+                        href={createWhatsAppURL(whatsapp)}
                         rel="noreferrer"
                         target="_blank"
                       >

@@ -1,7 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly, publicReadPublished } from '@/access/admin'
-import { collectionPublishingVersions } from '@/fields/publishing'
+import { adminOnly, publicRead } from '@/access/admin'
 import {
   revalidateCollectionAfterChange,
   revalidateCollectionAfterDelete
@@ -12,12 +11,11 @@ export const Awards: CollectionConfig = {
   access: {
     create: adminOnly,
     delete: adminOnly,
-    read: publicReadPublished,
-    readVersions: adminOnly,
+    read: publicRead,
     update: adminOnly
   },
   admin: {
-    defaultColumns: ['name', 'year', 'givenBy', '_status'],
+    defaultColumns: ['name', 'year', 'givenBy'],
     description:
       'Kelola penghargaan dan pencapaian perusahaan yang ditampilkan di halaman website.',
     group: 'Perusahaan',
@@ -113,5 +111,5 @@ export const Awards: CollectionConfig = {
     plural: 'Penghargaan',
     singular: 'Penghargaan'
   },
-  versions: collectionPublishingVersions
+  versions: false
 }

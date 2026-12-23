@@ -1,61 +1,56 @@
 # QA Checklist V1.3
 
-Jalankan checklist ini pada database development / Supabase development. Jangan gunakan database production untuk pengujian CRUD.
+Jalankan checklist ini pada database development. Jangan gunakan database production untuk pengujian CRUD.
 
 ## 1. Administrator
 
 - Login `/admin` dengan satu akun administrator.
 - Pastikan antarmuka CMS menggunakan Bahasa Indonesia.
-- Pastikan selector locale editor tidak menawarkan English untuk pengeditan manual.
 - Pastikan administrator kedua tidak dapat dibuat.
 
 ## 2. Kategori proyek
 
-1. Buat kategori `Konstruksi Gedung` tanpa mengisi slug.
-2. Simpan draf.
-3. Pastikan slug otomatis menjadi `konstruksi-gedung`.
-4. Publikasikan.
-5. Pastikan kategori dapat dipilih pada form Proyek.
+- Opsi kategori proyek adalah pilihan tetap di kode, bukan collection CMS.
+- Pastikan form Proyek menampilkan pilihan `Gedung & Bangunan`, `Infrastruktur & Jalan`, `Industri & Pabrik`, dan `Konsultansi Teknik`.
+- Pastikan pilihan kategori tersimpan dan tampil pada filter di `/projects`.
 
 ## 3. Proyek — create / update / publish / unpublish / delete
 
 1. Buat proyek baru dan isi Judul, Ringkasan, Deskripsi, Status, dan Kategori.
 2. Jangan isi slug. Pastikan slug dibuat otomatis dari judul.
 3. Simpan sebagai draf. Pastikan tidak tampil di public.
-4. Publikasikan. Pastikan tampil di `/id/proyek`.
-5. Edit judul/ringkasan dan simpan draf. Pastikan operasi berhasil tanpa error translation.
-6. Jika versi English sudah pernah dipublikasikan, pastikan hanya menyimpan draf Indonesia **tidak** meng-unpublish English terakhir yang masih live.
-7. Publikasikan ulang.
-8. Jika translation provider aktif, pastikan versi English tersimpan dan halaman `/en/projects/<slug>` tersedia.
-9. Jika translation provider tidak aktif, publikasi Indonesia harus tetap berhasil dan log hanya memberi peringatan bahwa English belum diperbarui.
-10. Klik **Unpublish** pada proyek Indonesia. Pastikan status English ikut dipindahkan ke draf bila versi English sudah pernah dibuat.
-11. Hapus proyek test dan pastikan listing public tidak lagi menampilkannya.
+4. Publikasikan. Pastikan tampil di `/projects` dan halaman detail `/projects/<slug>` dapat dibuka.
+5. Edit judul/ringkasan dan simpan draf. Pastikan perubahan draf belum menggantikan versi published di public.
+6. Publikasikan ulang. Pastikan perubahan tampil di public.
+7. Klik **Unpublish**. Pastikan proyek tidak lagi tampil di public.
+8. Hapus proyek test dan pastikan listing public tidak lagi menampilkannya.
 
 ## 4. Layanan
 
-Ulangi skenario create / draft / publish / update / unpublish / delete seperti Proyek. Pastikan slug otomatis dari judul dan `/id/layanan/<slug>` bekerja.
+Ulangi skenario create / draft / publish / update / unpublish / delete seperti Proyek. Pastikan slug otomatis dari judul dan halaman `/services/<slug>` bekerja.
 
 ## 5. Media
 
 - Upload JPG, PNG, dan WebP.
 - Pastikan file selain format yang diizinkan ditolak.
-- Isi alt text dan `Izin penggunaan = Menunggu verifikasi`; pastikan public tidak dapat membaca aset tersebut.
-- Ubah menjadi `Disetujui untuk website`; pastikan relasi media dapat digunakan pada content public.
+- Pastikan teks alternatif wajib diisi; isi `Jenis aset`, `Keterangan gambar`, `Pemilik hak cipta`, dan `Sumber` bila tersedia.
+- Pastikan media dapat dibaca public melalui `/api/media/file/...` setelah diunggah.
 - Periksa thumbnail/card/large variants.
 
-## 6. Dokumen
+## 6. Company Profile PDF
 
-- Upload PDF company profile.
-- Pastikan file non-PDF ditolak.
-- Pastikan dokumen `pending` tidak tersedia ke public dan dokumen `approved` dapat dipakai oleh global Perusahaan.
+- Upload PDF company profile melalui menu `Media`.
+- Pastikan format di luar daftar Media ditolak.
+- Pilih PDF pada `Pengaturan Situs` di field `Profil perusahaan (PDF)`, lalu publikasikan.
+- Pastikan link unduhan PDF tampil di website public.
 
-## 7. Bahasa public
+## 7. Halaman public
 
-- `/id` menampilkan UI Bahasa Indonesia.
-- `/en` menampilkan UI English.
-- Language switch mempertahankan halaman yang sama.
-- Setelah provider translation aktif, publish content Indonesia dan pastikan English dibuat tanpa pengeditan manual.
-- Nama perusahaan, klien, angka, tanggal, URL, dan nomor sertifikat tidak berubah karena translation.
+- `/` menampilkan UI Bahasa Indonesia.
+- Halaman `/about`, `/services`, `/projects`, dan `/contact` tersedia. Alias `/tentang`, `/layanan`, `/proyek`, dan `/kontak` juga berfungsi.
+- Website public hanya berbahasa Indonesia tanpa prefix locale dan tanpa language switch.
+- Konten CMS hanya tampil setelah berstatus published; draf tidak tampil.
+- Pastikan halaman tetap tampil tanpa error saat statistik, proyek, layanan, klien, sertifikasi, penghargaan, atau tim masih kosong.
 
 ## 8. Responsive
 

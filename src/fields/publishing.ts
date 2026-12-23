@@ -1,8 +1,7 @@
 const draftOptions = {
   autosave: {
     interval: 800
-  },
-  localizeStatus: true
+  }
 } as const
 
 export const collectionPublishingVersions = {

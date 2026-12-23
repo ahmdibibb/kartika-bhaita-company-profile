@@ -3,6 +3,7 @@ import { cache } from 'react'
 import { isProduction } from './env'
 import { normalizeDocument, normalizeMedia } from './media'
 import { getPayloadClient } from './payload'
+import { projectCategoryLabel, projectCategoryOptions } from './project-categories'
 import type {
   AboutContent,
   AwardContent,
@@ -16,7 +17,6 @@ import type {
   ProjectContent,
   SeoContent,
   ServiceContent,
-  SiteContent,
   TeamMemberContent
 } from './types'
 
@@ -45,17 +45,6 @@ function booleanValue(value: unknown, fallback = false): boolean {
 function filled(value: unknown, fallback: string): string {
   return typeof value === 'string' && value.trim() ? value.trim() : fallback
 }
-
-function relationTitle(value: unknown): string | undefined {
-  return isRecord(value) && typeof value.name === 'string' ? value.name : undefined
-}
-
-function relationSlug(value: unknown): string | undefined {
-  return isRecord(value) && typeof value.slug === 'string' ? value.slug : undefined
-}
-
-const PAYLOAD_LOCALE = 'id-ID' as const
-const PAYLOAD_FALLBACK_LOCALE = 'en-US' as const
 
 function fallbackCompany(): CompanyContent {
   return {
@@ -350,9 +339,11 @@ function mapProject(doc: UnknownRecord): ProjectContent | null {
       .filter((item): item is NonNullable<typeof item> => item !== null)
     : []
 
+  const category = typeof doc.category === 'string' && doc.category ? doc.category : undefined
+
   return {
-    category: relationTitle(doc.category),
-    categorySlug: relationSlug(doc.category),
+    category: projectCategoryLabel(category),
+    categorySlug: category,
     client: text(doc.client) || undefined,
     completionYear: numberValue(doc.completionYear),
     description: text(doc.description),
@@ -398,22 +389,6 @@ function mapCertification(doc: UnknownRecord): CertificationContent | null {
   }
 }
 
-function mapProjectCategory(doc: UnknownRecord): ProjectCategoryContent | null {
-  if (
-    (typeof doc.id !== 'string' && typeof doc.id !== 'number') ||
-    typeof doc.name !== 'string' ||
-    typeof doc.slug !== 'string'
-  ) {
-    return null
-  }
-
-  return {
-    id: doc.id,
-    name: doc.name,
-    slug: doc.slug
-  }
-}
-
 function mapAward(doc: UnknownRecord): AwardContent | null {
   if (
     (typeof doc.id !== 'string' && typeof doc.id !== 'number') ||
@@ -449,230 +424,250 @@ function mapClient(doc: UnknownRecord): ClientContent | null {
   }
 }
 
-async function loadSiteContent(): Promise<SiteContent> {
+function fallbackSiteSettings() {
+  return {
+    about: fallbackAbout(),
+    company: fallbackCompany(),
+    footer: getFooterContent(),
+    home: fallbackHome(),
+    navigation: getNavigationContent(),
+    seo: fallbackSeo()
+  }
+}
+
+export const getSiteSettings = cache(async function loadSiteSettings() {
   const payload = await getPayloadClient()
 
   if (!payload) {
-    return {
-      about: fallbackAbout(),
-      certifications: [],
-      clients: [],
-      company: fallbackCompany(),
-      footer: getFooterContent(),
-      home: fallbackHome(),
-      navigation: getNavigationContent(),
-      projectCategories: [],
-      projects: [],
-      seo: fallbackSeo(),
-      services: [],
-      team: []
-    }
+    return fallbackSiteSettings()
   }
 
   try {
-    const [
-      companyResult,
-      homeResult,
-      aboutResult,
-      seoResult,
-      servicesResult,
-      projectCategoriesResult,
-      projectsResult,
-      certificationsResult,
-      clientsResult,
-      teamMembersResult
-    ] = await Promise.all([
-      payload.findGlobal({
-        depth: 2,
-        draft: false,
-        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        slug: 'company'
-      }),
-      payload.findGlobal({
-        depth: 2,
-        draft: false,
-        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        slug: 'homepage'
-      }),
-      payload.findGlobal({
-        depth: 2,
-        draft: false,
-        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        slug: 'about'
-      }),
-      payload.findGlobal({
-        depth: 2,
-        draft: false,
-        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        slug: 'seo-defaults'
-      }),
-      payload.find({
-        collection: 'services',
-        depth: 2,
-        draft: false,
-        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
-        limit: 100,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        sort: 'sortOrder',
-        where: {
-          active: {
-            equals: true
-          }
-        }
-      }),
-      payload.find({
-        collection: 'project-categories',
-        depth: 0,
-        draft: false,
-        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
-        limit: 100,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        sort: 'sortOrder'
-      }),
-      payload.find({
-        collection: 'projects',
-        depth: 2,
-        draft: false,
-        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
-        limit: 100,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        sort: 'sortOrder'
-      }),
-      payload.find({
-        collection: 'certifications',
-        depth: 2,
-        draft: false,
-        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
-        limit: 100,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        sort: 'sortOrder',
-        where: {
-          active: {
-            equals: true
-          }
-        }
-      }),
-      payload.find({
-        collection: 'clients',
-        depth: 2,
-        draft: false,
-        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
-        limit: 100,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        sort: 'sortOrder',
-        where: {
-          active: {
-            equals: true
-          }
-        }
-      }),
-      payload.find({
-        collection: 'team-members',
-        depth: 2,
-        draft: false,
-        fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
-        limit: 100,
-        locale: PAYLOAD_LOCALE,
-        overrideAccess: false,
-        sort: 'order',
-        where: {
-          active: {
-            equals: true
-          }
-        }
-      })
-    ])
+    const siteSettingsResult = await payload.findGlobal({
+      depth: 2,
+      draft: false,
+      overrideAccess: false,
+      slug: 'site-settings'
+    })
 
-    const services = servicesResult.docs
-      .map((doc) => mapService(record(doc)))
-      .filter((doc): doc is ServiceContent => doc !== null)
-    const projectCategories = projectCategoriesResult.docs
-      .map((doc) => mapProjectCategory(record(doc)))
-      .filter((doc): doc is ProjectCategoryContent => doc !== null)
-    const projects = projectsResult.docs
-      .map((doc) => mapProject(record(doc)))
-      .filter((doc): doc is ProjectContent => doc !== null)
-    const certifications = certificationsResult.docs
-      .map((doc) => mapCertification(record(doc)))
-      .filter((doc): doc is CertificationContent => doc !== null)
-    const clients = clientsResult.docs
-      .map((doc) => mapClient(record(doc)))
-      .filter((doc): doc is ClientContent => doc !== null)
-    const team = teamMembersResult.docs
-      .map((doc) => mapTeamMember(record(doc)))
-      .filter((doc): doc is TeamMemberContent => doc !== null)
-
-    const seoDoc = record(seoResult)
+    const siteSettings = record(siteSettingsResult)
+    const seoDoc = record(siteSettings.seo)
 
     return {
-      about: mapAbout(record(aboutResult)),
-      certifications,
-      clients,
-      company: mapCompany(record(companyResult)),
+      about: mapAbout(record(siteSettings.about)),
+      company: mapCompany(record(siteSettings.company)),
       footer: getFooterContent(),
-      home: mapHome(record(homeResult)),
+      home: mapHome(record(siteSettings.homepage)),
       navigation: getNavigationContent(),
-      projectCategories,
-      projects,
       seo: {
         description: text(seoDoc.description, fallbackSeo().description),
         image: normalizeMedia(seoDoc.image),
         title: text(seoDoc.title, fallbackSeo().title)
-      },
-      services,
-      team
+      }
     }
   } catch (error) {
-    console.error('CMS content query failed:', error)
+    console.error('Site settings query failed:', error)
 
     if (isProduction) {
       throw error
     }
 
-    return {
-      about: fallbackAbout(),
-      certifications: [],
-      clients: [],
-      company: fallbackCompany(),
-      footer: getFooterContent(),
-      home: fallbackHome(),
-      navigation: getNavigationContent(),
-      projectCategories: [],
-      projects: [],
-      seo: fallbackSeo(),
-      services: [],
-      team: []
-    }
+    return fallbackSiteSettings()
   }
-}
+})
 
-export const getSiteContent = cache(loadSiteContent)
+export const getServices = cache(async function loadServices(): Promise<ServiceContent[]> {
+  const payload = await getPayloadClient()
+
+  if (!payload) {
+    return []
+  }
+
+  try {
+    const result = await payload.find({
+      collection: 'services',
+      depth: 2,
+      draft: false,
+      limit: 100,
+      overrideAccess: false,
+      sort: 'sortOrder',
+      where: {
+        active: {
+          equals: true
+        }
+      }
+    })
+
+    return result.docs
+      .map((doc) => mapService(record(doc)))
+      .filter((doc): doc is ServiceContent => doc !== null)
+  } catch (error) {
+    console.error('Services query failed:', error)
+
+    if (isProduction) {
+      throw error
+    }
+
+    return []
+  }
+})
+
+export const getProjects = cache(async function loadProjects(): Promise<ProjectContent[]> {
+  const payload = await getPayloadClient()
+
+  if (!payload) {
+    return []
+  }
+
+  try {
+    const result = await payload.find({
+      collection: 'projects',
+      depth: 2,
+      draft: false,
+      limit: 100,
+      overrideAccess: false,
+      sort: 'sortOrder'
+    })
+
+    return result.docs
+      .map((doc) => mapProject(record(doc)))
+      .filter((doc): doc is ProjectContent => doc !== null)
+  } catch (error) {
+    console.error('Projects query failed:', error)
+
+    if (isProduction) {
+      throw error
+    }
+
+    return []
+  }
+})
+
+export const getCertifications = cache(async function loadCertifications(): Promise<CertificationContent[]> {
+  const payload = await getPayloadClient()
+
+  if (!payload) {
+    return []
+  }
+
+  try {
+    const result = await payload.find({
+      collection: 'certifications',
+      depth: 2,
+      limit: 100,
+      overrideAccess: false,
+      sort: 'sortOrder',
+      where: {
+        active: {
+          equals: true
+        }
+      }
+    })
+
+    return result.docs
+      .map((doc) => mapCertification(record(doc)))
+      .filter((doc): doc is CertificationContent => doc !== null)
+  } catch (error) {
+    console.error('Certifications query failed:', error)
+
+    if (isProduction) {
+      throw error
+    }
+
+    return []
+  }
+})
+
+export const getClients = cache(async function loadClients(): Promise<ClientContent[]> {
+  const payload = await getPayloadClient()
+
+  if (!payload) {
+    return []
+  }
+
+  try {
+    const result = await payload.find({
+      collection: 'clients',
+      depth: 2,
+      limit: 100,
+      overrideAccess: false,
+      sort: 'sortOrder',
+      where: {
+        active: {
+          equals: true
+        }
+      }
+    })
+
+    return result.docs
+      .map((doc) => mapClient(record(doc)))
+      .filter((doc): doc is ClientContent => doc !== null)
+  } catch (error) {
+    console.error('Clients query failed:', error)
+
+    if (isProduction) {
+      throw error
+    }
+
+    return []
+  }
+})
+
+export const getTeamMembers = cache(async function loadTeamMembers(): Promise<TeamMemberContent[]> {
+  const payload = await getPayloadClient()
+
+  if (!payload) {
+    return []
+  }
+
+  try {
+    const result = await payload.find({
+      collection: 'team-members',
+      depth: 2,
+      limit: 100,
+      overrideAccess: false,
+      sort: 'order',
+      where: {
+        active: {
+          equals: true
+        }
+      }
+    })
+
+    return result.docs
+      .map((doc) => mapTeamMember(record(doc)))
+      .filter((doc): doc is TeamMemberContent => doc !== null)
+  } catch (error) {
+    console.error('Team members query failed:', error)
+
+    if (isProduction) {
+      throw error
+    }
+
+    return []
+  }
+})
+
+export function getProjectCategories(): ProjectCategoryContent[] {
+  return projectCategoryOptions.map((option) => ({
+    id: option.value,
+    name: option.label,
+    slug: option.value
+  }))
+}
 
 export async function getServiceBySlug(
   slug: string,
 ): Promise<ServiceContent | null> {
-  const content = await getSiteContent()
-  return content.services.find((service) => service.slug === slug) || null
+  const services = await getServices()
+  return services.find((service) => service.slug === slug) || null
 }
 
 export async function getProjectBySlug(
   slug: string,
 ): Promise<ProjectContent | null> {
-  const content = await getSiteContent()
-  return content.projects.find((project) => project.slug === slug) || null
+  const projects = await getProjects()
+  return projects.find((project) => project.slug === slug) || null
 }
 
 export const getAwards = cache(async function loadAwards(): Promise<AwardContent[]> {
@@ -686,10 +681,7 @@ export const getAwards = cache(async function loadAwards(): Promise<AwardContent
     const result = await payload.find({
       collection: 'awards',
       depth: 2,
-      draft: false,
-      fallbackLocale: PAYLOAD_FALLBACK_LOCALE,
       limit: 100,
-      locale: PAYLOAD_LOCALE,
       overrideAccess: false,
       sort: 'sortOrder'
     })

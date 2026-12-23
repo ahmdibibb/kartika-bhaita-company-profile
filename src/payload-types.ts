@@ -74,9 +74,7 @@ export interface Config {
     awards: Award;
     clients: Client;
     media: Media;
-    documents: Document;
     admins: Admin;
-    'project-categories': ProjectCategory;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -91,9 +89,7 @@ export interface Config {
     awards: AwardsSelect<false> | AwardsSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    documents: DocumentsSelect<false> | DocumentsSelect<true>;
     admins: AdminsSelect<false> | AdminsSelect<true>;
-    'project-categories': ProjectCategoriesSelect<false> | ProjectCategoriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -102,20 +98,14 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('id-ID' | 'en-US') | ('id-ID' | 'en-US')[];
+  fallbackLocale: null;
   globals: {
-    company: Company;
-    homepage: Homepage;
-    about: About;
-    'seo-defaults': SeoDefault;
+    'site-settings': SiteSetting;
   };
   globalsSelect: {
-    company: CompanySelect<false> | CompanySelect<true>;
-    homepage: HomepageSelect<false> | HomepageSelect<true>;
-    about: AboutSelect<false> | AboutSelect<true>;
-    'seo-defaults': SeoDefaultsSelect<false> | SeoDefaultsSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
-  locale: 'id-ID' | 'en-US';
+  locale: null;
   widgets: {
     collections: CollectionsWidget;
   };
@@ -212,10 +202,6 @@ export interface Media {
   assetType: 'hero' | 'project' | 'service' | 'logo' | 'certification' | 'other';
   copyrightOwner?: string | null;
   source?: string | null;
-  /**
-   * ⚠️ Gambar dengan status "Menunggu verifikasi" atau "Jangan dipublikasikan" tidak akan tampil di website.
-   */
-  usagePermission: 'pending' | 'approved' | 'restricted';
   prefix?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -297,7 +283,7 @@ export interface Project {
    * Status pengerjaan proyek saat ini.
    */
   projectStatus: 'planned' | 'in-progress' | 'completed';
-  category?: (number | null) | ProjectCategory;
+  category?: ('gedung-bangunan' | 'infrastruktur-jalan' | 'industri-pabrik' | 'konsultansi-teknik') | null;
   /**
    * Jelaskan cakupan pekerjaan yang dilakukan dalam proyek ini.
    */
@@ -346,30 +332,6 @@ export interface Project {
      */
     image?: (number | null) | Media;
   };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * Kategori ini tampil sebagai filter di halaman Proyek. Hubungkan ke masing-masing proyek agar filter berfungsi.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "project-categories".
- */
-export interface ProjectCategory {
-  id: number;
-  /**
-   * Nama kategori tampil di kartu proyek dan sebagai pilihan filter di halaman daftar Proyek.
-   */
-  name: string;
-  /**
-   * Bagian dari alamat URL halaman ini. Terisi otomatis, tidak perlu diubah kecuali ada alasan khusus.
-   */
-  slug: string;
-  /**
-   * Angka untuk mengatur urutan tampil. Semakin kecil angkanya, semakin atas posisinya.
-   */
-  sortOrder?: number | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -439,7 +401,7 @@ export interface Certification {
   /**
    * File PDF sertifikat lengkap untuk keperluan verifikasi.
    */
-  document?: (number | null) | Document;
+  document?: (number | null) | Media;
   /**
    * Link ke situs resmi penerbit untuk verifikasi keaslian sertifikat. Opsional.
    */
@@ -454,36 +416,6 @@ export interface Certification {
   sortOrder?: number | null;
   updatedAt: string;
   createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "documents".
- */
-export interface Document {
-  id: number;
-  title: string;
-  /**
-   * Pilih jenis dokumen untuk mempermudah pengelompokan.
-   */
-  documentType: 'company-profile' | 'certificate' | 'other';
-  versionLabel?: string | null;
-  /**
-   * ⚠️ Dokumen harus berstatus "Disetujui untuk website" agar bisa diunduh pengunjung.
-   */
-  usagePermission: 'pending' | 'approved' | 'restricted';
-  prefix?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
 }
 /**
  * Kelola penghargaan dan pencapaian perusahaan yang ditampilkan di halaman website.
@@ -522,7 +454,6 @@ export interface Award {
   sortOrder?: number | null;
   updatedAt: string;
   createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -546,7 +477,6 @@ export interface Client {
   sortOrder?: number | null;
   updatedAt: string;
   createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -627,16 +557,8 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
-        relationTo: 'documents';
-        value: number | Document;
-      } | null)
-    | ({
         relationTo: 'admins';
         value: number | Admin;
-      } | null)
-    | ({
-        relationTo: 'project-categories';
-        value: number | ProjectCategory;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -776,7 +698,6 @@ export interface CertificationsSelect<T extends boolean = true> {
   sortOrder?: T;
   updatedAt?: T;
   createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -794,7 +715,6 @@ export interface AwardsSelect<T extends boolean = true> {
   sortOrder?: T;
   updatedAt?: T;
   createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -808,7 +728,6 @@ export interface ClientsSelect<T extends boolean = true> {
   sortOrder?: T;
   updatedAt?: T;
   createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -820,7 +739,6 @@ export interface MediaSelect<T extends boolean = true> {
   assetType?: T;
   copyrightOwner?: T;
   source?: T;
-  usagePermission?: T;
   prefix?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -870,28 +788,6 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "documents_select".
- */
-export interface DocumentsSelect<T extends boolean = true> {
-  title?: T;
-  documentType?: T;
-  versionLabel?: T;
-  usagePermission?: T;
-  prefix?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "admins_select".
  */
 export interface AdminsSelect<T extends boolean = true> {
@@ -912,18 +808,6 @@ export interface AdminsSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "project-categories_select".
- */
-export interface ProjectCategoriesSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  sortOrder?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -966,334 +850,296 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Informasi dasar perusahaan yang digunakan di seluruh website, seperti nama, kontak, dan media sosial.
+ * Kelola informasi perusahaan, beranda, tentang kami, dan pengaturan SEO default.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "company".
+ * via the `definition` "site-settings".
  */
-export interface Company {
+export interface SiteSetting {
   id: number;
-  /**
-   * Nama resmi yang digunakan di seluruh website.
-   */
-  name: string;
-  /**
-   * Nama singkat untuk tampilan yang lebih ringkas. Contoh: di judul tab browser.
-   */
-  shortName?: string | null;
-  /**
-   * Nama sesuai akta perusahaan, jika berbeda dari nama yang digunakan sehari-hari.
-   */
-  legalName?: string | null;
-  /**
-   * Tahun perusahaan resmi didirikan.
-   */
-  establishedYear?: number | null;
-  /**
-   * Deskripsi umum tentang perusahaan.
-   */
-  description?: string | null;
-  /**
-   * Logo utama perusahaan. Disarankan format PNG dengan latar transparan.
-   */
-  logo?: (number | null) | Media;
-  /**
-   * Alamat kantor yang ditampilkan di website.
-   */
-  address?: string | null;
-  email?: string | null;
-  phone?: string | null;
-  /**
-   * Nomor WhatsApp dengan format internasional. Digunakan untuk tombol WhatsApp di website.
-   */
-  whatsapp?: string | null;
-  /**
-   * Matikan untuk menyembunyikan tombol WhatsApp di website.
-   */
-  whatsappEnabled?: boolean | null;
-  /**
-   * Pesan yang otomatis terisi saat pengunjung mengklik tombol WhatsApp di website.
-   */
-  whatsappMessage?: string | null;
-  /**
-   * Jam operasional kantor yang ditampilkan di website.
-   */
-  workingHours?: string | null;
-  /**
-   * File PDF profil perusahaan yang bisa diunduh pengunjung dari website. Digunakan untuk halaman Indonesia dan English.
-   */
-  companyProfileIndonesia?: (number | null) | Document;
-  companyProfileEnglish?: (number | null) | Document;
-  /**
-   * Tambahkan akun media sosial perusahaan. Ikon media sosial akan tampil di bagian bawah website.
-   */
-  socialLinks?:
-    | {
-        platform: 'linkedin' | 'instagram' | 'youtube' | 'other';
-        /**
-         * Nama tampilan opsional. Jika dikosongkan, akan menggunakan nama platform.
-         */
-        label?: string | null;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "homepage".
- */
-export interface Homepage {
-  id: number;
-  /**
-   * Bagian paling atas halaman utama — yang pertama kali dilihat pengunjung saat membuka website.
-   */
-  hero: {
-    eyebrow?: string | null;
+  company: {
+    /**
+     * Nama resmi yang digunakan di seluruh website.
+     */
+    name: string;
+    /**
+     * Nama singkat untuk tampilan yang lebih ringkas. Contoh: di judul tab browser.
+     */
+    shortName?: string | null;
+    /**
+     * Nama sesuai akta perusahaan, jika berbeda dari nama yang digunakan sehari-hari.
+     */
+    legalName?: string | null;
+    /**
+     * Tahun perusahaan resmi didirikan.
+     */
+    establishedYear?: number | null;
+    /**
+     * Deskripsi umum tentang perusahaan.
+     */
+    description?: string | null;
+    /**
+     * Logo utama perusahaan. Disarankan format PNG dengan latar transparan.
+     */
+    logo?: (number | null) | Media;
+    /**
+     * Alamat kantor yang ditampilkan di website.
+     */
+    address?: string | null;
+    email?: string | null;
+    phone?: string | null;
+    /**
+     * Nomor WhatsApp dengan format internasional. Digunakan untuk tombol WhatsApp di website.
+     */
+    whatsapp?: string | null;
+    /**
+     * Matikan untuk menyembunyikan tombol WhatsApp di website.
+     */
+    whatsappEnabled?: boolean | null;
+    /**
+     * Pesan yang otomatis terisi saat pengunjung mengklik tombol WhatsApp di website.
+     */
+    whatsappMessage?: string | null;
+    /**
+     * Jam operasional kantor yang ditampilkan di website.
+     */
+    workingHours?: string | null;
+    /**
+     * File PDF profil perusahaan yang bisa diunduh pengunjung dari website. Digunakan untuk halaman Indonesia dan English.
+     */
+    companyProfileIndonesia?: (number | null) | Media;
+    companyProfileEnglish?: (number | null) | Media;
+    /**
+     * Tambahkan akun media sosial perusahaan. Ikon media sosial akan tampil di bagian bawah website.
+     */
+    socialLinks?:
+      | {
+          platform: 'linkedin' | 'instagram' | 'youtube' | 'other';
+          /**
+           * Nama tampilan opsional. Jika dikosongkan, akan menggunakan nama platform.
+           */
+          label?: string | null;
+          url: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  homepage: {
+    /**
+     * Bagian paling atas halaman utama ?" yang pertama kali dilihat pengunjung saat membuka website.
+     */
+    hero: {
+      eyebrow?: string | null;
+      title: string;
+      description: string;
+      /**
+       * Gambar latar belakang di bagian hero. Disarankan resolusi minimal 1920-1080 piksel.
+       */
+      image?: (number | null) | Media;
+      /**
+       * Teks yang tampil pada tombol utama hero di halaman depan.
+       */
+      primaryCtaLabel?: string | null;
+      /**
+       * Gunakan #projects agar tombol menggulir ke portofolio di halaman yang sama.
+       */
+      primaryCtaUrl?: string | null;
+      /**
+       * Teks yang tampil pada tombol kedua hero di halaman depan.
+       */
+      secondaryCtaLabel?: string | null;
+      /**
+       * Tautan tombol kedua, misalnya /contact untuk halaman kontak.
+       */
+      secondaryCtaUrl?: string | null;
+    };
+    /**
+     * Angka-angka pencapaian perusahaan yang ditampilkan di halaman utama. Maksimal 4 item.
+     */
+    statistics?:
+      | {
+          value: string;
+          label: string;
+          note?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * Bagian pengenalan singkat perusahaan di halaman utama. Biasanya berisi visi atau keunggulan perusahaan.
+     */
+    about?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      body?: string | null;
+      /**
+       * Gambar pendukung untuk bagian tentang perusahaan.
+       */
+      image?: (number | null) | Media;
+    };
+    /**
+     * Blok CTA di bagian bawah halaman depan (id #contact). Teks tombol hero kedua biasanya mengarah ke sini.
+     */
+    contact?: {
+      eyebrow?: string | null;
+      title?: string | null;
+      description?: string | null;
+      /**
+       * Teks tombol pada blok ajakan kontak halaman depan.
+       */
+      ctaLabel?: string | null;
+      /**
+       * Tujuan tombol, misalnya /contact atau /kontak sesuai tautan publik.
+       */
+      ctaUrl?: string | null;
+    };
+  };
+  about: {
+    visionTitle: string;
+    vision: string;
+    missionTitle: string;
+    /**
+     * Daftar misi perusahaan yang ingin dicapai.
+     */
+    missions?:
+      | {
+          point: string;
+          id?: string | null;
+        }[]
+      | null;
+    historyEyebrow?: string | null;
+    historyTitle?: string | null;
+    /**
+     * Cerita atau perjalanan pendirian dan pertumbuhan perusahaan.
+     */
+    historyBody?: string | null;
+    valuesTitle?: string | null;
+    /**
+     * Nilai-nilai budaya kerja perusahaan.
+     */
+    values?:
+      | {
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  seo: {
     title: string;
     description: string;
     /**
-     * Gambar latar belakang di bagian hero. Disarankan resolusi minimal 1920×1080 piksel.
-     */
-    image?: (number | null) | Media;
-    /**
-     * Teks yang tampil pada tombol utama hero di halaman depan.
-     */
-    primaryCtaLabel?: string | null;
-    /**
-     * Gunakan #projects agar tombol menggulir ke portofolio di halaman yang sama.
-     */
-    primaryCtaUrl?: string | null;
-    /**
-     * Teks yang tampil pada tombol kedua hero di halaman depan.
-     */
-    secondaryCtaLabel?: string | null;
-    /**
-     * Tautan tombol kedua, misalnya /contact untuk halaman kontak.
-     */
-    secondaryCtaUrl?: string | null;
-  };
-  /**
-   * Angka-angka pencapaian perusahaan yang ditampilkan di halaman utama. Maksimal 4 item.
-   */
-  statistics?:
-    | {
-        value: string;
-        label: string;
-        note?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Bagian pengenalan singkat perusahaan di halaman utama. Biasanya berisi visi atau keunggulan perusahaan.
-   */
-  about?: {
-    eyebrow?: string | null;
-    title?: string | null;
-    body?: string | null;
-    /**
-     * Gambar pendukung untuk bagian tentang perusahaan.
+     * Gambar yang tampil saat link website dibagikan di WhatsApp, Facebook, LinkedIn, dll. Disarankan resolusi 1200-630 piksel.
      */
     image?: (number | null) | Media;
   };
-  /**
-   * Blok CTA di bagian bawah halaman depan (id #contact). Teks tombol hero kedua biasanya mengarah ke sini.
-   */
-  contact?: {
-    eyebrow?: string | null;
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Teks tombol pada blok ajakan kontak halaman depan.
-     */
-    ctaLabel?: string | null;
-    /**
-     * Tujuan tombol, misalnya /contact atau /kontak sesuai tautan publik.
-     */
-    ctaUrl?: string | null;
-  };
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * Kelola informasi halaman Tentang Kami (Visi, Misi, Sejarah, dan Nilai-nilai Perusahaan).
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "about".
- */
-export interface About {
-  id: number;
-  visionTitle: string;
-  vision: string;
-  missionTitle: string;
-  /**
-   * Daftar misi perusahaan yang ingin dicapai.
-   */
-  missions?:
-    | {
-        point: string;
-        id?: string | null;
-      }[]
-    | null;
-  historyEyebrow?: string | null;
-  historyTitle?: string | null;
-  /**
-   * Cerita atau perjalanan pendirian dan pertumbuhan perusahaan.
-   */
-  historyBody?: string | null;
-  valuesTitle?: string | null;
-  /**
-   * Nilai-nilai budaya kerja perusahaan.
-   */
-  values?:
-    | {
-        title: string;
-        description: string;
-        id?: string | null;
-      }[]
-    | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "seo-defaults".
+ * via the `definition` "site-settings_select".
  */
-export interface SeoDefault {
-  id: number;
-  title: string;
-  description: string;
-  /**
-   * Gambar yang tampil saat link website dibagikan di WhatsApp, Facebook, LinkedIn, dll. Disarankan resolusi 1200×630 piksel.
-   */
-  image?: (number | null) | Media;
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "company_select".
- */
-export interface CompanySelect<T extends boolean = true> {
-  name?: T;
-  shortName?: T;
-  legalName?: T;
-  establishedYear?: T;
-  description?: T;
-  logo?: T;
-  address?: T;
-  email?: T;
-  phone?: T;
-  whatsapp?: T;
-  whatsappEnabled?: T;
-  whatsappMessage?: T;
-  workingHours?: T;
-  companyProfileIndonesia?: T;
-  companyProfileEnglish?: T;
-  socialLinks?:
+export interface SiteSettingsSelect<T extends boolean = true> {
+  company?:
     | T
     | {
-        platform?: T;
-        label?: T;
-        url?: T;
-        id?: T;
-      };
-  _status?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "homepage_select".
- */
-export interface HomepageSelect<T extends boolean = true> {
-  hero?:
-    | T
-    | {
-        eyebrow?: T;
-        title?: T;
+        name?: T;
+        shortName?: T;
+        legalName?: T;
+        establishedYear?: T;
         description?: T;
-        image?: T;
-        primaryCtaLabel?: T;
-        primaryCtaUrl?: T;
-        secondaryCtaLabel?: T;
-        secondaryCtaUrl?: T;
+        logo?: T;
+        address?: T;
+        email?: T;
+        phone?: T;
+        whatsapp?: T;
+        whatsappEnabled?: T;
+        whatsappMessage?: T;
+        workingHours?: T;
+        companyProfileIndonesia?: T;
+        companyProfileEnglish?: T;
+        socialLinks?:
+          | T
+          | {
+              platform?: T;
+              label?: T;
+              url?: T;
+              id?: T;
+            };
       };
-  statistics?:
+  homepage?:
     | T
     | {
-        value?: T;
-        label?: T;
-        note?: T;
-        id?: T;
+        hero?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              image?: T;
+              primaryCtaLabel?: T;
+              primaryCtaUrl?: T;
+              secondaryCtaLabel?: T;
+              secondaryCtaUrl?: T;
+            };
+        statistics?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              note?: T;
+              id?: T;
+            };
+        about?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              body?: T;
+              image?: T;
+            };
+        contact?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              description?: T;
+              ctaLabel?: T;
+              ctaUrl?: T;
+            };
       };
   about?:
     | T
     | {
-        eyebrow?: T;
+        visionTitle?: T;
+        vision?: T;
+        missionTitle?: T;
+        missions?:
+          | T
+          | {
+              point?: T;
+              id?: T;
+            };
+        historyEyebrow?: T;
+        historyTitle?: T;
+        historyBody?: T;
+        valuesTitle?: T;
+        values?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
         title?: T;
-        body?: T;
+        description?: T;
         image?: T;
       };
-  contact?:
-    | T
-    | {
-        eyebrow?: T;
-        title?: T;
-        description?: T;
-        ctaLabel?: T;
-        ctaUrl?: T;
-      };
-  _status?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "about_select".
- */
-export interface AboutSelect<T extends boolean = true> {
-  visionTitle?: T;
-  vision?: T;
-  missionTitle?: T;
-  missions?:
-    | T
-    | {
-        point?: T;
-        id?: T;
-      };
-  historyEyebrow?: T;
-  historyTitle?: T;
-  historyBody?: T;
-  valuesTitle?: T;
-  values?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        id?: T;
-      };
-  _status?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "seo-defaults_select".
- */
-export interface SeoDefaultsSelect<T extends boolean = true> {
-  title?: T;
-  description?: T;
-  image?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

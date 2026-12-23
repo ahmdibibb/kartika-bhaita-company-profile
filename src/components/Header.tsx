@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, Phone } from 'lucide-react'
 
@@ -14,28 +15,12 @@ type Props = {
   navigation: NavigationContent
 }
 
-function subscribeLocale(callback: () => void) {
-  window.addEventListener('storage', callback)
-  return () => window.removeEventListener('storage', callback)
-}
-
-function getLocaleSnapshot(): 'id' | 'en' {
-  if (typeof window === 'undefined') return 'id'
-  const saved = localStorage.getItem('kb-locale')
-  return saved === 'en' || saved === 'id' ? saved : 'id'
-}
-
-function getLocaleServerSnapshot(): 'id' | 'en' {
-  return 'id'
-}
-
 export function Header({ company, navigation }: Props) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState<string | null>(null)
   const dropdownRef = useRef<HTMLDivElement>(null)
   const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const locale = useSyncExternalStore(subscribeLocale, getLocaleSnapshot, getLocaleServerSnapshot)
   const menuId = useId()
   const pathname = usePathname()
   const t = messages.common
@@ -48,12 +33,6 @@ export function Header({ company, navigation }: Props) {
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
-
-  function setLocale(newLocale: 'id' | 'en') {
-    if (newLocale === locale) return
-    localStorage.setItem('kb-locale', newLocale)
-    window.location.reload()
-  }
 
   useEffect(() => {
     if (!open) {
@@ -125,7 +104,7 @@ export function Header({ company, navigation }: Props) {
     >
       <div className="shell flex items-center justify-between">
         {/* Brand logo area */}
-        <a
+        <Link
           aria-label={`${company.name} — ${t.home}`}
           className="flex items-center gap-3 text-brand-dark group"
           href={homeURL}
@@ -155,7 +134,7 @@ export function Header({ company, navigation }: Props) {
               {company.shortName}
             </span>
           )}
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav
@@ -225,7 +204,7 @@ export function Header({ company, navigation }: Props) {
                           (childUrl.includes('#') && pathname === childBase)
 
                         return (
-                          <a
+                          <Link
                             aria-current={isChildActive ? 'page' : undefined}
                             className={cn(
                               'block px-4 py-2.5 text-sm transition-colors',
@@ -239,7 +218,7 @@ export function Header({ company, navigation }: Props) {
                             role="menuitem"
                           >
                             {child.label}
-                          </a>
+                          </Link>
                         )
                       })}
                     </div>
@@ -249,7 +228,7 @@ export function Header({ company, navigation }: Props) {
             }
 
             return (
-              <a
+              <Link
                 className={cn(
                   'text-sm font-medium tracking-wide transition-colors py-1',
                   isActive
@@ -262,12 +241,12 @@ export function Header({ company, navigation }: Props) {
                 target={item.newTab ? '_blank' : undefined}
               >
                 {item.label}
-              </a>
+              </Link>
             )
           })}
         </nav>
 
-        {/* Actions & Language Toggle */}
+        {/* Actions */}
         <div className="flex items-center gap-4">
           {/* Desktop Phone Pill */}
           {company.phone ? (
@@ -288,39 +267,6 @@ export function Header({ company, navigation }: Props) {
               </div>
             </a>
           ) : null}
-
-          {/* Desktop Language Toggle */}
-          <div className="hidden md:flex items-center gap-1 text-xs font-semibold tracking-widest text-brand-dark">
-            <button
-              aria-label="Bahasa Indonesia"
-              aria-pressed={locale === 'id'}
-              className={cn(
-                'px-2 py-1 rounded transition-colors cursor-pointer',
-                locale === 'id'
-                  ? 'text-brand-dark bg-brand-dark/10 font-bold'
-                  : 'text-brand-dark/60 hover:text-brand-dark'
-              )}
-              onClick={() => setLocale('id')}
-              type="button"
-            >
-              ID
-            </button>
-            <span className="text-brand-dark/30">/</span>
-            <button
-              aria-label="English"
-              aria-pressed={locale === 'en'}
-              className={cn(
-                'px-2 py-1 rounded transition-colors cursor-pointer',
-                locale === 'en'
-                  ? 'text-brand-dark bg-brand-dark/10 font-bold'
-                  : 'text-brand-dark/60 hover:text-brand-dark'
-              )}
-              onClick={() => setLocale('en')}
-              type="button"
-            >
-              EN
-            </button>
-          </div>
 
           {/* Mobile menu button */}
           <button
@@ -374,7 +320,7 @@ export function Header({ company, navigation }: Props) {
             return (
               <div key={`${item.label}-${item.url}`}>
                 {/* Parent item */}
-                <a
+                <Link
                   className={cn(
                     'flex items-center justify-between text-lg py-2 border-b border-white/10 font-medium transition-colors',
                     isActive
@@ -391,7 +337,7 @@ export function Header({ company, navigation }: Props) {
                   <span className="text-xs font-mono text-brand">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                </a>
+                </Link>
 
                 {/* Sub-items (indented) */}
                 {hasChildren ? (
@@ -405,7 +351,7 @@ export function Header({ company, navigation }: Props) {
                         (childUrl.includes('#') && pathname === childBase)
 
                       return (
-                        <a
+                        <Link
                           className={cn(
                             'block py-2 text-sm transition-colors',
                             isChildActive
@@ -418,7 +364,7 @@ export function Header({ company, navigation }: Props) {
                           tabIndex={open ? 0 : -1}
                         >
                           {child.label}
-                        </a>
+                        </Link>
                       )
                     })}
                   </div>
@@ -426,39 +372,6 @@ export function Header({ company, navigation }: Props) {
               </div>
             )
           })}
-        </div>
-
-        {/* Mobile Language Toggle */}
-        <div className="pt-8 border-t border-white/10 flex items-center gap-3">
-          <span className="text-xs text-white/50 uppercase tracking-wider">Bahasa:</span>
-          <button
-            aria-label="Bahasa Indonesia"
-            aria-pressed={locale === 'id'}
-            className={cn(
-              'px-3 py-1.5 rounded text-xs font-semibold tracking-wider transition-colors cursor-pointer',
-              locale === 'id'
-                ? 'bg-brand text-steel font-bold'
-                : 'text-white/70 bg-white/10 hover:text-white'
-            )}
-            onClick={() => setLocale('id')}
-            type="button"
-          >
-            ID
-          </button>
-          <button
-            aria-label="English"
-            aria-pressed={locale === 'en'}
-            className={cn(
-              'px-3 py-1.5 rounded text-xs font-semibold tracking-wider transition-colors cursor-pointer',
-              locale === 'en'
-                ? 'bg-brand text-steel font-bold'
-                : 'text-white/70 bg-white/10 hover:text-white'
-            )}
-            onClick={() => setLocale('en')}
-            type="button"
-          >
-            EN
-          </button>
         </div>
       </nav>
     </header>

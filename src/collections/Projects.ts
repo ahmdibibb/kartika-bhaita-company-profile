@@ -4,6 +4,7 @@ import { adminOnly, publicReadPublished } from '@/access/admin'
 import { collectionPublishingVersions } from '@/fields/publishing'
 import { seoInnerFields } from '@/fields/seo'
 import { slugField } from '@/fields/slug'
+import { projectCategoryOptions } from '@/lib/project-categories'
 import {
   revalidateCollectionAfterChange,
   revalidateCollectionAfterDelete
@@ -41,7 +42,6 @@ export const Projects: CollectionConfig = {
       admin: {
         placeholder: 'Contoh: Pembangunan Gedung Perkantoran ABC'
       },
-      localized: true,
       required: true
     },
     slugField(),
@@ -55,7 +55,6 @@ export const Projects: CollectionConfig = {
         placeholder:
           'Contoh: Pembangunan gedung perkantoran 10 lantai dengan konsep green building di Jakarta Selatan.'
       },
-      localized: true,
       required: true
     },
     {
@@ -66,7 +65,6 @@ export const Projects: CollectionConfig = {
         description:
           'Ceritakan detail proyek ini secara lengkap. Untuk membuat paragraf baru, tekan Enter dua kali (sisipkan satu baris kosong).'
       },
-      localized: true,
       required: true
     },
     {
@@ -144,12 +142,9 @@ export const Projects: CollectionConfig = {
     },
     {
       name: 'category',
-      type: 'relationship',
+      type: 'select',
       label: 'Kategori proyek',
-      admin: {
-        hidden: true
-      },
-      relationTo: 'project-categories'
+      options: [...projectCategoryOptions]
     },
     {
       name: 'scopeOfWork',
@@ -161,7 +156,6 @@ export const Projects: CollectionConfig = {
         placeholder:
           'Contoh: Pekerjaan struktur, arsitektur, mekanikal, elektrikal, dan plumbing.'
       },
-      localized: true
     },
     {
       name: 'technicalSpecifications',
@@ -173,7 +167,6 @@ export const Projects: CollectionConfig = {
         placeholder:
           'Contoh: Luas bangunan 15.000 m², 10 lantai, struktur baja dan beton bertulang.'
       },
-      localized: true
     },
     {
       name: 'thumbnail',

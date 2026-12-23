@@ -21,7 +21,7 @@ Jangan commit `.env.local`.
 
 ## 2. PostgreSQL
 
-Provider final dapat menggunakan Supabase PostgreSQL. Pisahkan database development, staging, dan production jika memungkinkan.
+Provider final dapat menggunakan PostgreSQL yang mendukung koneksi runtime dan direct. Pisahkan database development, staging, dan production jika memungkinkan.
 
 Untuk serverless hosting, pilih runtime connection URL yang sesuai provider. Simpan direct connection terpisah untuk migration dan backup bila dibutuhkan:
 
@@ -29,6 +29,8 @@ Untuk serverless hosting, pilih runtime connection URL yang sesuai provider. Sim
 DATABASE_URL=<runtime-url>
 DATABASE_MIGRATION_URL=<direct-migration-url>
 ```
+
+`DATABASE_URL` digunakan aplikasi saat runtime. CLI `payload migrate` dan `payload migrate:create` memakai `DATABASE_MIGRATION_URL` bila diisi, dan fallback ke `DATABASE_URL` bila variabel tersebut kosong.
 
 Sebelum production:
 
@@ -105,7 +107,7 @@ R2_SECRET_ACCESS_KEY=
 R2_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com
 ```
 
-Payload tetap menjadi file proxy aman sehingga access control `usagePermission` pada Media tidak dilewati oleh direct public URL.
+Payload tetap menjadi file proxy aman; akses file media mengikuti access control collection `Media`, bukan direct public URL bucket.
 
 
 ## 6. Image Transformations

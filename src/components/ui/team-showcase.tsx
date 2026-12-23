@@ -7,54 +7,24 @@ export interface TeamMember {
   id: string;
   name: string;
   role: string;
-  image: string;
+  image?: string | null;
 }
 
-const DEFAULT_MEMBERS: TeamMember[] = [
-  {
-    id: '1',
-    name: 'Ir. Hendra Kusuma',
-    role: 'DIREKTUR UTAMA',
-    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&auto=format&fit=crop&q=80',
-  },
-  {
-    id: '2',
-    name: 'Drs. Bambang Sudiro',
-    role: 'KOMISARIS UTAMA',
-    image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&auto=format&fit=crop&q=80',
-  },
-  {
-    id: '3',
-    name: 'Ir. Ahmad Fauzi, M.T.',
-    role: 'DIREKTUR OPERASIONAL',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80',
-  },
-  {
-    id: '4',
-    name: 'Siti Rahmawati, S.E., Ak.',
-    role: 'DIREKTUR KEUANGAN',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop&q=80',
-  },
-  {
-    id: '5',
-    name: 'Budi Santoso, S.T.',
-    role: 'KEPALA DIVISI TEKNIK & KONSTRUKSI',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=80',
-  },
-  {
-    id: '6',
-    name: 'Maya Indrawati, S.H.',
-    role: 'CORPORATE SECRETARY & LEGAL',
-    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&auto=format&fit=crop&q=80',
-  },
-];
-
 interface TeamShowcaseProps {
-  members?: TeamMember[];
+  members: TeamMember[];
   className?: string;
 }
 
-export default function TeamShowcase({ members = DEFAULT_MEMBERS, className }: TeamShowcaseProps) {
+function getInitials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
+
+export default function TeamShowcase({ members, className }: TeamShowcaseProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   const col1 = members.filter((_, i) => i % 3 === 0);
@@ -148,14 +118,24 @@ function PhotoCard({
       onMouseEnter={() => onHover(member.id)}
       onMouseLeave={() => onHover(null)}
     >
-      <img
-        src={member.image}
-        alt={member.name}
-        className="w-full h-full object-cover transition-[filter] duration-500"
-        style={{
-          filter: isActive ? 'grayscale(0) brightness(1)' : 'grayscale(1) brightness(0.77)',
-        }}
-      />
+      {member.image ? (
+        <img
+          src={member.image}
+          alt={member.name}
+          className="w-full h-full object-cover transition-[filter] duration-500"
+          style={{
+            filter: isActive ? 'grayscale(0) brightness(1)' : 'grayscale(1) brightness(0.77)',
+          }}
+        />
+      ) : (
+        <div
+          aria-label={member.name}
+          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-neutral-700 to-neutral-900 text-sm md:text-base font-semibold tracking-wide text-neutral-300"
+          role="img"
+        >
+          {getInitials(member.name)}
+        </div>
+      )}
     </div>
   );
 }

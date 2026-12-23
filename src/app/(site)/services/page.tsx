@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { PageIntro } from '@/components/PageIntro'
 import { ServiceFlipCard } from '@/components/ServiceFlipCard'
-import { getSiteContent } from '@/lib/content'
+import { getServices } from '@/lib/content'
 import { messages } from '@/lib/messages'
 import { absoluteURL, localizedPath } from '@/lib/paths'
 
@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ServicesPage() {
-  const content = await getSiteContent()
+  const services = await getServices()
 
   return (
     <>
@@ -34,9 +34,9 @@ export default async function ServicesPage() {
       />
       <section className="py-20 md:py-28 bg-white">
         <div className="shell">
-          {content.services.length ? (
+          {services.length ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {content.services.map((service) => (
+              {services.map((service) => (
                 <ServiceFlipCard key={service.id} service={service} />
               ))}
             </div>

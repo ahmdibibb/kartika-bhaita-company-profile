@@ -13,14 +13,14 @@ export const createFirstAdminOnly: Access = async ({ req }) => {
 
 export const publicRead: Access = () => true
 
-export const publicApprovedAssetRead: Access = ({ req }) => {
+export const publicReadActive: Access = ({ req }) => {
   if (req.user) {
     return true
   }
 
   return {
-    usagePermission: {
-      equals: 'approved'
+    active: {
+      equals: true
     }
   }
 }

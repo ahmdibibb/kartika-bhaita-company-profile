@@ -1,11 +1,18 @@
-import { Barlow } from 'next/font/google'
+import {
+  Barlow,
+  Montserrat,
+  Oswald,
+  Playfair_Display,
+  Raleway,
+  Roboto_Slab
+} from 'next/font/google'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { WhatsAppButton } from '@/components/WhatsAppButton'
-import { getSiteContent } from '@/lib/content'
+import { getSiteSettings } from '@/lib/content'
 import { absoluteURL, localizedPath } from '@/lib/paths'
 
 import './styles.css'
@@ -17,26 +24,70 @@ const barlow = Barlow({
   weight: ['400', '500', '600', '700']
 })
 
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-display-playfair',
+  display: 'swap',
+  weight: '700'
+})
+
+const oswald = Oswald({
+  subsets: ['latin'],
+  variable: '--font-display-oswald',
+  display: 'swap',
+  weight: '500'
+})
+
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  variable: '--font-display-montserrat',
+  display: 'swap',
+  weight: '700'
+})
+
+const robotoSlab = Roboto_Slab({
+  subsets: ['latin'],
+  variable: '--font-display-roboto-slab',
+  display: 'swap',
+  weight: '600'
+})
+
+const raleway = Raleway({
+  subsets: ['latin'],
+  variable: '--font-display-raleway',
+  display: 'swap',
+  weight: '700'
+})
+
+const fontVariables = [
+  barlow.variable,
+  playfairDisplay.variable,
+  oswald.variable,
+  montserrat.variable,
+  robotoSlab.variable,
+  raleway.variable
+].join(' ')
+
 type Props = {
   children: ReactNode
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const content = await getSiteContent()
+  const { company, seo } = await getSiteSettings()
   const pathname = localizedPath('home')
 
   return {
     alternates: {
       canonical: absoluteURL(pathname)
     },
-    description: content.seo.description,
+    description: seo.description,
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
     openGraph: {
-      description: content.seo.description,
-      images: content.seo.image ? [{ url: content.seo.image.url }] : undefined,
+      description: seo.description,
+      images: seo.image ? [{ url: seo.image.url }] : undefined,
       locale: 'id_ID',
-      siteName: content.company.name,
-      title: content.seo.title,
+      siteName: company.name,
+      title: seo.title,
       type: 'website',
       url: absoluteURL(pathname)
     },
@@ -45,44 +96,44 @@ export async function generateMetadata(): Promise<Metadata> {
       index: true
     },
     title: {
-      default: content.seo.title,
-      template: `%s — ${content.company.shortName}`
+      default: seo.title,
+      template: `%s — ${company.shortName}`
     }
   }
 }
 
 export default async function PublicLayout({ children }: Props) {
-  const content = await getSiteContent()
+  const { company, navigation } = await getSiteSettings()
 
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    address: content.company.address,
-    email: content.company.email,
-    foundingDate: content.company.establishedYear
-      ? String(content.company.establishedYear)
+    address: company.address,
+    email: company.email,
+    foundingDate: company.establishedYear
+      ? String(company.establishedYear)
       : undefined,
-    logo: content.company.logo?.url,
-    name: content.company.name,
-    telephone: content.company.phone,
+    logo: company.logo?.url,
+    name: company.name,
+    telephone: company.phone,
     url: absoluteURL(localizedPath('home'))
   }
 
   return (
-    <html className={barlow.variable} lang="id">
+    <html className={fontVariables} lang="id">
       <body className={barlow.className}>
         <a className="skip-link" href="#main-content">
           Lewati ke konten utama
         </a>
         <Header
-          company={content.company}
-          navigation={content.navigation}
+          company={company}
+          navigation={navigation}
         />
         <main id="main-content">{children}</main>
         <Footer
-          company={content.company}
+          company={company}
         />
-        <WhatsAppButton company={content.company} />
+        <WhatsAppButton company={company} />
 
         <script
           dangerouslySetInnerHTML={{

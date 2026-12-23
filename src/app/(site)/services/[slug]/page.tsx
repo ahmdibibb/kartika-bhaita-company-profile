@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { DetailHero } from '@/components/DetailHero'
-import { getServiceBySlug } from '@/lib/content'
+import { getServiceBySlug, getServices, getSiteSettings } from '@/lib/content'
 import { messages } from '@/lib/messages'
 import { absoluteURL, localizedPath } from '@/lib/paths'
+import { createWhatsAppURL } from '@/lib/whatsapp'
 
 export const revalidate = 300
 
@@ -12,6 +14,11 @@ type Props = {
   params: Promise<{
     slug: string
   }>
+}
+
+export async function generateStaticParams() {
+  const services = await getServices()
+  return services.map((service) => ({ slug: service.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -46,13 +53,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params
-  const service = await getServiceBySlug(slug)
+  const [service, settings] = await Promise.all([
+    getServiceBySlug(slug),
+    getSiteSettings()
+  ])
 
   if (!service) {
     notFound()
   }
 
   const t = messages.services
+  const whatsappURL = settings.company.whatsappEnabled && settings.company.whatsapp
+    ? createWhatsAppURL(settings.company.whatsapp, settings.company.whatsappMessage)
+    : undefined
 
   return (
     <>
@@ -72,9 +85,32 @@ export default async function ServiceDetailPage({ params }: Props) {
               <span className="text-xs font-mono text-brand-deep font-semibold tracking-wider block mb-2">
                 {messages.common.serviceLabel}
               </span>
-              <p className="text-sm font-semibold text-steel uppercase">
-                {service.slug}
+              <p className="text-sm font-semibold text-steel">
+                {service.title}
               </p>
+              {service.summary ? (
+                <p className="mt-2 text-xs leading-relaxed text-concrete">
+                  {service.summary}
+                </p>
+              ) : null}
+              <div className="mt-5 pt-4 border-t border-brand-light space-y-2">
+                <Link
+                  className="block text-center rounded-full bg-brand-dark px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-deep transition-colors"
+                  href={localizedPath('contact')}
+                >
+                  {messages.contact.title}
+                </Link>
+                {whatsappURL ? (
+                  <a
+                    className="block text-center rounded-full border border-brand-dark/15 bg-white px-4 py-2.5 text-sm font-medium text-brand-dark hover:border-brand-dark transition-colors"
+                    href={whatsappURL}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {messages.common.whatsapp}
+                  </a>
+                ) : null}
+              </div>
             </div>
           </aside>
           <div className="md:col-span-3 max-w-3xl">

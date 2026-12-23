@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { DetailHero } from '@/components/DetailHero'
 import { ProjectCard } from '@/components/ProjectCard'
 import { ResponsiveImage } from '@/components/ResponsiveImage'
-import { getProjectBySlug, getSiteContent } from '@/lib/content'
+import { getProjectBySlug, getProjects, getSiteSettings } from '@/lib/content'
 import { messages } from '@/lib/messages'
 import { absoluteURL, localizedPath } from '@/lib/paths'
+import { createWhatsAppURL } from '@/lib/whatsapp'
 
 export const revalidate = 300
 
@@ -14,6 +16,11 @@ type Props = {
   params: Promise<{
     slug: string
   }>
+}
+
+export async function generateStaticParams() {
+  const projects = await getProjects()
+  return projects.map((project) => ({ slug: project.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -46,16 +53,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params
 
-  const [project, content] = await Promise.all([
-    getProjectBySlug(slug),
-    getSiteContent()
+  const [projects, settings] = await Promise.all([
+    getProjects(),
+    getSiteSettings()
   ])
+  const project = projects.find((item) => item.slug === slug)
 
   if (!project) {
     notFound()
   }
 
   const t = messages.projects
+  const whatsappURL = settings.company.whatsappEnabled && settings.company.whatsapp
+    ? createWhatsAppURL(settings.company.whatsapp, settings.company.whatsappMessage)
+    : undefined
 
   const statusLabel = project.projectStatus
     ? t[
@@ -67,7 +78,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       ]
     : null
 
-  const related = content.projects
+  const related = projects
     .filter((candidate) => candidate.id !== project.id)
     .filter((candidate) =>
       project.categorySlug
@@ -141,9 +152,30 @@ export default async function ProjectDetailPage({ params }: Props) {
               <span className="text-xs font-mono text-brand font-semibold tracking-wider block mb-2">
                 {messages.common.projectLabel}
               </span>
-              <p className="text-sm font-semibold text-steel uppercase">
-                {project.slug}
+              <p className="text-sm font-semibold text-steel">
+                {project.category || project.title}
               </p>
+              {project.location ? (
+                <p className="mt-1 text-xs text-concrete">{project.location}</p>
+              ) : null}
+              <div className="mt-5 pt-4 border-t border-gravel space-y-2">
+                <Link
+                  className="block text-center rounded-full bg-brand-dark px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-deep transition-colors"
+                  href={localizedPath('contact')}
+                >
+                  {messages.contact.title}
+                </Link>
+                {whatsappURL ? (
+                  <a
+                    className="block text-center rounded-full border border-brand-dark/15 bg-white px-4 py-2.5 text-sm font-medium text-brand-dark hover:border-brand-dark transition-colors"
+                    href={whatsappURL}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {messages.common.whatsapp}
+                  </a>
+                ) : null}
+              </div>
             </div>
           </aside>
 

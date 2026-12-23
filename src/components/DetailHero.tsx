@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import type { MediaAsset } from '@/lib/types'
 import { ResponsiveImage } from './ResponsiveImage'
 import { cn } from '@/lib/utils'
@@ -51,7 +53,7 @@ export function DetailHero({
       )}
 
       <div className="relative z-10 shell py-10 md:py-14">
-        <a
+        <Link
           className={cn(
             'inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase transition-colors mb-4',
             hasImage
@@ -61,7 +63,7 @@ export function DetailHero({
           href={backHref}
         >
           ← {backLabel}
-        </a>
+        </Link>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-10">
           <div className="max-w-2xl">

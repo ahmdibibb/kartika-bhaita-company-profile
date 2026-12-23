@@ -54,19 +54,7 @@ const nextConfig: NextConfig = {
       { source: '/layanan', destination: '/services' },
       { source: '/layanan/:slug*', destination: '/services/:slug*' },
       { source: '/proyek', destination: '/projects' },
-      { source: '/proyek/:slug*', destination: '/projects/:slug*' },
-      { source: '/en/kontak', destination: '/contact' },
-      { source: '/en/layanan', destination: '/services' },
-      { source: '/en/layanan/:slug*', destination: '/services/:slug*' },
-      { source: '/en/proyek', destination: '/projects' },
-      { source: '/en/proyek/:slug*', destination: '/projects/:slug*' },
-      { source: '/en/tentang', destination: '/about' },
-      { source: '/en/contact', destination: '/contact' },
-      { source: '/en/services', destination: '/services' },
-      { source: '/en/services/:slug*', destination: '/services/:slug*' },
-      { source: '/en/projects', destination: '/projects' },
-      { source: '/en/projects/:slug*', destination: '/projects/:slug*' },
-      { source: '/en/about', destination: '/about' }
+      { source: '/proyek/:slug*', destination: '/projects/:slug*' }
     ]
   },
   turbopack: {

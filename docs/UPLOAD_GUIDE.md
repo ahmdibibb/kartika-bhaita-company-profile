@@ -62,7 +62,7 @@ IMG_0001 FINAL FIX BANGET(2).JPG
 
 ## Kredibilitas asset
 
-Sebelum `usagePermission` diubah ke `approved`, pastikan:
+Sebelum aset dipakai di website, pastikan:
 
 - foto memang milik perusahaan atau izin tertulis tersedia;
 - tidak ada logo competitor yang memberi kesan project tersebut milik PT Kartika Bhaita;

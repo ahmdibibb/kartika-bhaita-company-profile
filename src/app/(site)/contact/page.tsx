@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Mail, MapPin, MessageCircle, Phone, PhoneCall } from 'lucide-react'
 
 import { PageIntro } from '@/components/PageIntro'
-import { getSiteContent } from '@/lib/content'
+import { getSiteSettings } from '@/lib/content'
 import { messages } from '@/lib/messages'
 import { absoluteURL, localizedPath } from '@/lib/paths'
 import { createWhatsAppURL } from '@/lib/whatsapp'
@@ -24,14 +24,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const content = await getSiteContent()
-  const email = content.company.email
-  const phone = content.company.phone
-  const address = content.company.address
-  const whatsappURL = content.company.whatsapp
-    ? createWhatsAppURL(content.company.whatsapp, content.company.whatsappMessage)
+  const { company } = await getSiteSettings()
+  const email = company.email
+  const phone = company.phone
+  const address = company.address
+  const whatsappURL = company.whatsapp
+    ? createWhatsAppURL(company.whatsapp, company.whatsappMessage)
     : undefined
   const telURL = phone ? `tel:${phone.replace(/\s/g, '')}` : undefined
+  const mapsURL = address
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+    : undefined
 
   return (
     <>
@@ -83,9 +86,9 @@ export default async function ContactPage() {
                   >
                     {phone}
                   </a>
-                  {content.company.workingHours ? (
+                  {company.workingHours ? (
                     <p className="text-brand-dark/60 text-xs mt-2">
-                      Jam Kerja: {content.company.workingHours}
+                      Jam Kerja: {company.workingHours}
                     </p>
                   ) : null}
                 </div>
@@ -109,16 +112,25 @@ export default async function ContactPage() {
                     {address}
                   </p>
                 </div>
-                <div className="pt-4 border-t border-brand-light text-xs text-brand-dark/50 mt-6 flex justify-between">
-                  <span>{t.datumGPS}</span>
-                  <span className="font-mono text-brand-dark">-6.2308° S, 106.8184° E</span>
-                </div>
+                {mapsURL ? (
+                  <div className="pt-4 border-t border-brand-light mt-6">
+                    <a
+                      className="text-xs font-semibold text-brand-deep hover:text-brand transition-colors inline-flex items-center gap-1.5"
+                      href={mapsURL}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                      Lihat lokasi di peta
+                    </a>
+                  </div>
+                ) : null}
               </div>
             ) : null}
           </div>
 
           {/* WhatsApp CTA panel */}
-          {content.company.whatsappEnabled && whatsappURL ? (
+          {company.whatsappEnabled && whatsappURL ? (
             <div className="bg-brand-dark rounded-3xl p-8 md:p-12 text-white shadow-md border border-brand-dark/20">
               <p className="text-white/60 text-xs font-mono tracking-widest uppercase mb-3">
                 {t.verificationLabel}
